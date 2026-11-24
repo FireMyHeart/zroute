@@ -1,0 +1,980 @@
+<section id="vb-s1v-s1" class="vb-s1v" aria-labelledby="vb-s1v-hero-title" data-section-name="Сезон S1">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* === Required block reset === */
+.vb-s1v,
+.vb-s1v * { box-sizing: border-box; }
+.vb-s1v input,
+.vb-s1v textarea,
+.vb-s1v select { font: inherit; }
+
+/* === Tokens === */
+.vb-s1v {
+  --bg: #0b0d10;
+  --panel: rgba(22, 27, 34, 0.92);
+  --line: rgba(255, 140, 66, 0.22);
+  --text: #f3ebe3;
+  --muted: #a89a8d;
+  --text-soft: #d2c6ba;
+  --text-hint: #f0d8c2;
+  --accent: #ff8c42;
+  --accent-2: #ffb347;
+  --ok: #3dd68c;
+  --danger: #ff5a45;
+  --glow: rgba(255, 140, 66, 0.35);
+  --radius: 18px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --hint-bg: rgba(255, 140, 66, 0.08);
+  --chip-bg: rgba(0, 0, 0, 0.22);
+  --surface: rgba(0, 0, 0, 0.28);
+  --surface-2: rgba(0, 0, 0, 0.35);
+
+  font-family: 'TildaSans', Arial, sans-serif;
+  font-size: 19px;
+  color: var(--text);
+  line-height: 1.55;
+  display: block;
+  scroll-margin-top: 80px;
+  -webkit-font-smoothing: antialiased;
+}
+.vb-s1v h1, .vb-s1v h2, .vb-s1v h3,
+.vb-s1v .vb-s1v__acc-summary-text strong {
+  font-family: "Oswald", system-ui, sans-serif;
+  font-weight: 600;
+}
+.vb-s1v p strong,
+.vb-s1v li strong,
+.vb-s1v span strong,
+.vb-s1v .vb-s1v__hint strong {
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--accent);
+}
+.vb-s1v[data-theme="light"] {
+  --bg: #f3eee7;
+  --panel: rgba(255, 252, 248, 0.96);
+  --line: rgba(196, 95, 26, 0.28);
+  --text: #1a1410;
+  --muted: #6b5e52;
+  --text-soft: #4a4038;
+  --text-hint: #3d342c;
+  --accent: #e06a28;
+  --accent-2: #c45a1a;
+  --ok: #1f9a5b;
+  --danger: #c73a2c;
+  --glow: rgba(224, 106, 40, 0.28);
+  --shadow: 0 14px 36px rgba(60, 35, 15, 0.12);
+  --hint-bg: rgba(224, 106, 40, 0.1);
+  --chip-bg: rgba(255, 255, 255, 0.78);
+  --surface: rgba(28, 20, 14, 0.05);
+  --surface-2: rgba(28, 20, 14, 0.07);
+}
+
+/* === Page background === */
+.vb-s1v__page {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(80, 220, 90, 0.10), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(80, 40, 20, 0.25), transparent 50%),
+    linear-gradient(180deg, #0b0d10 0%, #10141a 40%, #0b0d10 100%);
+  min-height: 100vh;
+  position: relative;
+  padding-top: 80px;
+}
+.vb-s1v[data-theme="light"] .vb-s1v__page {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(40, 140, 70, 0.10), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 100% 15%, rgba(180, 120, 70, 0.12), transparent 50%),
+    linear-gradient(180deg, #f6f1ea 0%, #ebe4da 45%, #f6f1ea 100%);
+}
+.vb-s1v__page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 70%);
+}
+.vb-s1v[data-theme="light"] .vb-s1v__page::before {
+  background-image:
+    linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
+}
+.vb-s1v__wrap {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2rem, 920px);
+  margin: 0 auto;
+}
+
+/* === Hero === */
+.vb-s1v__hero {
+  margin-top: 1.25rem;
+  border-radius: calc(var(--radius) + 6px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  position: relative;
+  min-height: clamp(200px, 36vw, 360px);
+  background: #000 center / cover no-repeat;
+  background-image: url("https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/s1/intro.webp");
+  background-position: center 28%;
+  display: flex;
+  align-items: flex-start;
+}
+.vb-s1v__hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8,10,12,0.62) 0%, rgba(8,10,12,0.28) 60%, rgba(0,0,0,0.18) 100%),
+    linear-gradient(90deg, rgba(8,10,12,0.62), transparent 55%);
+}
+.vb-s1v__hero-controls {
+  position: absolute;
+  z-index: 2;
+  top: clamp(1.25rem, 4vw, 2.25rem);
+  right: clamp(1.25rem, 4vw, 2.25rem);
+  display: flex;
+  gap: 0.45rem;
+}
+.vb-s1v__hero-content {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  max-width: 40rem;
+}
+.vb-s1v__hero-title {
+  color: #f3ebe3;
+  font-weight: 600;
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: calc(16px * 1.55 + 0.65rem) 0 0.75rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  text-wrap: balance;
+}
+.vb-s1v__hero-line { display: block; }
+.vb-s1v__hero-line + .vb-s1v__hero-line { margin-top: 0.28em; }
+.vb-s1v__hero-text {
+  color: #d9cfc4;
+  max-width: 44ch;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* === Theme toggle === */
+.vb-s1v__theme {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 140, 66, 0.35);
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffb347;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: 0.2s ease;
+  font-family: inherit;
+}
+.vb-s1v__theme:hover { border-color: rgba(255, 140, 66, 0.7); box-shadow: 0 0 16px var(--glow); }
+.vb-s1v[data-theme="light"] .vb-s1v__theme {
+  background: rgba(255, 255, 255, 0.85);
+  color: #c45a1a;
+  border-color: rgba(196, 95, 26, 0.35);
+}
+.vb-s1v__theme-moon { display: inline; }
+.vb-s1v__theme-sun { display: none; }
+.vb-s1v[data-theme="light"] .vb-s1v__theme-moon { display: none; }
+.vb-s1v[data-theme="light"] .vb-s1v__theme-sun { display: inline; }
+
+/* === Main === */
+.vb-s1v__main { padding: 1.35rem 0 3.5rem; }
+
+/* === Panel === */
+.vb-s1v__panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.1rem;
+}
+.vb-s1v__panel-title,
+.vb-s1v__section-title {
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 0.55rem;
+}
+.vb-s1v__panel-title { font-size: clamp(1.25rem, 3vw, 1.6rem); }
+.vb-s1v__section-title {
+  font-size: clamp(1.55rem, 3.5vw, 2rem);
+  margin: 1.4rem 0 0.85rem;
+  color: var(--text);
+}
+.vb-s1v__panel p, .vb-s1v__acc-body p,
+.vb-s1v__acc-body li, .vb-s1v__panel li { color: var(--text-soft); }
+.vb-s1v__panel p + p, .vb-s1v__acc-body p + p { margin-top: 0.55rem; }
+.vb-s1v__panel ul, .vb-s1v__acc-body ul { margin: 0.55rem 0 0.2rem 1.1rem; }
+.vb-s1v__panel li, .vb-s1v__acc-body li { margin: 0.28rem 0; }
+.vb-s1v__acc-body li > strong:first-child,
+.vb-s1v__chip strong,
+.vb-s1v__cards strong,
+.vb-s1v__check strong,
+.vb-s1v__takeaway strong,
+.vb-s1v__nested-body strong {
+  color: var(--accent);
+}
+.vb-s1v a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; }
+
+/* === Chips === */
+.vb-s1v__chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+.vb-s1v__chip {
+  display: block;
+  border: 1px solid rgba(255, 140, 66, 0.25);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  background: var(--chip-bg);
+  color: var(--text-hint);
+}
+.vb-s1v__chip-label {
+  display: block;
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent-2);
+  margin-bottom: 0.3rem;
+  font-family: "Oswald", system-ui, sans-serif;
+}
+.vb-s1v__chip p { color: var(--text-hint); margin: 0; }
+
+.vb-s1v__grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+/* === Hint (callout) === */
+.vb-s1v__hint {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 140, 66, 0.3);
+  background: var(--hint-bg);
+  border-radius: 12px;
+  color: var(--text-hint);
+}
+.vb-s1v__hint--ok {
+  border-color: rgba(61, 214, 140, 0.4);
+  background: rgba(61, 214, 140, 0.08);
+}
+.vb-s1v__hint--warn {
+  border-color: rgba(255, 90, 69, 0.45);
+  background: rgba(255, 90, 69, 0.08);
+}
+.vb-s1v[data-theme="light"] .vb-s1v__hint--ok {
+  background: rgba(31, 154, 91, 0.1);
+  border-color: rgba(31, 154, 91, 0.4);
+}
+.vb-s1v[data-theme="light"] .vb-s1v__hint--warn {
+  background: rgba(199, 58, 44, 0.1);
+  border-color: rgba(199, 58, 44, 0.4);
+}
+
+/* === Accordion === */
+.vb-s1v__accordion { display: grid; gap: 0.75rem; margin-bottom: 1.1rem; }
+.vb-s1v__acc {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.vb-s1v__acc > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.15rem;
+  user-select: none;
+}
+.vb-s1v__acc > summary::-webkit-details-marker { display: none; }
+.vb-s1v__acc-num {
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: 'TildaSans', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  color: #1a0f08;
+  box-shadow: 0 0 16px var(--glow);
+  letter-spacing: 0.02em;
+}
+.vb-s1v__acc-summary-text { flex: 1; min-width: 0; }
+.vb-s1v__acc-summary-text strong {
+  display: block;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  text-wrap: balance;
+}
+.vb-s1v__acc-summary-text span {
+  display: block;
+  font-size: 0.95em;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+.vb-s1v__acc-chevron {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 140, 66, 0.35);
+  display: grid;
+  place-items: center;
+  color: var(--accent-2);
+  transition: transform 0.2s ease;
+  font-size: 0.85rem;
+}
+.vb-s1v__acc[open] > summary { border-bottom: 1px solid rgba(255, 140, 66, 0.14); }
+.vb-s1v__acc[open] .vb-s1v__acc-chevron { transform: rotate(180deg); }
+.vb-s1v__acc-body { padding: 1rem 1.15rem 1.25rem; }
+
+.vb-s1v__subhead {
+  font-family: "Oswald", system-ui, sans-serif;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--accent-2);
+  margin: 1.15rem 0 0.45rem;
+}
+.vb-s1v__acc-body .vb-s1v__subhead:first-child { margin-top: 0.15rem; }
+
+/* Nested accordion */
+.vb-s1v__nested {
+  margin-top: 0.85rem;
+  border: 1px solid rgba(255, 140, 66, 0.18);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.vb-s1v__nested > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.75rem 0.9rem;
+  font-weight: 800;
+  color: var(--accent-2);
+  font-size: 0.95rem;
+}
+.vb-s1v__nested > summary::-webkit-details-marker { display: none; }
+.vb-s1v__nested-body { padding: 0 0.9rem 0.9rem; }
+.vb-s1v__nested-body p,
+.vb-s1v__nested-body li { color: var(--text-soft); }
+.vb-s1v__nested-body p + p { margin-top: 0.45rem; }
+.vb-s1v__lifehack-steps {
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-soft);
+}
+.vb-s1v__lifehack-steps li { margin: 0.35rem 0; }
+
+/* === Cards / weekday-style === */
+.vb-s1v__cards { display: grid; gap: 0.55rem; margin-top: 0.75rem; }
+.vb-s1v__cards article {
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+.vb-s1v[data-theme="light"] .vb-s1v__cards article {
+  border-color: rgba(196, 95, 26, 0.14);
+}
+.vb-s1v__cards h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.vb-s1v__cards p { color: var(--text-soft); margin: 0; }
+
+/* === Checklist === */
+.vb-s1v__check {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vb-s1v__check li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin: 0.55rem 0;
+  color: var(--text-soft);
+}
+.vb-s1v__check-num {
+  flex-shrink: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  color: #1a0f08;
+  box-shadow: 0 0 12px var(--glow);
+  margin-top: 0.05rem;
+}
+
+/* === Video link card === */
+.vb-s1v__video {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 140, 66, 0.3);
+  background: var(--chip-bg);
+  color: inherit;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.vb-s1v__video:hover {
+  border-color: rgba(255, 140, 66, 0.7);
+  box-shadow: 0 0 18px var(--glow);
+}
+.vb-s1v__video-thumb {
+  flex-shrink: 0;
+  width: 7.5rem;
+  height: 4.25rem;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #111;
+}
+.vb-s1v__video-text {
+  min-width: 0;
+}
+.vb-s1v__video-text strong {
+  display: block;
+  font-weight: 800;
+  color: var(--accent-2);
+  line-height: 1.3;
+}
+.vb-s1v__video-text span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.92em;
+  color: var(--muted);
+}
+
+/* === Takeaway === */
+.vb-s1v__takeaway {
+  background:
+    linear-gradient(135deg, rgba(255, 140, 66, 0.12), rgba(255, 90, 69, 0.06)),
+    var(--panel);
+}
+.vb-s1v__takeaway ul {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-soft);
+}
+.vb-s1v__takeaway li { margin: 0.45rem 0; }
+
+/* === Footer === */
+.vb-s1v__footer {
+  border-top: 1px solid rgba(255, 140, 66, 0.12);
+  padding: 1.4rem 0 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* === Top link === */
+.vb-s1v__top,
+.vb-s1v__top:link,
+.vb-s1v__top:visited,
+.vb-s1v__top:hover,
+.vb-s1v__top:focus,
+.vb-s1v__top:active {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 40;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  color: #1a0f08 !important;
+  text-decoration: none;
+  border-radius: 999px;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  font-family: "Oswald", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.65rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-shadow: none;
+  box-shadow: 0 0 18px var(--glow);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+}
+.vb-s1v[data-theme="light"] .vb-s1v__top,
+.vb-s1v[data-theme="light"] .vb-s1v__top:link,
+.vb-s1v[data-theme="light"] .vb-s1v__top:visited,
+.vb-s1v[data-theme="light"] .vb-s1v__top:hover,
+.vb-s1v[data-theme="light"] .vb-s1v__top:focus,
+.vb-s1v[data-theme="light"] .vb-s1v__top:active { color: #1a0f08 !important; }
+.vb-s1v__top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.vb-s1v__top:hover { filter: brightness(1.05); }
+
+/* === Responsive === */
+@media (max-width: 560px) {
+  .vb-s1v__wrap { width: min(100% - 1.25rem, 920px); }
+  .vb-s1v__acc > summary { padding: 0.85rem; }
+  .vb-s1v__hero-controls { top: 0.85rem; right: 0.85rem; }
+  .vb-s1v__hero-content { padding-top: 3.25rem; }
+  .vb-s1v__hero-title { font-size: clamp(1.45rem, 7.2vw, 2rem); }
+  .vb-s1v__acc-summary-text strong { font-size: 1.15rem; }
+  .vb-s1v__grid-2 { grid-template-columns: 1fr; }
+  .vb-s1v__video { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vb-s1v__top, .vb-s1v__acc-chevron, .vb-s1v__theme { transition: none; }
+}
+  </style>
+
+  <div class="vb-s1v__page">
+    <div class="vb-s1v__wrap">
+      <header class="vb-s1v__hero" style="background-image: url(&quot;https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/s1/intro.webp&quot;);">
+        <div class="vb-s1v__hero-controls">
+          <button type="button" class="vb-s1v__theme" id="vb-s1v-theme" aria-label="Светлая тема" title="Светлая тема">
+            <span class="vb-s1v__theme-moon" aria-hidden="true">☾</span>
+            <span class="vb-s1v__theme-sun" aria-hidden="true">☀</span>
+          </button>
+        </div>
+        <div class="vb-s1v__hero-content">
+          <h1 id="vb-s1v-hero-title" class="vb-s1v__hero-title">
+            <span class="vb-s1v__hero-line">Сезон S1</span>
+            <span class="vb-s1v__hero-line">и вирусная система</span>
+          </h1>
+          <p class="vb-s1v__hero-text">С чем столкнёмся: фазовые квесты, вирусный босс, сезонные постройки, захват городов и заражённая земля.</p>
+        </div>
+      </header>
+
+      <main class="vb-s1v__main">
+        <section class="vb-s1v__panel">
+          <h2 class="vb-s1v__panel-title">Что меняется в S1?</h2>
+          <p>Сезон завязан на <strong>вирусе</strong>: <strong>сопротивление</strong>, <strong>иммунный белок</strong>, заражение базы и новая карта из <strong>400 городов</strong>. Ниже — стартовый разбор механик, чтобы не потерять награды в первые дни.</p>
+          <div class="vb-s1v__chips">
+            <div class="vb-s1v__chip">
+              <span class="vb-s1v__chip-label">🧪 Фазовые квесты</span>
+              <p>Каждый день новый квест. Награды <strong>сгорают</strong>, если не забрать вовремя.</p>
+            </div>
+            <div class="vb-s1v__chip">
+              <span class="vb-s1v__chip-label">☣️ Вирусный босс</span>
+              <p>Качаем <strong>сопротивление вирусу</strong> — иначе урон слабый, а заражение почти гарантировано.</p>
+            </div>
+            <div class="vb-s1v__chip">
+              <span class="vb-s1v__chip-label">🏙 Захват городов</span>
+              <p>Территории альянса <strong>обнуляются</strong>. Стартуем с нуля, держим <strong>опорные пункты</strong>.</p>
+            </div>
+            <div class="vb-s1v__chip">
+              <span class="vb-s1v__chip-label">🟢 Заражённая земля</span>
+              <p>Как <strong>тёмная зона</strong>: <strong>щит падает</strong>, отряды идут только в одном направлении.</p>
+            </div>
+          </div>
+          <div class="vb-s1v__hint">
+            💡 Это <strong>начальная</strong> информация по S1. Если есть более точные детали механики — пишите нам в лс, дополним гайд.
+          </div>
+        </section>
+
+        <h2 class="vb-s1v__section-title">Механики сезона</h2>
+
+        <div class="vb-s1v__accordion">
+          <details class="vb-s1v__acc" id="vb-s1v-quests" open="">
+            <summary>
+              <span class="vb-s1v__acc-num">1</span>
+              <span class="vb-s1v__acc-summary-text">
+                <strong>Фазовые квесты</strong>
+                <span>Ежедневные задания события · награды сгорают</span>
+              </span>
+              <span class="vb-s1v__acc-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="vb-s1v__acc-body">
+              <p>После начала события <strong>каждый день</strong> открывается новый фазовый квест. Его обязательно выполняем: так забираем награды и открываем изображения и текст <strong>предварительного обзора сезона</strong>.</p>
+              <ul>
+                <li>Если квест <strong>не выполнен</strong>, обзор всё равно откроется автоматически по истечении времени.</li>
+                <li>Награды за невыполненный квест <strong><u>забрать нельзя</u></strong>.</li>
+                <li>Фазовые квесты можно выполнять <strong>только во время события</strong>.</li>
+              </ul>
+              <div class="vb-s1v__hint vb-s1v__hint--warn">
+                ⚠️ <strong>Забирайте награды вовремя.</strong> По истечении фазового квеста неполученные награды <strong>сгорят</strong>.
+              </div>
+            </div>
+          </details>
+
+          <details class="vb-s1v__acc" id="vb-s1v-boss">
+            <summary>
+              <span class="vb-s1v__acc-num">2</span>
+              <span class="vb-s1v__acc-summary-text">
+                <strong>Вторжение вирусного босса</strong>
+                <span>Как гигантские захватчики · качаем сопротивление</span>
+              </span>
+              <span class="vb-s1v__acc-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="vb-s1v__acc-body">
+              <p>Босс похож на <strong>гигантских захватчиков</strong>, которые собираются вокруг столицы. Прогресс достижений наследуется боссами из 1-го сезона: гигантских захватчиков <strong>трое</strong>, и на каждого сильнее действует определённый <strong>тип героев</strong>.</p>
+              <p>После ослабления босса, когда его здоровье достигает <strong>0</strong>, на карте появляется <strong>сундук с подарком</strong>.</p>
+
+              <h3 class="vb-s1v__subhead">Как бить сильнее</h3>
+              <p>Чтобы наносить больше урона, обязательно прокачиваем <strong>сопротивление вирусу</strong> через событие <strong>Исследование сопротивления / Распространение вируса</strong>.</p>
+              <ul>
+                <li>Для прокачки нужен <strong>иммунный белок</strong>.</li>
+                <li>Его дают победы над <strong>наблюдателями</strong>, элитными ордами зомби и обычными зомби на карте.</li>
+                <li>Награды за <strong>первое убийство не учитываются</strong>.</li>
+                <li>Получение иммунного белка <strong>ограничено в день</strong>.</li>
+              </ul>
+
+              <h3 class="vb-s1v__subhead">Заражение патогеном</h3>
+              <p>Недостаточное <strong>сопротивление вирусу</strong> накладывает <strong>риск заражения патогеном</strong>. Атака заражённых зомби даёт фиксированное число зарядов вируса и <strong>игнорирует сопротивление</strong>.</p>
+              <p>В боях с зомби мы будем неизбежно заражаться. Исцелить от вируса может <strong>союзник</strong>. Отправленный <strong>самолёт разведки</strong> тоже снимает часть патогена.</p>
+              <div class="vb-s1v__hint vb-s1v__hint--ok">
+                🔥 Сначала <strong>белок</strong> и <strong>сопротивление</strong>, потом уже серьёзные удары по боссу. Без сопротивления урон проседает, а заражение копится само.
+              </div>
+            </div>
+          </details>
+
+          <details class="vb-s1v__acc" id="vb-s1v-build">
+            <summary>
+              <span class="vb-s1v__acc-num">3</span>
+              <span class="vb-s1v__acc-summary-text">
+                <strong>Сезонные постройки и Зал классов</strong>
+                <span>Лаборатория, завод, тип бойца · выбираем один класс</span>
+              </span>
+              <span class="vb-s1v__acc-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="vb-s1v__acc-body">
+              <div class="vb-s1v__cards">
+                <article>
+                  <h3>🧪 Лаборатория вирусов</h3>
+                  <p>Снижает смертность солдат в бою с заражёнными и увеличивает <strong>сопротивление вирусу</strong>.</p>
+                </article>
+                <article>
+                  <h3>💎 Завод урановых кристаллов</h3>
+                  <p>Производит <strong>иммунный белок</strong> — основной ресурс сезона.</p>
+                </article>
+                <article>
+                  <h3>🪖 Базовый тип бойца</h3>
+                  <p>Аналог нынешнего <strong>Центра подготовки</strong>: три здания в одном, переключаются стрелками. Каждое отвечает за свой тип героев. Прокачка повышает <strong>АТК, ОЗ и защиту</strong>. Ресурсы: <strong>урановый кристалл</strong> и <strong>иммунный белок</strong>.</p>
+                </article>
+                <article>
+                  <h3>🏛 Зал классов</h3>
+                  <p>Сезонная постройка, где выбираем <strong>класс навыков</strong>. Навыки качаются как исследования.</p>
+                </article>
+              </div>
+
+              <h3 class="vb-s1v__subhead">Два класса — один выбор</h3>
+              <div class="vb-s1v__grid-2">
+                <div class="vb-s1v__chip">
+                  <span class="vb-s1v__chip-label">⚔️ Военный лидер</span>
+                  <p>Мгновенно даёт <strong>дополнительное число войск</strong>, позволяет <strong>переместить базу</strong> с мгновенным возвращением отрядов, которые находятся за её пределами, и похожие боевые навыки.</p>
+                </div>
+                <div class="vb-s1v__chip">
+                  <span class="vb-s1v__chip-label">🔧 Инженер</span>
+                  <p>Больше <strong>монет альянса</strong> и мгновенное получение <strong>дополнительных ресурсов</strong>.</p>
+                </div>
+              </div>
+              <div class="vb-s1v__hint vb-s1v__hint--warn">
+                ❗ Прокачка двух классов сразу <strong>невозможна</strong> — выбираете только один. Позже класс можно сбросить за <strong>сертификат сброса класса</strong>: потраченные очки навыков вернут.
+              </div>
+
+              <details class="vb-s1v__nested">
+                <summary>☣️ Наложение заражения — как взрывать базу и заражать игроков</summary>
+                <div class="vb-s1v__nested-body">
+                  <p>По достижении <strong>25 уровня навыка</strong> открывается <strong>Распространение заражения</strong>. Им можно заражать других игроков, когда у нас набрано <strong>100</strong> заражения.</p>
+                  <div class="vb-s1v__hint">
+                    💡 <strong>Примечание 1.</strong> Чтобы набрать заражение и потом заразить игрока, отключите <strong>лечение союзников</strong>. Кнопка слева над ареной.
+                  </div>
+                  <p>Заражение противника работает так: наша база <strong>взрывается</strong> и заряжает округу на <strong>30 единиц заражения</strong>. Если довести противника до <strong>100%</strong> заражения, они тоже начнут взрываться и перемещаться по военной зоне.</p>
+                  <p><strong>Механика идеального заражения:</strong></p>
+                  <ul class="vb-s1v__lifehack-steps">
+                    <li>1️⃣ Набираем <strong>99 / 98 / 97</strong> очков заражения.</li>
+                    <li>2️⃣ Перелетаем ближе к противнику.</li>
+                    <li>3️⃣ Добираем заражение на местном <strong>гигантском захватчике</strong>.</li>
+                    <li>4️⃣ Взрываемся. При взрыве базы <strong>БМ не падает</strong>.</li>
+                  </ul>
+                  <div class="vb-s1v__hint vb-s1v__hint--ok">
+                    🔥 Заражая противника, мы снижаем его <strong>сопротивление вирусу</strong>.
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="vb-s1v__acc" id="vb-s1v-cities">
+            <summary>
+              <span class="vb-s1v__acc-num">4</span>
+              <span class="vb-s1v__acc-summary-text">
+                <strong>Захват городов</strong>
+                <span>400 квадратов · опорные пункты · застава альянса</span>
+              </span>
+              <span class="vb-s1v__acc-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="vb-s1v__acc-body">
+              <p>С началом сезона мы <strong>теряем все территории альянса</strong> и начинаем захват с нуля. На карте <strong>400 квадратных городов</strong>.</p>
+              <ul>
+                <li>Чтобы захватить город, нужно очистить территорию от зомби и взять <strong>опорный пункт</strong>.</li>
+                <li>Для зачистки зомби требуется <strong>сопротивление вирусу</strong>.</li>
+                <li>Базовое число удерживаемых опорных пунктов — <strong>3</strong>. Лимит расширяется дальнейшим захватом.</li>
+                <li>Количество удерживаемых пунктов даёт <strong>очки влияния</strong> — по ним потом выдают награды.</li>
+              </ul>
+              <h3 class="vb-s1v__subhead">Экспедиция в военную зону</h3>
+              <p>После открытия экспедиции станут доступны города и опорные пункты <strong>других серверов</strong>. Для этого нужна <strong>застава альянса</strong>, которую мы восстанавливаем или строим.</p>
+              <div class="vb-s1v__hint vb-s1v__hint--warn">
+                ⚠️ Если заставу снесут, мы <strong>не сможем ничего захватить</strong>. В военной зоне нас не атакуют напрямую, но могут выбить из заставы и помешать захвату — принцип как у столичных батарей. Свою локацию нужно оборонять.
+              </div>
+            </div>
+          </details>
+
+          <details class="vb-s1v__acc" id="vb-s1v-weapon">
+            <summary>
+              <span class="vb-s1v__acc-num">5</span>
+              <span class="vb-s1v__acc-summary-text">
+                <strong>Эксклюзивное оружие</strong>
+                <span>Навыки героя выше 30 уровня · Монро, Лия, Яна</span>
+              </span>
+              <span class="vb-s1v__acc-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="vb-s1v__acc-body">
+              <p>В ивенте <strong>Дни до</strong> для покупки будут доступны <strong>универсальные фрагменты улучшения</strong> эксклюзивного оружия.</p>
+              <ul>
+                <li>Фрагменты можно тратить <strong>только на улучшение</strong> уже полученного оружия.</li>
+                <li><strong>Активировать</strong> оружие этими фрагментами нельзя: само оружие придётся <strong>покупать</strong>.</li>
+                <li>Эксклюзивное оружие позволяет качать индивидуальные навыки героя <strong>выше 30 уровня</strong> — до 31, 32 и дальше, если сейчас потолок навыка равен 30.</li>
+              </ul>
+              <div class="vb-s1v__hint">
+                🔫 Оружие предусмотрено для героев: <strong>Монро, Лия, Яна</strong>.
+              </div>
+            </div>
+          </details>
+
+          <details class="vb-s1v__acc" id="vb-s1v-tp">
+            <summary>
+              <span class="vb-s1v__acc-num">6</span>
+              <span class="vb-s1v__acc-summary-text">
+                <strong>Бесплатные телепорты</strong>
+                <span>Как на VS · КД 5 минут · весь сезон</span>
+              </span>
+              <span class="vb-s1v__acc-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="vb-s1v__acc-body">
+              <p>Бесплатные телепорты работают так же, как на <strong>VS</strong>. Они появятся с открытием ивента <strong>Экспедиция в военную зону</strong>.</p>
+              <p>Путь: <strong>S1 → Сезон 1 → Военные группы</strong>.</p>
+              <div class="vb-s1v__hint vb-s1v__hint--ok">
+                🔥 КД телепорта — <strong>5 минут</strong>. Доступ открыт <strong>весь сезон</strong>.
+              </div>
+            </div>
+          </details>
+
+          <details class="vb-s1v__acc" id="vb-s1v-land">
+            <summary>
+              <span class="vb-s1v__acc-num">7</span>
+              <span class="vb-s1v__acc-summary-text">
+                <strong>Заражённая земля</strong>
+                <span>Зелёная зона вокруг пунктов · щит падает</span>
+              </span>
+              <span class="vb-s1v__acc-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="vb-s1v__acc-body">
+              <p><strong>Заражённая земля</strong> — земля зелёного цвета вокруг опорных пунктов. Механика близка к <strong>тёмной зоне</strong>.</p>
+              <ul>
+                <li>При телепортации в область заражённой земли <strong>падает щит</strong>.</li>
+                <li>Отряды на заражённой земле двигаются <strong>только в одном направлении</strong>: их нельзя перенаправить или развернуть обратно на базу.</li>
+                <li><strong>Исключение:</strong> если база стоит на заражённой земле, а отряды уже вышли за её пределы — разворачивать отряд <strong>можно</strong>.</li>
+              </ul>
+
+              <details class="vb-s1v__nested">
+                <summary>🧠 Вариант механики боя на заражённой земле</summary>
+                <div class="vb-s1v__nested-body">
+                  <ul class="vb-s1v__lifehack-steps">
+                    <li>1️⃣ ТП к врагу на территорию заражённой земли.</li>
+                    <li>2️⃣ Один без щита — <strong>на самой заражённой земле</strong>.</li>
+                    <li>3️⃣ <strong>5 крепов</strong> под щитами — <strong>за пределами</strong> заражённой земли.</li>
+                    <li>4️⃣ Выводим свои войска через плитки либо бьём отрядами противников, которые стоят за пределами зоны.</li>
+                  </ul>
+                  <p>Противник, который идёт на вас, не сможет менять направление войск и бить больше одного раза за подход. Вы, выводя отряды за пределы заражённой земли, меняете направление и наносите несколько ударов.</p>
+                </div>
+              </details>
+
+              <details class="vb-s1v__nested">
+                <summary>🌐 Особенности чужих военных зон</summary>
+                <div class="vb-s1v__nested-body">
+                  <p>Перемещения в чужую военную зону доступны <strong>весь сезон в любые дни</strong>. Атака на противника — <strong>только по субботам</strong>.</p>
+                  <div class="vb-s1v__hint">
+                    ❗ Отряды на плитках в тёмной зоне (в столице) можно атаковать <strong>в любой день недели</strong>.
+                  </div>
+                  <div class="vb-s1v__hint vb-s1v__hint--ok">
+                    💡 Совет: не отправляйте отряды на добычу в столицу, чтобы не словить такую атаку.
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+
+        <section class="vb-s1v__panel">
+          <h2 class="vb-s1v__panel-title">✅ Чек-лист на каждый день</h2>
+          <p>Для более быстрой прокачки в сезоне:</p>
+          <ol class="vb-s1v__check">
+            <li>
+              <span class="vb-s1v__check-num">1</span>
+              <span><strong>Обязательно к выполнению:</strong> заходим в радар и проходим испытания <strong>Полицейский участок / Больничный кошмар</strong>.</span>
+            </li>
+            <li>
+              <span class="vb-s1v__check-num">2</span>
+              <span>Уничтожаем <strong>2–3 наблюдателей</strong> высокого уровня.</span>
+            </li>
+            <li>
+              <span class="vb-s1v__check-num">3</span>
+              <span>Постепенно качаем <strong>заводы урановых кристаллов</strong>, затем — <strong>лабораторию вирусов</strong>.</span>
+            </li>
+            <li>
+              <span class="vb-s1v__check-num">4</span>
+              <span>После повышения <strong>сопротивления</strong> — уничтожение зомби.</span>
+            </li>
+            <li>
+              <span class="vb-s1v__check-num">5</span>
+              <span>Прокачиваем <strong>Зал классов</strong>.</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="vb-s1v__panel vb-s1v__takeaway">
+          <h2 class="vb-s1v__panel-title">🔥 Самое главное</h2>
+          <ul>
+            <li>🧪 Фазовые квесты закрываем каждый день — иначе награды <strong>сгорят</strong>.</li>
+            <li>💎 <strong>Белок</strong> → <strong>сопротивление вирусу</strong> → урон по боссу и зачистка городов.</li>
+            <li>🏛 В Зале классов выбираем <strong>один</strong> класс: Инженер или Военный лидер.</li>
+            <li>🏙 Территории обнуляются: держим <strong>опорные пункты</strong> и не теряем <strong>заставу</strong>.</li>
+            <li>🟢 На заражённой земле <strong>щит падает</strong>, отряды идут только вперёд.</li>
+            <li>✈️ Бесплатные ТП как на <strong>VS</strong>, КД <strong>5 минут</strong>, <strong>весь сезон</strong>.</li>
+          </ul>
+        </section>
+
+        <section class="vb-s1v__panel">
+          <h2 class="vb-s1v__panel-title">🎬 Полезное видео по S1</h2>
+          <a class="vb-s1v__video" href="https://www.youtube.com/watch?v=0roTAksJy_Y" target="_blank" rel="noopener noreferrer">
+            <img class="vb-s1v__video-thumb" src="https://i.ytimg.com/vi/0roTAksJy_Y/hqdefault.jpg" alt="" width="120" height="68">
+            <span class="vb-s1v__video-text">
+              <strong>Лайфхаки нового сезона S1 и ежедневный минимум</strong>
+              <span>Смотреть на YouTube ↗</span>
+            </span>
+          </a>
+        </section>
+      </main>
+    </div>
+
+    <footer class="vb-s1v__footer">
+      <div class="vb-s1v__wrap">Неофициальный гайд сервера 98 · Z Route: Redemption</div>
+    </footer>
+  </div>
+
+  <a class="vb-s1v__top" href="#" id="vb-s1v-top" aria-label="Наверх">↑</a>
+
+  <script>
+(function () {
+  var root = document.getElementById('vb-s1v-s1');
+  if (!root) return;
+
+  /* === Theme === */
+  function applyTheme(theme) {
+    var next = theme === 'light' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('vb-s1v-theme', next); } catch (e) {}
+    var btn = document.getElementById('vb-s1v-theme');
+    if (btn) {
+      var label = next === 'light' ? 'Тёмная тема' : 'Светлая тема';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('vb-s1v-theme'); } catch (e) {}
+  if (!saved && window.matchMedia) {
+    saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  applyTheme(saved || 'dark');
+  var themeBtn = document.getElementById('vb-s1v-theme');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      applyTheme(cur === 'light' ? 'dark' : 'light');
+    });
+  }
+
+  /* === Back to top === */
+  var topBtn = document.getElementById('vb-s1v-top');
+  if (topBtn) {
+    function scrollY() {
+      return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    }
+    function syncTop() {
+      var threshold = Math.max(window.innerHeight, 500);
+      topBtn.classList.toggle('is-visible', scrollY() >= threshold);
+    }
+    topBtn.addEventListener('click', function (e) {
+      if (e) e.preventDefault();
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      setTimeout(function () {
+        if (scrollY() > 0) window.scrollTo(0, 0);
+        syncTop();
+      }, 400);
+    });
+    window.addEventListener('scroll', syncTop, { passive: true });
+    window.addEventListener('resize', syncTop);
+    syncTop();
+  }
+})();
+  </script>
+</section>

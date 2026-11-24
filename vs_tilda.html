@@ -1,0 +1,1002 @@
+<section id="vb-z7k-vs" class="vb-z7k" aria-labelledby="vb-z7k-hero-title" data-section-name="Состязание альянсов (VS)">
+    <style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+  /* === Required block reset === */
+  .vb-z7k,
+  .vb-z7k * { box-sizing: border-box; }
+  .vb-z7k input,
+  .vb-z7k textarea,
+  .vb-z7k select { font: inherit; }
+  
+  /* === Tokens === */
+  .vb-z7k {
+    --bg: #0b0d10;
+    --panel: rgba(22, 27, 34, 0.92);
+    --line: rgba(255, 140, 66, 0.22);
+    --text: #f3ebe3;
+    --muted: #a89a8d;
+    --text-soft: #d2c6ba;
+    --text-hint: #f0d8c2;
+    --accent: #ff8c42;
+    --accent-2: #ffb347;
+    --ok: #3dd68c;
+    --glow: rgba(255, 140, 66, 0.35);
+    --radius: 18px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --hint-bg: rgba(255, 140, 66, 0.08);
+    --chip-bg: rgba(0, 0, 0, 0.22);
+    --surface: rgba(0, 0, 0, 0.28);
+    --surface-2: rgba(0, 0, 0, 0.35);
+  
+    font-family: 'TildaSans', Arial, sans-serif;
+    font-size: 19px;
+    color: var(--text);
+    line-height: 1.55;
+    display: block;
+    scroll-margin-top: 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .vb-z7k h1, .vb-z7k h2, .vb-z7k h3,
+  .vb-z7k .vb-z7k__acc-summary-text strong {
+    font-family: "Oswald", system-ui, sans-serif;
+    font-weight: 600;
+  }
+  .vb-z7k p strong,
+  .vb-z7k li strong,
+  .vb-z7k .vb-z7k__hint strong {
+    font-weight: 800;
+  }
+  .vb-z7k[data-theme="light"] {
+    --bg: #f3eee7;
+    --panel: rgba(255, 252, 248, 0.96);
+    --line: rgba(196, 95, 26, 0.28);
+    --text: #1a1410;
+    --muted: #6b5e52;
+    --text-soft: #4a4038;
+    --text-hint: #3d342c;
+    --accent: #e06a28;
+    --accent-2: #c45a1a;
+    --ok: #1f9a5b;
+    --glow: rgba(224, 106, 40, 0.28);
+    --shadow: 0 14px 36px rgba(60, 35, 15, 0.12);
+    --hint-bg: rgba(224, 106, 40, 0.1);
+    --chip-bg: rgba(255, 255, 255, 0.78);
+    --surface: rgba(28, 20, 14, 0.05);
+    --surface-2: rgba(28, 20, 14, 0.07);
+  }
+  
+  /* === Page background === */
+  .vb-z7k__page {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 100, 40, 0.18), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 20%, rgba(80, 40, 20, 0.25), transparent 50%),
+      linear-gradient(180deg, #0b0d10 0%, #10141a 40%, #0b0d10 100%);
+    min-height: 100vh;
+    position: relative;
+    padding-top: 80px;
+  }
+  .vb-z7k[data-theme="light"] .vb-z7k__page {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(224, 106, 40, 0.14), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 100% 15%, rgba(180, 120, 70, 0.12), transparent 50%),
+      linear-gradient(180deg, #f6f1ea 0%, #ebe4da 45%, #f6f1ea 100%);
+  }
+  .vb-z7k__page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 70%);
+  }
+  .vb-z7k__wrap {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, 920px);
+    margin: 0 auto;
+  }
+  
+  /* === Hero === */
+  .vb-z7k__hero {
+    margin-top: 1.25rem;
+    border-radius: calc(var(--radius) + 6px);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    position: relative;
+    min-height: clamp(200px, 36vw, 360px);
+    background: #000 center / cover no-repeat;
+    background-image: url("https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/intro.webp");
+    background-position: center 20%;
+    display: flex;
+    align-items: flex-start;
+  }
+  .vb-z7k__hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8,10,12,0.6) 0%, rgba(8,10,12,0.3) 60%, rgba(0,0,0,0.15) 100%),
+      linear-gradient(90deg, rgba(8,10,12,0.6), transparent 55%);
+  }
+  .vb-z7k__hero-controls {
+    position: absolute;
+    z-index: 2;
+    top: clamp(1.25rem, 4vw, 2.25rem);
+    right: clamp(1.25rem, 4vw, 2.25rem);
+    display: flex;
+    gap: 0.45rem;
+  }
+  .vb-z7k__hero-content {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    max-width: 40rem;
+  }
+  .vb-z7k__hero-title {
+    color: #f3ebe3;
+    font-weight: 600;
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: calc(16px * 1.55 + 0.65rem) 0 0.75rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    text-wrap: balance;
+  }
+  .vb-z7k__hero-text {
+    color: #d9cfc4;
+    max-width: 44ch;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  }
+  
+  /* === Theme toggle === */
+  .vb-z7k__theme {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 140, 66, 0.35);
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffb347;
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    transition: 0.2s ease;
+    font-family: inherit;
+  }
+  .vb-z7k__theme:hover { border-color: rgba(255, 140, 66, 0.7); box-shadow: 0 0 16px var(--glow); }
+  .vb-z7k[data-theme="light"] .vb-z7k__theme {
+    background: rgba(255, 255, 255, 0.85);
+    color: #c45a1a;
+    border-color: rgba(196, 95, 26, 0.35);
+  }
+  .vb-z7k__theme-moon { display: inline; }
+  .vb-z7k__theme-sun { display: none; }
+  .vb-z7k[data-theme="light"] .vb-z7k__theme-moon { display: none; }
+  .vb-z7k[data-theme="light"] .vb-z7k__theme-sun { display: inline; }
+  
+  /* === Main === */
+  .vb-z7k__main { padding: 1.35rem 0 3.5rem; }
+  
+  /* === Panel === */
+  .vb-z7k__panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.1rem, 3vw, 1.6rem);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.1rem;
+  }
+  .vb-z7k__panel-title,
+  .vb-z7k__section-title {
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 0.55rem;
+  }
+  .vb-z7k__panel-title { font-size: clamp(1.25rem, 3vw, 1.6rem); }
+  .vb-z7k__section-title { font-size: clamp(1.55rem, 3.5vw, 2rem); margin: 1.4rem 0 0.85rem; }
+  .vb-z7k__panel p, .vb-z7k__acc-body p,
+  .vb-z7k__acc-body li, .vb-z7k__panel li { color: var(--text-soft); }
+  .vb-z7k__panel p + p, .vb-z7k__acc-body p + p { margin-top: 0.55rem; }
+  .vb-z7k__panel ul, .vb-z7k__acc-body ul { margin: 0.55rem 0 0.2rem 1.1rem; }
+  .vb-z7k__panel li, .vb-z7k__acc-body li { margin: 0.28rem 0; }
+  .vb-z7k__acc-body li > strong:first-child { color: var(--accent); }
+  .vb-z7k a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; }
+  
+  /* === Chips === */
+  .vb-z7k__chips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+  }
+  .vb-z7k__chip {
+    display: block;
+    border: 1px solid rgba(255, 140, 66, 0.25);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    background: var(--chip-bg);
+    color: var(--text-hint);
+  }
+  .vb-z7k__chip-label {
+    display: block;
+    font-size: 0.92rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent-2);
+    margin-bottom: 0.3rem;
+    font-family: "Oswald", "Oswald Fallback", system-ui, sans-serif;
+  }
+  .vb-z7k__chip p { color: var(--text-hint); margin: 0; }
+  
+  /* === Hint (callout) === */
+  .vb-z7k__hint {
+    margin-top: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(255, 140, 66, 0.3);
+    background: var(--hint-bg);
+    border-radius: 12px;
+    color: var(--text-hint);
+  }
+  .vb-z7k__hint--ok {
+    border-color: rgba(61, 214, 140, 0.4);
+    background: rgba(61, 214, 140, 0.08);
+  }
+  
+  /* === Shots === */
+  .vb-z7k__shots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.9rem;
+    justify-content: center;
+  }
+  .vb-z7k__shot {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    padding: 0.45rem;
+    cursor: zoom-in;
+    margin: 0;
+    width: min(50%, 420px);
+    max-width: 100%;
+  }
+  .vb-z7k__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .vb-z7k__shot-caption {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .vb-z7k__shot--wide { width: 100%; }
+  .vb-z7k__shot:hover, .vb-z7k__shot:focus-within {
+    outline: 2px solid rgba(255, 140, 66, 0.45);
+    outline-offset: 2px;
+  }
+  
+  /* === Accordion === */
+  .vb-z7k__accordion { display: grid; gap: 0.75rem; margin-bottom: 1.1rem; }
+  .vb-z7k__acc {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    scroll-margin-top: 96px;
+  }
+  .vb-z7k__anchor {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    color: var(--accent-2) !important;
+    text-decoration: none !important;
+    font-family: 'TildaSans', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1;
+    opacity: 0.5;
+  }
+  .vb-z7k__anchor:hover,
+  .vb-z7k__anchor:focus {
+    opacity: 1;
+    border-color: rgba(255, 140, 66, 0.35);
+  }
+  .vb-z7k__acc > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.15rem;
+    user-select: none;
+  }
+  .vb-z7k__acc > summary::-webkit-details-marker { display: none; }
+  .vb-z7k__acc-num {
+    flex-shrink: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-family: 'TildaSans', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #1a0f08;
+    box-shadow: 0 0 16px var(--glow);
+    letter-spacing: 0.02em;
+  }
+  .vb-z7k__acc-summary-text { flex: 1; min-width: 0; }
+  .vb-z7k__acc-summary-text strong {
+    display: block;
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    text-wrap: balance;
+  }
+  .vb-z7k__acc-summary-text span {
+    display: block;
+    font-size: 0.95em;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  .vb-z7k__acc-chevron {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 140, 66, 0.35);
+    display: grid;
+    place-items: center;
+    color: var(--accent-2);
+    transition: transform 0.2s ease;
+    font-size: 0.85rem;
+  }
+  .vb-z7k__acc[open] > summary { border-bottom: 1px solid rgba(255, 140, 66, 0.14); }
+  .vb-z7k__acc[open] .vb-z7k__acc-chevron { transform: rotate(180deg); }
+  .vb-z7k__acc-body { padding: 1rem 1.15rem 1.25rem; }
+  
+  /* === Score grid === */
+  .vb-z7k__score-grid { display: grid; gap: 0.45rem; margin: 0.75rem 0; }
+  .vb-z7k__score-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .vb-z7k__score-row span { color: var(--text-soft); }
+  .vb-z7k__score-row strong { color: var(--accent-2); font-weight: 800; white-space: nowrap; }
+  
+  /* === Weekday === */
+  .vb-z7k__weekday { display: grid; gap: 0.55rem; }
+  .vb-z7k__weekday article {
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .vb-z7k__weekday h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-2);
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .vb-z7k__weekday p { color: var(--text-soft); }
+  
+  /* === Takeaway === */
+  .vb-z7k__takeaway {
+    background:
+      linear-gradient(135deg, rgba(255, 140, 66, 0.12), rgba(255, 90, 69, 0.06)),
+      var(--panel);
+  }
+  .vb-z7k__takeaway ul {
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-soft);
+  }
+  .vb-z7k__takeaway li { margin: 0.45rem 0; }
+  
+  /* === Footer === */
+  .vb-z7k__footer {
+    border-top: 1px solid rgba(255, 140, 66, 0.12);
+    padding: 1.4rem 0 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* === Lightbox === */
+  .vb-z7k__lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: calc(80px + 1.25rem) 1.25rem 1.25rem;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(4px);
+  }
+  .vb-z7k__lightbox[hidden] { display: none; }
+  .vb-z7k__lightbox img {
+    display: block;
+    max-width: min(100%, 960px);
+    max-height: calc(100vh - 80px - 2.5rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  }
+  .vb-z7k__lightbox-close {
+    position: fixed;
+    top: calc(80px + 0.85rem);
+    right: 0.85rem;
+    z-index: 1001;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(20, 14, 10, 0.85);
+    color: #fff;
+    font-size: 1.85rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-family: inherit;
+  }
+  .vb-z7k__lightbox-close:hover { background: #ff8c42; }
+  
+  /* === Top link === */
+  .vb-z7k__top,
+  .vb-z7k__top:link,
+  .vb-z7k__top:visited,
+  .vb-z7k__top:hover,
+  .vb-z7k__top:focus,
+  .vb-z7k__top:active {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 40;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #1a0f08 !important;
+    text-decoration: none;
+    border-radius: 999px;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    font-family: "Oswald", "Oswald Fallback", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 1.65rem;
+    line-height: 1;
+    letter-spacing: 0;
+    text-shadow: none;
+    box-shadow: 0 0 18px var(--glow);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+  }
+  .vb-z7k[data-theme="light"] .vb-z7k__top,
+  .vb-z7k[data-theme="light"] .vb-z7k__top:link,
+  .vb-z7k[data-theme="light"] .vb-z7k__top:visited,
+  .vb-z7k[data-theme="light"] .vb-z7k__top:hover,
+  .vb-z7k[data-theme="light"] .vb-z7k__top:focus,
+  .vb-z7k[data-theme="light"] .vb-z7k__top:active { color: #1a0f08 !important; }
+  .vb-z7k__top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vb-z7k__top:hover { filter: brightness(1.05); }
+  
+  /* === Responsive === */
+  @media (max-width: 560px) {
+    .vb-z7k__wrap { width: min(100% - 1.25rem, 920px); }
+    .vb-z7k__acc > summary { padding: 0.85rem; }
+    .vb-z7k__shot { width: min(70%, 100%); }
+    .vb-z7k__hero-controls { top: 0.85rem; right: 0.85rem; }
+    .vb-z7k__hero-content { padding-top: 3.25rem; }
+    .vb-z7k__acc-summary-text strong { font-size: 1.15rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vb-z7k__top, .vb-z7k__acc-chevron, .vb-z7k__theme { transition: none; }
+  }
+    </style>
+  
+    <div class="vb-z7k__page">
+      <div class="vb-z7k__wrap">
+        <header class="vb-z7k__hero" style="background-image: url(&quot;https://static.tildacdn.com/tild3733-3732-4130-b935-343930396134/intro.webp&quot;);">
+          <div class="vb-z7k__hero-controls">
+            <button type="button" class="vb-z7k__theme" id="vb-z7k-theme" aria-label="Светлая тема" title="Светлая тема">
+              <span class="vb-z7k__theme-moon" aria-hidden="true">☾</span>
+              <span class="vb-z7k__theme-sun" aria-hidden="true">☀</span>
+            </button>
+          </div>
+          <div class="vb-z7k__hero-content">
+            <h1 id="vb-z7k-hero-title" class="vb-z7k__hero-title">Состязание альянсов</h1>
+            <p class="vb-z7k__hero-text">Расписание недели: что копить, что тратить и в какой день, чтобы забирать все сундуки и тащить альянс в топ.</p>
+          </div>
+        </header>
+  
+        <main class="vb-z7k__main">
+          <section class="vb-z7k__panel">
+            <h2 class="vb-z7k__panel-title">Как побеждать в VS? Почему это важно?</h2>
+            <p><strong>Гонка альянсов (VS)</strong> — это не просто соревнование, это ваш главный социальный лифт в игре.</p>
+            <div class="vb-z7k__chips">
+              <div class="vb-z7k__chip">
+                <span class="vb-z7k__chip-label">🚀 Максимальный буст</span>
+                <p>Вы растёте в 2–3 раза быстрее тех, кто тратит ресурсы хаотично.</p>
+              </div>
+              <div class="vb-z7k__chip">
+                <span class="vb-z7k__chip-label">🎁 Личные награды</span>
+                <p>Забираете все 9 сундуков этапа каждый день.</p>
+              </div>
+              <div class="vb-z7k__chip">
+                <span class="vb-z7k__chip-label">🛡 Сила альянса</span>
+                <p>Помогаете клану занять топовые места в рейтинге сервера.</p>
+              </div>
+            </div>
+            <div class="vb-z7k__hint">
+              💡 <strong>Золотое правило:</strong> не тратьте ускорения и ресурсы просто так. Дождитесь нужного дня, используйте их по инструкции ниже и забирайте <strong>максимальный профит!</strong>
+            </div>
+          </section>
+  
+          <h2 class="vb-z7k__section-title">📅 Расписание недели</h2>
+          <section class="vb-z7k__panel">
+            <div class="vb-z7k__weekday">
+              <article>
+                <h3>ВС — Подготовка</h3>
+                <p>📡 Копим радар · 🚚 Отряды на ночной сбор</p>
+              </article>
+              <article>
+                <h3>ПН — Радар, сбор, самолёт</h3>
+                <p>📡 Радар · 🚚 Сбор весь день · ✈️ Чипы, части, выносливость · ⭐ Немного опыта героя</p>
+              </article>
+              <article>
+                <h3>ВТ — Строительство</h3>
+                <p>🏗 Галочки зданий · ⌚ Ускорения стройки · 🟠 Спецоперации · 🚛 Конвой</p>
+              </article>
+              <article>
+                <h3>СР — Технологии</h3>
+                <p>📡 Радар · 🔬 Исследования и ускорения · 📘 Научные данные · 📦 Сундуки бойца</p>
+              </article>
+              <article>
+                <h3>ЧТ — Герои</h3>
+                <p>🎫 Карты найма · 🧩 Фрагменты героев · ⭐ Опыт и книги навыков</p>
+              </article>
+              <article>
+                <h3>ПТ — Боеготовность</h3>
+                <p>📡 Радар · 🏗 Стройка · 🔬 Исследования · 🪖 Тренировка солдат и ускорения</p>
+              </article>
+              <article>
+                <h3>СБ — Рейд</h3>
+                <p>⌚ Все виды ускорений · ⚔️ ПВП · 🟠 Спецоперации · 🚛 Конвой · 🛡 Щит или снять гарнизон</p>
+              </article>
+            </div>
+            <div class="vb-z7k__hint">💡 Многие дни VS совпадают с фазами <a href="/mission-ready">Готовности к миссии</a> — одна трата даёт очки сразу в двух событиях.</div>
+          </section>
+  
+          <h2 class="vb-z7k__section-title">Дни VS</h2>
+  
+          <div class="vb-z7k__accordion">
+            <details class="vb-z7k__acc" id="vb-z7k-sunday" open="">
+              <summary>
+                <span class="vb-z7k__acc-num">ВС</span>
+                <span class="vb-z7k__acc-summary-text">
+                  <strong>Воскресенье — Подготовка!</strong>
+                  <span>Завтра начинается новая серия фаз</span>
+                </span>
+                <span class="vb-z7k__acc-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="vb-z7k__acc-body">
+                <p><strong>Бойцы</strong>, чтобы занять высокие места, начинаем подготовку уже сейчс:</p>
+                <ul>
+                  <li><strong>📡 Радар:</strong> <strong><u>не используйте</u></strong> вызовы радара сегодня! Копим их на завтрашнее утро. Проходим задания без точек, иначе они исчезнут, но не нажимаем после.</li>
+                  <li><strong>🚚 Ресурсы:</strong> отправляйте все свободные отряды на сбор ресурсов в ночь, чтобы завершение было не ранее <strong>05:00 МСК</strong> (00:00 по серверу).</li>
+                </ul>
+                <div class="vb-z7k__hint vb-z7k__hint--ok">🔥 Завтра утром это даст нам отличный старт по очкам.</div>
+                <div class="vb-z7k__shots">
+                  <figure class="vb-z7k__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/sunday.webp">
+                    <img src="https://static.tildacdn.com/tild3666-3837-4339-b561-613862393339/sunday.webp" alt="Воскресенье: не трогать радар, поставить сбор на ночь" loading="lazy">
+                  </figure>
+                </div>
+              </div>
+            </details>
+  
+            <details class="vb-z7k__acc" id="vb-z7k-monday">
+              <summary>
+                <span class="vb-z7k__acc-num">ПН</span>
+                <span class="vb-z7k__acc-summary-text">
+                  <strong>Понедельник — Радар, сбор, самолёт</strong>
+                  <span>Фаза 1 · тратим накопленный радар и выносливость</span>
+                </span>
+                <span class="vb-z7k__acc-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="vb-z7k__acc-body">
+                <p>Сегодня зарабатываем очки следующими действиями:</p>
+                <ul>
+                  <li><strong>📡 События радара:</strong> завершайте все накопленные миссии.</li>
+                  <li><strong>✈️ Улучшение бойцов:</strong> используйте части бойцов, боевые чипы и выносливость (самолёт).</li>
+                  <li><strong>🛩 Ведомый:</strong> открывайте сундуки ведомого (открывается на 82-й день сервера).</li>
+                  <li><strong>⭐ Опыт героя:</strong> вливайте опыт (660 ед. = очки), но оставьте большую часть на четверг.</li>
+                  <li><strong>🚚 Сбор:</strong> как только отряды вернутся с ночного сбора, сразу отправляйте их снова. Сбор может идти весь день!</li>
+                </ul>
+                <div class="vb-z7k__hint">💡 <strong>Важно:</strong> готовим на завтра галочки построек, но не собираем их.</div>
+                <div class="vb-z7k__hint vb-z7k__hint--ok">🔥 Понедельник совпадает с фазой бойца в ГкМ — чипы и части тратим именно сегодня.</div>
+                <div class="vb-z7k__shots">
+                  <figure class="vb-z7k__shot vb-z7k__shot--wide" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/monday.webp">
+                    <img src="https://static.tildacdn.com/tild3965-3635-4837-a138-353836363535/monday.webp" alt="Понедельник: радар, сбор, самолёт, опыт героя" loading="lazy">
+                  </figure>
+                </div>
+              </div>
+            </details>
+  
+            <details class="vb-z7k__acc" id="vb-z7k-tuesday">
+              <summary>
+                <span class="vb-z7k__acc-num">ВТ</span>
+                <span class="vb-z7k__acc-summary-text">
+                  <strong>Вторник — Строительство</strong>
+                  <span>Фаза 2 · фокус на развитии базы</span>
+                </span>
+                <span class="vb-z7k__acc-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="vb-z7k__acc-body">
+                <p>Очки начисляются за:</p>
+                <ul>
+                  <li><strong>⌚ Ускорения:</strong> используйте минуты ускорения постройки.</li>
+                  <li><strong>🏗 Мощь:</strong> очки дают только за завершённые объекты строительства (можно строить всю неделю, но не нажимать галочки).</li>
+                  <li><strong>🟠 Спецоперации:</strong> выполняйте оранжевые миссии (используйте жетоны для обновления).</li>
+                  <li><strong>🚛 Конвой:</strong> отправляйте Легендарный транспортник (используйте контракты).</li>
+                </ul>
+                <div class="vb-z7k__hint">💡 <strong>Важно:</strong> вечером не трогайте радар — копим на завтра!</div>
+                <div class="vb-z7k__shots">
+                  <figure class="vb-z7k__shot vb-z7k__shot--wide" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/tuesday.webp">
+                    <img src="https://static.tildacdn.com/tild3435-6536-4436-b132-323364343566/tuesday.webp" alt="Вторник: не собирать радар, спецоперации, конвой, стройка" loading="lazy">
+                  </figure>
+                </div>
+              </div>
+            </details>
+  
+            <details class="vb-z7k__acc" id="vb-z7k-wednesday">
+              <summary>
+                <span class="vb-z7k__acc-num">СР</span>
+                <span class="vb-z7k__acc-summary-text">
+                  <strong>Среда — Технологии</strong>
+                  <span>Фаза 3 · день исследований и высоких технологий</span>
+                </span>
+                <span class="vb-z7k__acc-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="vb-z7k__acc-body">
+                <ul>
+                  <li><strong>📡 Радар:</strong> завершайте события радара, накопленные со вчерашнего вечера.</li>
+                  <li><strong>🔬 Исследования:</strong> используйте ускорения и завершайте технологии в лаборатории.</li>
+                  <li><strong>📘 Компоненты:</strong> тратьте научные данные (синие книги — ветки VS и Суперсолдаты) и открывайте сундуки с компонентами бойца.</li>
+                </ul>
+                <p>Очки за задания этапа:</p>
+                <div class="vb-z7k__score-grid">
+                  <div class="vb-z7k__score-row"><span>📡 Задание радара</span><strong>26 250 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>📦 Сундук компонентов истребителя ур. 1</span><strong>2 310 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>📘 1 научные данные</span><strong>640 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>🔬 +10 мощи исследования</span><strong>247 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>⌚ 1 минута ускорения исследования</span><strong>137 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>💎 1 алмаз набора</span><strong>35 очков</strong></div>
+                </div>
+                <div class="vb-z7k__hint vb-z7k__hint--ok">🔥 Знание — это сила и наши очки в рейтинге! Среда совпадает с фазой исследований в ГкМ.</div>
+                <div class="vb-z7k__shots">
+                  <figure class="vb-z7k__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/wednesday.webp">
+                    <img src="https://static.tildacdn.com/tild3864-3633-4637-b837-383961353231/wednesday.webp" alt="Среда: радар, исследования, научные данные, сундуки бойца" loading="lazy">
+                  </figure>
+                  <figure class="vb-z7k__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/wednesday-tasks.webp">
+                    <img src="https://static.tildacdn.com/tild3833-3065-4466-b638-323537316137/wednesday-tasks.webp" alt="Этап 3: Научные исследования" loading="lazy">
+                    <figcaption class="vb-z7k__shot-caption">Этап 3: Научные исследования</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </details>
+  
+            <details class="vb-z7k__acc" id="vb-z7k-thursday">
+              <summary>
+                <span class="vb-z7k__acc-num">ЧТ</span>
+                <span class="vb-z7k__acc-summary-text">
+                  <strong>Четверг — Герои</strong>
+                  <span>Фаза 4 · качаем наших лидеров</span>
+                </span>
+                <span class="vb-z7k__acc-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="vb-z7k__acc-body">
+                <ul>
+                  <li><strong>🎫 Найм:</strong> сначала используйте карты найма (есть шанс выбить фрагменты).</li>
+                  <li><strong>🧩 Фрагменты:</strong> тратьте фрагменты героев (мифические, эпические, редкие).</li>
+                  <li><strong>⭐ Опыт и навыки:</strong> используйте оставшийся опыт героя и книги навыков.</li>
+                  <li><strong>📡 Подготовка:</strong> копим радар для завтрашней фазы.</li>
+                </ul>
+                <p>Очки за задания этапа:</p>
+                <div class="vb-z7k__score-grid">
+                  <div class="vb-z7k__score-row"><span>🧩 1 ультраредкий фрагмент героя</span><strong>21 000 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>🧩 1 невероятно редкий фрагмент героя</span><strong>7 200 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>🎫 Нанять героя 1 раз</span><strong>3 919 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>🧩 1 суперредкий фрагмент героя</span><strong>2 100 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>📚 1 книга опыта навыков</span><strong>24 очка</strong></div>
+                  <div class="vb-z7k__score-row"><span>✨ 650 опыта героя</span><strong>2 очка</strong></div>
+                  <div class="vb-z7k__score-row"><span>💎 1 алмаз набора</span><strong>35 очков</strong></div>
+                </div>
+                <div class="vb-z7k__hint vb-z7k__hint--ok">❗ Сначала карты найма, и только потом универсальные фрагменты на звёзды — из найма могут выпасть нужные персональные осколки.</div>
+                <div class="vb-z7k__shots">
+                  <figure class="vb-z7k__shot vb-z7k__shot--wide" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/thursday.webp">
+                    <img src="https://static.tildacdn.com/tild3636-3534-4831-a362-643631613637/thursday.webp" alt="Четверг: не собирать радар, нанять, возвысить, прокачать" loading="lazy">
+                  </figure>
+                  <figure class="vb-z7k__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/thursday-tasks.webp">
+                    <img src="https://static.tildacdn.com/tild6363-3038-4238-a562-303265343438/thursday-tasks.webp" alt="Этап 4: Тренировка героев" loading="lazy">
+                    <figcaption class="vb-z7k__shot-caption">Этап 4: Тренировка героев</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </details>
+  
+            <details class="vb-z7k__acc" id="vb-z7k-friday">
+              <summary>
+                <span class="vb-z7k__acc-num">ПТ</span>
+                <span class="vb-z7k__acc-summary-text">
+                  <strong>Пятница — Боеготовность</strong>
+                  <span>Фаза 5 · самый активный день перед выходными</span>
+                </span>
+                <span class="vb-z7k__acc-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="vb-z7k__acc-body">
+                <p>Очки дают почти за всё:</p>
+                <ul>
+                  <li><strong>📡 Радар:</strong> закрываем утренние миссии.</li>
+                  <li><strong>🏗 Стройка и технологии:</strong> добиваем постройки и исследования (используем ускорения).</li>
+                  <li><strong>🪖 Армия:</strong> тренируйте солдат и используйте ускорения тренировок. Очки капают сразу после запуска таймера!</li>
+                </ul>
+                <p>Очки за задания этапа:</p>
+                <div class="vb-z7k__score-grid">
+                  <div class="vb-z7k__score-row"><span>📡 Задание радара</span><strong>26 250 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>🔬 +10 мощи исследования</span><strong>258 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>🏗 +10 силы постройки</span><strong>247 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>⌚ 1 минута ускорения тренировок / постройки / исследования</span><strong>137 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>🪖 Обучить солдата T1</span><strong>75 очков</strong></div>
+                  <div class="vb-z7k__score-row"><span>💎 1 алмаз набора</span><strong>35 очков</strong></div>
+                </div>
+                <div class="vb-z7k__shots">
+                  <figure class="vb-z7k__shot vb-z7k__shot--wide" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/friday.webp">
+                    <img src="https://static.tildacdn.com/tild6435-3837-4964-b037-353938623736/friday.webp" alt="Пятница: собирать радар, строить, исследовать, тренировать, ускорять" loading="lazy">
+                  </figure>
+                  <figure class="vb-z7k__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/friday-tasks.webp">
+                    <img src="https://static.tildacdn.com/tild6633-3063-4565-a466-363062326466/friday-tasks.webp" alt="Этап 5: Полная военная подготовка" loading="lazy">
+                    <figcaption class="vb-z7k__shot-caption">Этап 5: Полная военная подготовка</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </details>
+  
+            <details class="vb-z7k__acc" id="vb-z7k-saturday">
+              <summary>
+                <span class="vb-z7k__acc-num">СБ</span>
+                <span class="vb-z7k__acc-summary-text">
+                  <strong>Суббота — Рейд</strong>
+                  <span>Фаза 6 · решающий день недели</span>
+                </span>
+                <span class="vb-z7k__acc-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="vb-z7k__acc-body">
+                <p>Максимизируем результат:</p>
+                <ul>
+                  <li><strong>⌚ Ускорения:</strong> тратьте все виды ускорений (стройка, наука, тренировка, лечение).</li>
+                  <li><strong>⚔️ ПВП:</strong> очки за убийство солдат противника.</li>
+                  <li><strong>🟠 Спецоперации:</strong> выполняйте оранжевые миссии (используйте жетоны для обновления).</li>
+                  <li><strong>🚛 Конвой:</strong> отправляйте Легендарный транспортник (используйте контракты).</li>
+                </ul>
+                <div class="vb-z7k__hint">⚠️ <strong>Осторожно:</strong> очки тоже учитываются, но лучше побеждать! Покажем, на что способен наш альянс!</div>
+                <div class="vb-z7k__hint vb-z7k__hint--ok">
+                  🛡 Если снять гарнизон со стены (Линия обороны), солдаты не будут погибать при нападении на вас, но ваши ресурсы могут разграбить.<br>
+                  ❗ Если не хотите сражаться или боитесь нападения, пока спите/работаете, — <strong>наденьте щит</strong>.
+                </div>
+                <div class="vb-z7k__shots">
+                  <figure class="vb-z7k__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/vs/saturday-garrison.webp">
+                    <img src="https://static.tildacdn.com/tild3765-6131-4736-a430-393336323331/saturday-garrison.webp" alt="Как убрать солдат с гарнизона" loading="lazy">
+                    <figcaption class="vb-z7k__shot-caption">Как убрать солдат с гарнизона</figcaption>
+                  </figure>
+                </div>
+                <p style="margin-top:0.85rem">Подробную тактику обсуждайте с лидером или R4 альянса.</p>
+              </div>
+            </details>
+          </div>
+  
+          <section class="vb-z7k__panel vb-z7k__takeaway">
+            <h2 class="vb-z7k__panel-title">🔥 Самое главное</h2>
+            <ul>
+              <li><strong>Каждый день забираем все 9 сундуков этапа.</strong></li>
+              <li>📡 Радар копим с вечера и закрываем утром в ПН, СР и ПТ</li>
+              <li>🏗 Галочки построек готовим заранее и прожимаем во вторник</li>
+              <li>🔬 Исследования и научные данные — в среду</li>
+              <li>🎫 Сначала найм, потом фрагменты и опыт — в четверг</li>
+              <li>⌚ Ускорения не сливаем просто так — ждём нужного дня.</li>
+              <li>👉 Совмещайте с <a href="/mission-ready">Готовностью к миссии</a>: одна трата → ГкМ + VS → двойная выгода.</li>
+            </ul>
+          </section>
+        </main>
+      </div>
+  
+      <footer class="vb-z7k__footer">
+        <div class="vb-z7k__wrap">Неофициальный гайд сервера 98 · Z Route: Redemption</div>
+      </footer>
+    </div>
+  
+    <a class="vb-z7k__top" href="#" id="vb-z7k-top" aria-label="Наверх">↑</a>
+  
+    <div class="vb-z7k__lightbox" id="vb-z7k-lightbox" hidden="">
+      <button type="button" class="vb-z7k__lightbox-close" id="vb-z7k-lightbox-close" aria-label="Закрыть">×</button>
+      <img id="vb-z7k-lightbox-img" alt="">
+    </div>
+  
+    <script>
+  (function () {
+    var root = document.getElementById('vb-z7k-vs');
+    if (!root) return;
+  
+    /* === Theme === */
+    function applyTheme(theme) {
+      var next = theme === 'light' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('vb-z7k-theme', next); } catch (e) {}
+      var btn = document.getElementById('vb-z7k-theme');
+      if (btn) {
+        var label = next === 'light' ? 'Тёмная тема' : 'Светлая тема';
+        btn.setAttribute('aria-label', label);
+        btn.title = label;
+      }
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('vb-z7k-theme'); } catch (e) {}
+    if (!saved && window.matchMedia) {
+      saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    applyTheme(saved || 'dark');
+    var themeBtn = document.getElementById('vb-z7k-theme');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var cur = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        applyTheme(cur === 'light' ? 'dark' : 'light');
+      });
+    }
+  
+    /* === Back to top === */
+    var topBtn = document.getElementById('vb-z7k-top');
+    if (topBtn) {
+      function scrollY() {
+        return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      }
+      function syncTop() {
+        var threshold = Math.max(window.innerHeight, 500);
+        topBtn.classList.toggle('is-visible', scrollY() >= threshold);
+      }
+      topBtn.addEventListener('click', function (e) {
+        if (e) e.preventDefault();
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+        setTimeout(function () {
+          if (scrollY() > 0) window.scrollTo(0, 0);
+          syncTop();
+        }, 400);
+      });
+      window.addEventListener('scroll', syncTop, { passive: true });
+      window.addEventListener('resize', syncTop);
+      syncTop();
+    }
+  
+    /* === Lightbox === */
+    var lightbox = document.getElementById('vb-z7k-lightbox');
+    var lightboxImg = document.getElementById('vb-z7k-lightbox-img');
+    var lightboxClose = document.getElementById('vb-z7k-lightbox-close');
+  
+    if (lightbox && lightboxImg && lightboxClose) {
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '';
+        lightbox.hidden = false;
+      }
+      function closeLightbox() {
+        lightbox.hidden = true;
+        lightboxImg.removeAttribute('src');
+      }
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+      });
+      var shots = root.querySelectorAll('.vb-z7k__shot');
+      for (var i = 0; i < shots.length; i++) {
+        (function (box) {
+          box.addEventListener('click', function () {
+            var img = box.querySelector('img');
+            var src = box.getAttribute('data-full') || (img && (img.currentSrc || img.src));
+            if (src) openLightbox(src, img ? img.alt : '');
+          });
+        })(shots[i]);
+      }
+    }
+
+    /* === Accordion anchors === */
+    var items = root.querySelectorAll('.vb-z7k__acc[id]');
+    function openFromHash() {
+      var id = (window.location.hash || '').replace(/^#/, '');
+      if (!id || id === 'top') return;
+      var el = document.getElementById(id);
+      if (!el || !el.classList.contains('vb-z7k__acc')) return;
+      el.open = true;
+      window.setTimeout(function () {
+        el.scrollIntoView({ block: 'start' });
+      }, 60);
+    }
+    for (var j = 0; j < items.length; j++) {
+      (function (item) {
+        var summary = item.querySelector(':scope > summary');
+        if (summary && !summary.querySelector('.vb-z7k__anchor')) {
+          var a = document.createElement('a');
+          a.className = 'vb-z7k__anchor';
+          a.href = '#' + item.id;
+          a.title = 'Ссылка на раздел';
+          a.setAttribute('aria-label', 'Ссылка на раздел');
+          a.textContent = '#';
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            item.open = true;
+            try { history.replaceState(null, '', '#' + item.id); } catch (err) {}
+          });
+          var chevron = summary.querySelector('.vb-z7k__acc-chevron');
+          if (chevron) summary.insertBefore(a, chevron);
+          else summary.appendChild(a);
+        }
+        item.addEventListener('toggle', function () {
+          if (!item.open || !item.id) return;
+          try { history.replaceState(null, '', '#' + item.id); } catch (err) {}
+        });
+      })(items[j]);
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  })();
+    </script>
+  </section>

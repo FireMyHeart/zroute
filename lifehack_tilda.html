@@ -1,0 +1,2390 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    
+    /* =============================================================
+       Document-level: theme + page background
+       ============================================================= */
+    :root {
+      --bg: #0b0d10;
+      --panel: rgba(22, 27, 34, 0.92);
+      --line: rgba(255, 140, 66, 0.22);
+      --text: #f3ebe3;
+      --muted: #a89a8d;
+      --text-soft: #d2c6ba;
+      --text-hint: #f0d8c2;
+      --page-bg:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 100, 40, 0.18), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 20%, rgba(80, 40, 20, 0.25), transparent 50%),
+        linear-gradient(180deg, #0b0d10 0%, #10141a 40%, #0b0d10 100%);
+      --hint-bg: rgba(255, 140, 66, 0.08);
+      --chip-bg: rgba(0, 0, 0, 0.22);
+      --surface: rgba(0, 0, 0, 0.28);
+      --surface-2: rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+      --accent: #ff8c42;
+      --accent-2: #ffb347;
+      --ok: #3dd68c;
+      --glow: rgba(255, 140, 66, 0.35);
+      --radius: 18px;
+      --max: 920px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      --t-headline-font: 'TildaSans', Arial, sans-serif;
+      --t-text-font: 'TildaSans', Arial, sans-serif;
+      --font-display: 'Oswald', system-ui, sans-serif;
+      --font-body: 'Manrope', system-ui, sans-serif;
+      --font-size-body: 19px;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[data-theme="light"] {
+      --bg: #f3eee7;
+      --bg-2: #e8e1d7;
+      --panel: rgba(255, 252, 248, 0.96);
+      --line: rgba(196, 95, 26, 0.28);
+      --text: #1a1410;
+      --muted: #6b5e52;
+      --text-soft: #4a4038;
+      --text-hint: #3d342c;
+      --accent: #e06a28;
+      --accent-2: #c45a1a;
+      --danger: #c73a2c;
+      --ok: #1f9a5b;
+      --glow: rgba(224, 106, 40, 0.28);
+      --shadow: 0 14px 36px rgba(60, 35, 15, 0.12);
+      --page-bg:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(224, 106, 40, 0.14), transparent 55%),
+        radial-gradient(ellipse 55% 40% at 100% 15%, rgba(180, 120, 70, 0.12), transparent 50%),
+        linear-gradient(180deg, #f6f1ea 0%, #ebe4da 45%, #f6f1ea 100%);
+      --hint-bg: rgba(224, 106, 40, 0.1);
+      --chip-bg: rgba(255, 255, 255, 0.78);
+      --surface: rgba(28, 20, 14, 0.05);
+      --surface-2: rgba(28, 20, 14, 0.07);
+      --changed-bg: rgba(224, 106, 40, 0.12);
+      --changed-line: rgba(196, 95, 26, 0.65);
+      --new-bg: rgba(31, 154, 91, 0.12);
+      --new-line: rgba(31, 154, 91, 0.65);
+      color-scheme: light;
+    }
+    
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--t-text-font);
+      font-size: 19px;
+      color: var(--text);
+      background: var(--page-bg);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-top: 80px !important;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 70%);
+      z-index: 0;
+    }
+    
+    /* =============================================================
+       Section: Hero (vb-h9k)
+       ============================================================= */
+    .vb-h9k,
+    .vb-h9k * { box-sizing: border-box; }
+    .vb-h9k input,
+    .vb-h9k textarea,
+    .vb-h9k select { font: inherit; }
+    
+    .vb-h9k {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 2rem, var(--max));
+      margin: 1.25rem auto 0;
+    }
+    .vb-h9k__hero {
+      border-radius: calc(var(--radius) + 6px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      position: relative;
+      min-height: clamp(200px, 36vw, 360px);
+      background: #000 center / cover no-repeat;
+      background-image: url("https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/hero-banner.jpg");
+      background-position: center;
+      display: flex;
+      align-items: flex-start;
+    }
+    .vb-h9k__hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8,10,12,0.6) 0%, rgba(8,10,12,0.3) 60%, rgba(0,0,0,0.15) 100%),
+        linear-gradient(90deg, rgba(8,10,12,0.6), transparent 55%);
+    }
+    .vb-h9k__controls {
+      position: absolute;
+      z-index: 2;
+      top: clamp(1.25rem, 4vw, 2.25rem);
+      right: clamp(1.25rem, 4vw, 2.25rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.45rem;
+      max-width: calc(100% - 2.5rem);
+    }
+    .vb-h9k__theme-btn {
+      appearance: none;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 140, 66, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffb347;
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: 0.2s ease;
+      flex-shrink: 0;
+      font-family: var(--t-text-font);
+    }
+    .vb-h9k__theme-btn:hover {
+      border-color: rgba(255, 140, 66, 0.7);
+      box-shadow: 0 0 16px var(--glow);
+    }
+    html[data-theme="light"] .vb-h9k__theme-btn {
+      background: rgba(255, 255, 255, 0.85);
+      color: #c45a1a;
+      border-color: rgba(196, 95, 26, 0.35);
+    }
+    .vb-h9k__icon-sun { display: none; }
+    .vb-h9k__icon-moon { display: inline; }
+    html[data-theme="light"] .vb-h9k__icon-sun { display: inline; }
+    html[data-theme="light"] .vb-h9k__icon-moon { display: none; }
+    .vb-h9k__content {
+      position: relative;
+      z-index: 1;
+      padding: clamp(1.25rem, 4vw, 2.25rem);
+      max-width: 40rem;
+    }
+    .vb-h9k__title {
+      color: #f3ebe3;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      text-wrap: balance;
+      margin: calc(16px * 1.55 + 0.65rem) 0 0 0;
+      padding: 0;
+      border: 0;
+      box-sizing: border-box;
+      display: block;
+    }
+    .vb-h9k__title-line { display: block; }
+    .vb-h9k__title-line + .vb-h9k__title-line { margin-top: 0.35em; }
+    .vb-h9k__title-line--nowrap { white-space: nowrap; }
+    .vb-h9k__text {
+      color: #d9cfc4;
+      font-size: 1em;
+      max-width: 44ch;
+      font-family: var(--t-text-font);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+      margin: clamp(0.65rem, 1.6vw, 0.95rem) 0 0 0;
+      padding: 0;
+      border: 0;
+      box-sizing: border-box;
+      display: block;
+    }
+    @media (max-width: 560px) {
+      .vb-h9k__controls { top: 0.85rem; right: 0.85rem; }
+      .vb-h9k__content { padding-top: 3.25rem; }
+      .vb-h9k__title { font-size: clamp(1.45rem, 7.2vw, 2rem); }
+    }
+    
+    /* =============================================================
+       Section: Intro panel (vb-g7p)
+       ============================================================= */
+    .vb-g7p,
+    .vb-g7p * { box-sizing: border-box; }
+    .vb-g7p input,
+    .vb-g7p textarea,
+    .vb-g7p select { font: inherit; }
+    
+    .vb-g7p {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+      padding-top: 1.35rem;
+    }
+    .vb-g7p__panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.1rem, 3vw, 1.6rem);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+    }
+    .vb-g7p__title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: clamp(1.25rem, 3vw, 1.6rem);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+      color: var(--accent-2);
+      margin-bottom: 0.55rem;
+      text-wrap: balance;
+    }
+    .vb-g7p__text {
+      color: var(--text-soft);
+      font-size: 1em;
+      font-family: var(--t-text-font);
+    }
+    .vb-g7p__hint {
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid rgba(255, 140, 66, 0.4);
+      background: var(--hint-bg);
+      border-radius: 14px;
+      color: var(--text-hint);
+      font-size: 1em;
+      font-family: var(--t-text-font);
+    }
+    .vb-g7p__hint--strong {
+      border-color: rgba(61, 214, 140, 0.45);
+      background: rgba(61, 214, 140, 0.08);
+    }
+    .vb-g7p__panel a {
+      color: var(--accent-2);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    html[data-theme="light"] .vb-g7p__hint {
+      background: var(--hint-bg);
+      color: var(--text-hint);
+      border-color: rgba(196, 95, 26, 0.35);
+    }
+    html[data-theme="light"] .vb-g7p__hint--strong {
+      background: rgba(31, 154, 91, 0.1);
+      border-color: rgba(31, 154, 91, 0.4);
+    }
+    
+    /* =============================================================
+       Section: Main accordion (vb-m2r)
+       ============================================================= */
+    .vb-m2r,
+    .vb-m2r * { box-sizing: border-box; }
+    .vb-m2r input,
+    .vb-m2r textarea,
+    .vb-m2r select { font: inherit; }
+    
+    .vb-m2r {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+    .vb-m2r__title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: clamp(1.55rem, 3.5vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+      margin: 1.4rem 0 0.85rem;
+      color: var(--text);
+      text-wrap: balance;
+    }
+    .vb-m2r__accordion {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .vb-m2r__item {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 96px;
+    }
+    .vb-m2r__anchor {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--accent-2) !important;
+      text-decoration: none !important;
+      font-family: var(--t-headline-font);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1;
+      opacity: 0.5;
+    }
+    .vb-m2r__anchor:hover,
+    .vb-m2r__anchor:focus {
+      opacity: 1;
+      border-color: rgba(255, 140, 66, 0.35);
+    }
+    .vb-m2r__summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.15rem;
+      user-select: none;
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__summary::-webkit-details-marker { display: none; }
+    .vb-m2r__num {
+      flex-shrink: 0;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: var(--t-headline-font);
+      font-weight: 600;
+      font-size: 1rem;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #1a0f08;
+      box-shadow: 0 0 16px var(--glow);
+    }
+    .vb-m2r__summary-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .vb-m2r__summary-text strong {
+      display: block;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+      color: var(--accent-2);
+    }
+    .vb-m2r__summary-text span {
+      display: block;
+      font-size: 19px;
+      color: var(--muted);
+      margin-top: 0.15rem;
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__chevron {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 140, 66, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--accent-2);
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+    }
+    .vb-m2r__item[open] > .vb-m2r__summary {
+      border-bottom: 1px solid rgba(255, 140, 66, 0.14);
+    }
+    .vb-m2r__item[open] .vb-m2r__chevron { transform: rotate(180deg); }
+    .vb-m2r__body {
+      padding: 1rem 1.15rem 1.25rem;
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__body p {
+      color: var(--text-soft);
+      font-size: 1em;
+    }
+    .vb-m2r__body p + p { margin-top: 0.55rem; }
+    .vb-m2r__body ul {
+      margin: 0.55rem 0 0.2rem 0;
+      padding: 0;
+      list-style: none;
+      color: var(--text-soft);
+    }
+    .vb-m2r__body li {
+      margin: 0.28rem 0;
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__acc-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: clamp(1.25rem, 3vw, 1.6rem);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+      color: var(--accent-2);
+      margin: 1.75rem 0 0.55rem;
+      text-wrap: balance;
+    }
+    .vb-m2r__body li > strong,
+    .vb-m2r__body p strong,
+    .vb-m2r__body .vb-m2r__hint strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .vb-m2r__body ol {
+      margin: 0.55rem 0 0.2rem 1.1rem;
+      padding: 0;
+      color: var(--text-soft);
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__body ol li { margin: 0.28rem 0; }
+    .vb-m2r__body a {
+      color: var(--accent-2);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    
+    /* Hint */
+    .vb-m2r__hint {
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid rgba(255, 140, 66, 0.4);
+      background: var(--hint-bg);
+      border-radius: 14px;
+      color: var(--text-hint);
+      font-size: 1em;
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__hint--strong {
+      border-color: rgba(61, 214, 140, 0.45);
+      background: rgba(61, 214, 140, 0.08);
+    }
+    html[data-theme="light"] .vb-m2r__hint {
+      background: var(--hint-bg);
+      color: var(--text-hint);
+      border-color: rgba(196, 95, 26, 0.35);
+    }
+    html[data-theme="light"] .vb-m2r__hint--strong {
+      background: rgba(31, 154, 91, 0.1);
+      border-color: rgba(31, 154, 91, 0.4);
+    }
+    
+    /* Shots */
+    .vb-m2r__shots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+    .vb-m2r__shot {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.45rem;
+      cursor: zoom-in;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0;
+    }
+    .vb-m2r__shot img {
+      display: block;
+      width: auto;
+      max-width: min(180px, 42vw);
+      height: auto;
+      border-radius: 8px;
+    }
+    .vb-m2r__shot:hover,
+    .vb-m2r__shot:focus-within {
+      outline: 2px solid rgba(255, 140, 66, 0.45);
+      outline-offset: 2px;
+    }
+    .vb-m2r__shot-caption {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: min(180px, 42vw);
+      font-family: var(--t-text-font);
+    }
+    
+    .vb-m2r__shots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .vb-m2r__shots-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem 0.85rem;
+      align-items: stretch;
+    }
+    .vb-m2r__shots-grid--2-center {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: calc((100% - 1.7rem) * 2 / 3 + 0.85rem);
+      margin-inline: auto;
+    }
+    .vb-m2r__shots-grid--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem 0.85rem;
+      align-items: stretch;
+    }
+    @media (max-width: 560px) {
+      .vb-m2r__shots-grid--3 { grid-template-columns: 1fr; }
+      .vb-m2r__shots-grid--2-center {
+        grid-template-columns: 1fr;
+        max-width: none;
+      }
+      .vb-m2r__shots-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .vb-m2r__shots-grid .vb-m2r__shot {
+      width: 100%;
+      max-width: none;
+    }
+    .vb-m2r__shots-grid .vb-m2r__shot img {
+      width: 100%;
+      max-width: none;
+      height: auto;
+    }
+    .vb-m2r__shots-grid .vb-m2r__shot-caption { max-width: none; }
+    .vb-m2r__shots-grid--3 .vb-m2r__shot,
+    .vb-m2r__shots-grid--4 .vb-m2r__shot {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+      overflow: visible;
+    }
+    .vb-m2r__shots-grid--3 .vb-m2r__shot img,
+    .vb-m2r__shots-grid--4 .vb-m2r__shot img {
+      flex: 0 0 auto;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      background: transparent;
+    }
+    .vb-m2r__shots-grid--3 .vb-m2r__shot:hover,
+    .vb-m2r__shots-grid--3 .vb-m2r__shot:focus-within,
+    .vb-m2r__shots-grid--4 .vb-m2r__shot:hover,
+    .vb-m2r__shots-grid--4 .vb-m2r__shot:focus-within { outline: none; }
+    .vb-m2r__shots-grid--3 .vb-m2r__shot img:hover,
+    .vb-m2r__shots-grid--4 .vb-m2r__shot img:hover {
+      outline: 2px solid rgba(255, 140, 66, 0.45);
+      outline-offset: 2px;
+    }
+    .vb-m2r__shot-subtitle {
+      display: block;
+      margin-top: auto;
+      padding-top: 0.55rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--accent-2);
+      max-width: none;
+    }
+    
+    .vb-m2r__shots-featured {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .vb-m2r__shots-featured .vb-m2r__shot {
+      width: min(100%, 420px);
+      max-width: 100%;
+    }
+    .vb-m2r__shots-featured .vb-m2r__shot img {
+      width: 100%;
+      max-width: none;
+      height: auto;
+    }
+    .vb-m2r__shots-featured .vb-m2r__shot-caption { max-width: none; }
+    
+    .vb-m2r__shot--static {
+      display: block;
+      width: fit-content;
+      max-width: min(72%, 560px);
+      margin: 0.95rem auto 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.45rem;
+      cursor: default;
+    }
+    .vb-m2r__shot--static img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .vb-m2r__shot--static .vb-m2r__shot-caption { max-width: none; }
+    
+    .vb-m2r__shot--wide { width: 100%; max-width: 100%; }
+    
+    .vb-m2r__body .vb-m2r__shots { justify-content: center; }
+    .vb-m2r__body .vb-m2r__shot {
+      width: min(50%, 420px);
+      max-width: 100%;
+      margin-inline: auto;
+    }
+    .vb-m2r__body .vb-m2r__shots.vb-m2r__shots-grid {
+      display: grid;
+      width: 100%;
+      justify-content: stretch;
+    }
+    .vb-m2r__body .vb-m2r__shots-grid .vb-m2r__shot {
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+    }
+    .vb-m2r__body .vb-m2r__shots-grid--3 .vb-m2r__shot,
+    .vb-m2r__body .vb-m2r__shots-grid--4 .vb-m2r__shot {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+      overflow: visible;
+    }
+    .vb-m2r__body .vb-m2r__shot img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+    }
+    .vb-m2r__body .vb-m2r__shot:hover,
+    .vb-m2r__body .vb-m2r__shot:focus-within {
+      outline: 2px solid rgba(255, 140, 66, 0.45);
+      outline-offset: 2px;
+    }
+    .vb-m2r__body .vb-m2r__shot-caption { max-width: none; }
+    
+    @media (max-width: 560px) {
+      .vb-m2r__shot img,
+      .vb-m2r__shot-caption { max-width: min(150px, 46vw); }
+      .vb-m2r__body .vb-m2r__shot { width: min(70%, 100%); }
+      .vb-m2r__body .vb-m2r__shot img,
+      .vb-m2r__body .vb-m2r__shot-caption { max-width: 100%; }
+    }
+    
+    /* Research notes */
+    .vb-m2r__research-notes {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1rem 0 1.15rem;
+    }
+    .vb-m2r__research-note {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      padding: 0.85rem 1rem 1rem;
+    }
+    .vb-m2r__research-note h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--accent-2);
+      margin: 0 0 0.35rem;
+    }
+    .vb-m2r__research-note__title-lg {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .vb-m2r__research-note > p {
+      margin: 0 0 0.7rem;
+      color: var(--text-soft);
+      font-size: 0.95em;
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__research-note > p:last-child { margin-bottom: 0; }
+    .vb-m2r__research-skills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 0.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .vb-m2r__research-skills li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__research-skills img {
+      width: 78px;
+      height: 78px;
+      flex: 0 0 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 140, 66, 0.28);
+    }
+    .vb-m2r__research-skills span {
+      font-size: 0.88em;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .vb-m2r__research-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .vb-m2r__research-card {
+      width: 108px;
+      flex: 0 0 108px;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      display: block;
+    }
+    .vb-m2r__research-card--lg {
+      width: 162px;
+      flex-basis: 162px;
+    }
+    .vb-m2r__research-head-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-top: 0.15rem;
+    }
+    .vb-m2r__research-head-text h4 { margin: 0 0 0.4rem; }
+    .vb-m2r__research-head-text p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 0.95em;
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__research-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem 1rem;
+    }
+    .vb-m2r__research-inline .vb-m2r__research-card {
+      width: 96px;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      display: block;
+    }
+    .vb-m2r__research-inline .vb-m2r__research-skills {
+      flex: 0 1 auto;
+      width: max-content;
+      max-width: 100%;
+      margin-inline: auto;
+      grid-template-columns: repeat(3, max-content);
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .vb-m2r__research-inline .vb-m2r__research-skills li {
+      flex-direction: column;
+      gap: 0.25rem;
+      text-align: center;
+    }
+    .vb-m2r__research-inline .vb-m2r__research-skills img {
+      width: 96px;
+      height: 96px;
+      flex-basis: 96px;
+    }
+    .vb-m2r__research-inline .vb-m2r__research-skills span {
+      font-size: 0.72em;
+      color: var(--muted);
+    }
+    .vb-m2r__research-note .vb-m2r__shot--static {
+      margin: 0.15rem 0 0;
+      max-width: 200px;
+      margin-inline: 0;
+      padding: 0.35rem;
+    }
+    
+    @media (max-width: 560px) {
+      .vb-m2r__research-skills { grid-template-columns: 1fr; }
+      .vb-m2r__research-card { width: 88px; flex-basis: 88px; }
+      .vb-m2r__research-card--lg { width: 132px; flex-basis: 132px; }
+      .vb-m2r__research-inline .vb-m2r__research-skills {
+        grid-template-columns: repeat(3, max-content);
+        justify-content: center;
+        width: max-content;
+        max-width: 100%;
+        margin-inline: auto;
+      }
+      .vb-m2r__research-inline .vb-m2r__research-skills img {
+        width: 84px;
+        height: 84px;
+        flex-basis: 84px;
+      }
+    }
+    html[data-theme="light"] .vb-m2r__research-note { background: var(--surface); }
+
+    .vb-m2r__memo-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin: 0.85rem 0 1.2rem;
+    }
+    .vb-m2r__memo-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      min-width: 0;
+    }
+    .vb-m2r__memo-card--wide { grid-column: 1 / -1; }
+    .vb-m2r__memo-head {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 0.85rem;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      color: #fff;
+    }
+    .vb-m2r__memo-ico {
+      flex-shrink: 0;
+      width: 1.65rem;
+      height: 1.65rem;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+    .vb-m2r__memo-card--trials .vb-m2r__memo-head { background: #e07a3a; }
+    .vb-m2r__memo-card--ally .vb-m2r__memo-head { background: #3d8fd1; }
+    .vb-m2r__memo-card--vip .vb-m2r__memo-head { background: #2fa37a; }
+    .vb-m2r__memo-card--honor .vb-m2r__memo-head { background: #d4a017; }
+    .vb-m2r__memo-card--gems .vb-m2r__memo-head { background: #7b5ea7; }
+    .vb-m2r__memo-card--cart .vb-m2r__memo-head { background: #e06a8a; }
+    .vb-m2r__memo-card--radar .vb-m2r__memo-head { background: #4a90c8; }
+    .vb-m2r__memo-card--army .vb-m2r__memo-head { background: #4caf7a; }
+    .vb-m2r__memo-card--build .vb-m2r__memo-head { background: #e07a3a; }
+    .vb-m2r__memo-card--ladder .vb-m2r__memo-head { background: #8b6bb5; }
+    .vb-m2r__memo-card--sci .vb-m2r__memo-head { background: #4aa3d4; }
+    .vb-m2r__memo-card--gift .vb-m2r__memo-head { background: #e06a8a; }
+    .vb-m2r__memo-body {
+      padding: 0.75rem 0.85rem 0.95rem;
+      font-size: 1em;
+      color: var(--text-soft);
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__memo-body p { margin: 0 0 0.45rem; color: var(--text-soft); font-size: 1em; }
+    .vb-m2r__memo-body p:last-child { margin-bottom: 0; }
+    .vb-m2r__body .vb-m2r__memo-body strong,
+    .vb-m2r__body .vb-m2r__memo-body p strong,
+    .vb-m2r__body .vb-m2r__memo-body li > strong {
+      font-family: var(--t-text-font);
+      font-size: inherit;
+      font-weight: 700;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--accent);
+    }
+    .vb-m2r__memo-label {
+      font-weight: 700;
+      color: var(--accent-2);
+      margin: 0.15rem 0 0.35rem;
+    }
+    .vb-m2r__body ol.vb-m2r__memo-ol,
+    .vb-m2r__body ul.vb-m2r__memo-ul {
+      list-style: none;
+      margin: 0.2rem 0 0.45rem;
+      padding: 0;
+    }
+    .vb-m2r__memo-ol { counter-reset: memo; }
+    .vb-m2r__memo-ol > li,
+    .vb-m2r__memo-ul > li {
+      display: block;
+      margin: 0.45rem 0;
+      color: var(--text-soft);
+      font-size: 1em;
+    }
+    .vb-m2r__memo-ol > li { counter-increment: memo; }
+    .vb-m2r__memo-ol > li::before {
+      content: counter(memo);
+      display: inline-grid;
+      place-items: center;
+      width: 1.4rem;
+      height: 1.4rem;
+      margin-right: 0.4rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      background: #e07a3a;
+      vertical-align: -0.15em;
+    }
+    .vb-m2r__memo-card--ally .vb-m2r__memo-ol > li::before { background: #3d8fd1; }
+    .vb-m2r__memo-card--vip .vb-m2r__memo-ol > li::before { background: #2fa37a; }
+    .vb-m2r__memo-card--honor .vb-m2r__memo-ol > li::before { background: #d4a017; }
+    .vb-m2r__memo-card--gems .vb-m2r__memo-ol > li::before { background: #7b5ea7; }
+    .vb-m2r__memo-card--ladder .vb-m2r__memo-ol > li::before { background: #8b6bb5; }
+    .vb-m2r__memo-card--sci .vb-m2r__memo-ol > li::before { background: #4aa3d4; }
+    .vb-m2r__memo-ul > li::before {
+      content: "•";
+      display: inline;
+      margin-right: 0.4rem;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    .vb-m2r__memo-note {
+      margin: 0.45rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .vb-m2r__memo-note > li {
+      position: relative;
+      padding-left: 0.85rem;
+      margin: 0.4rem 0 0;
+      color: var(--text-soft);
+      font-size: 1em;
+    }
+    .vb-m2r__memo-note > li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    .vb-m2r__memo-sub {
+      display: block;
+      margin: 0.2rem 0 0 1.9rem;
+      font-size: 0.95em;
+      color: var(--muted);
+    }
+    @media (max-width: 700px) {
+      .vb-m2r__memo-row { grid-template-columns: 1fr; }
+    }
+    html[data-theme="light"] .vb-m2r__research-skills img,
+    html[data-theme="light"] .vb-m2r__research-inline .vb-m2r__research-card,
+    html[data-theme="light"] .vb-m2r__research-head .vb-m2r__research-card {
+      background: rgba(28, 20, 14, 0.06);
+    }
+    html[data-theme="light"] .vb-m2r__shots-grid--3 .vb-m2r__shot,
+    html[data-theme="light"] .vb-m2r__shots-grid--4 .vb-m2r__shot { background: transparent; }
+    
+    /* Gear quality */
+    .vb-m2r__gear-quality-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1rem;
+      margin: 0.85rem 0 1rem;
+    }
+    .vb-m2r__gear-quality {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      flex: 0 0 auto;
+    }
+    .vb-m2r__gear-quality img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .vb-m2r__gear-quality__mark {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      line-height: 1;
+      font-weight: 900;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+    }
+    .vb-m2r__gear-quality--ok .vb-m2r__gear-quality__mark {
+      right: 0;
+      bottom: -2px;
+      color: #3dd68c;
+      font-size: 2.85rem;
+      font-weight: 900;
+      -webkit-text-stroke: 1px rgba(0, 0, 0, 0.35);
+    }
+    .vb-m2r__gear-quality--no::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 8, 8, 0.28);
+      z-index: 1;
+    }
+    .vb-m2r__gear-quality--no .vb-m2r__gear-quality__mark {
+      inset: 0;
+      display: block;
+      color: transparent;
+      font-size: 0;
+      text-shadow: none;
+    }
+    .vb-m2r__gear-quality--no .vb-m2r__gear-quality__mark::before,
+    .vb-m2r__gear-quality--no .vb-m2r__gear-quality__mark::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 78%;
+      height: 3px;
+      background: #ff4d4d;
+      border-radius: 2px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .vb-m2r__gear-quality--no .vb-m2r__gear-quality__mark::before { transform: translate(-50%, -50%) rotate(45deg); }
+    .vb-m2r__gear-quality--no .vb-m2r__gear-quality__mark::after { transform: translate(-50%, -50%) rotate(-45deg); }
+    
+    .vb-m2r__gear-workshop {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem 1.1rem;
+      margin: 0.15rem 0 1rem;
+      flex-wrap: wrap;
+    }
+    .vb-m2r__gear-workshop-photos {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex: 0 0 auto;
+    }
+    .vb-m2r__gear-workshop-photos .vb-m2r__shot {
+      display: block;
+      width: 200px;
+      max-width: 42vw;
+      margin: 0;
+      padding: 0.4rem;
+      cursor: zoom-in;
+      flex: 0 0 auto;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+    .vb-m2r__gear-workshop-photos .vb-m2r__shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: none !important;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: 12px;
+      background: transparent;
+    }
+    .vb-m2r__gear-workshop-icon {
+      width: 144px;
+      height: 144px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      display: block;
+      flex: 0 0 144px;
+      cursor: default;
+    }
+    .vb-m2r__gear-workshop-text {
+      flex: 1 1 200px;
+      min-width: 0;
+      color: var(--text-soft);
+      font-size: 0.98em;
+      line-height: 1.45;
+      font-family: var(--t-text-font);
+    }
+    
+    .vb-m2r__gear-dismantle {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem 1.1rem;
+      margin: 0.15rem 0 1.1rem;
+      flex-wrap: wrap;
+    }
+    .vb-m2r__gear-dismantle .vb-m2r__shot {
+      display: block;
+      width: 220px;
+      max-width: 48vw;
+      margin: 0;
+      padding: 0.4rem;
+      cursor: zoom-in;
+      flex: 0 0 auto;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+    .vb-m2r__gear-dismantle .vb-m2r__shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: none !important;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .vb-m2r__gear-dismantle-side {
+      flex: 1 1 220px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .vb-m2r__gear-dismantle-side p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 0.98em;
+      line-height: 1.45;
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__gear-dismantle-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.75rem;
+    }
+    .vb-m2r__gear-dismantle-actions img {
+      width: 108px;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      display: block;
+    }
+    
+    .vb-m2r__gear-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.55rem 0.65rem;
+      margin: 0.85rem 0 0.35rem;
+    }
+    .vb-m2r__gear-flow-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      max-width: 140px;
+      text-align: center;
+    }
+    .vb-m2r__gear-flow-step img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      display: block;
+      padding: 0.35rem;
+    }
+    .vb-m2r__gear-flow-step span {
+      font-size: 0.95em;
+      line-height: 1.35;
+      color: var(--text-soft);
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__gear-flow-step span strong,
+    .vb-m2r__gear-flow-pair span strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .vb-m2r__gear-flow-pair {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      max-width: 220px;
+      text-align: center;
+    }
+    .vb-m2r__gear-flow-pair-photos {
+      display: flex;
+      gap: 0.45rem;
+    }
+    .vb-m2r__gear-flow-pair-photos img {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.35);
+      display: block;
+      padding: 0.3rem;
+    }
+    .vb-m2r__gear-flow-pair span {
+      font-size: 0.95em;
+      line-height: 1.35;
+      color: var(--text-soft);
+      font-family: var(--t-text-font);
+    }
+    .vb-m2r__gear-flow-arrow {
+      align-self: center;
+      color: var(--accent-2);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-top: 1.6rem;
+      flex: 0 0 auto;
+    }
+    @media (max-width: 560px) {
+      .vb-m2r__gear-quality { width: 92px; height: 92px; }
+      .vb-m2r__gear-quality--no .vb-m2r__gear-quality__mark::before,
+      .vb-m2r__gear-quality--no .vb-m2r__gear-quality__mark::after { height: 2.5px; width: 76%; }
+      .vb-m2r__gear-quality--ok .vb-m2r__gear-quality__mark { font-size: 2.35rem; }
+      .vb-m2r__gear-workshop-photos .vb-m2r__shot { width: min(180px, 48vw); max-width: 180px; }
+      .vb-m2r__gear-workshop-icon { width: 120px; height: 120px; flex-basis: 120px; }
+      .vb-m2r__gear-dismantle .vb-m2r__shot { width: min(200px, 70vw); max-width: 70vw; }
+      .vb-m2r__gear-dismantle-actions img { width: 96px; }
+      .vb-m2r__gear-flow { gap: 0.45rem 0.4rem; }
+      .vb-m2r__gear-flow-step img { width: 78px; height: 78px; }
+      .vb-m2r__gear-flow-pair-photos img { width: 72px; height: 72px; }
+      .vb-m2r__gear-flow-arrow { font-size: 1.35rem; margin-top: 1.2rem; }
+    }
+    
+    /* Code block */
+    .vb-m2r__code-block {
+      margin-top: 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+    }
+    .vb-m2r__code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.45rem 0.75rem;
+      border-bottom: 1px solid rgba(255, 140, 66, 0.14);
+    }
+    .vb-m2r__code-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: var(--t-headline-font);
+    }
+    .vb-m2r__copy-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 140, 66, 0.35);
+      background: transparent;
+      color: var(--accent-2);
+      font-family: var(--t-text-font);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    .vb-m2r__copy-btn:hover { filter: brightness(1.08); }
+    .vb-m2r__copy-btn--copied {
+      color: #0d2818;
+      background: linear-gradient(135deg, var(--ok), #2bb673);
+      border-color: transparent;
+    }
+    .vb-m2r__code-block pre {
+      margin: 0;
+      padding: 0.85rem 0.95rem;
+      overflow-x: auto;
+    }
+    .vb-m2r__code-block code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--text-hint);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    html[data-theme="light"] .vb-m2r__code-block { background: rgba(28, 20, 14, 0.06); }
+    
+    @media (max-width: 560px) {
+      .vb-m2r__summary { padding: 0.85rem; }
+    }
+    
+    /* =============================================================
+       Section: Takeaway (vb-t5w)
+       ============================================================= */
+    .vb-t5w,
+    .vb-t5w * { box-sizing: border-box; }
+    .vb-t5w input,
+    .vb-t5w textarea,
+    .vb-t5w select { font: inherit; }
+    
+    .vb-t5w {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+    .vb-t5w__panel {
+      background:
+        linear-gradient(135deg, rgba(255, 140, 66, 0.12), rgba(255, 90, 69, 0.06)),
+        var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.1rem, 3vw, 1.6rem);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+    }
+    .vb-t5w__title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: clamp(1.55rem, 3.5vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      margin-bottom: 0.65rem;
+      text-wrap: balance;
+    }
+    .vb-t5w__list {
+      margin: 0.65rem 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--text-soft);
+      font-family: var(--t-text-font);
+    }
+    .vb-t5w__list li {
+      margin: 0.4rem 0;
+    }
+    .vb-t5w__list strong { color: var(--accent); font-weight: 800; }
+    
+    /* =============================================================
+       Section: Footer (vb-f1n)
+       ============================================================= */
+    .vb-f1n,
+    .vb-f1n * { box-sizing: border-box; }
+    .vb-f1n input,
+    .vb-f1n textarea,
+    .vb-f1n select { font: inherit; }
+    
+    .vb-f1n {
+      border-top: 1px solid rgba(255, 140, 66, 0.12);
+      padding: 1.4rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      font-family: var(--t-text-font);
+    }
+    
+    /* =============================================================
+       Section: Top link (vb-q3x)
+       ============================================================= */
+    .vb-q3x,
+    .vb-q3x * { box-sizing: border-box; }
+    .vb-q3x input,
+    .vb-q3x textarea,
+    .vb-q3x select { font: inherit; }
+    
+    .vb-q3x__link {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #1a0f08 !important;
+      text-decoration: none;
+      border-radius: 999px;
+      width: 2.75rem;
+      height: 2.75rem;
+      display: grid;
+      place-items: center;
+      font-family: var(--t-headline-font);
+      font-weight: 600;
+      font-size: 1.65rem;
+      line-height: 1;
+      letter-spacing: 0;
+      text-shadow: none;
+      -webkit-font-smoothing: antialiased;
+      box-shadow: 0 0 18px var(--glow);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+    }
+    .vb-q3x__link--visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .vb-q3x__link:hover { filter: brightness(1.05); }
+    
+    /* =============================================================
+       Section: Lightbox (vb-l8k)
+       ============================================================= */
+    .vb-l8k,
+    .vb-l8k * { box-sizing: border-box; }
+    .vb-l8k input,
+    .vb-l8k textarea,
+    .vb-l8k select { font: inherit; }
+    
+    .vb-l8k__overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: calc(80px + 1.25rem) 1.25rem 1.25rem;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(4px);
+    }
+    .vb-l8k__overlay[hidden] { display: none; }
+    .vb-l8k__img {
+      display: block;
+      max-width: min(100%, 960px);
+      max-height: calc(100vh - 80px - 2.5rem);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+    }
+    .vb-l8k__close {
+      position: fixed;
+      top: calc(80px + 0.85rem);
+      right: 0.85rem;
+      z-index: 1001;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(20, 14, 10, 0.85);
+      color: #fff;
+      font-size: 1.85rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-family: var(--t-text-font);
+    }
+    .vb-l8k__close:hover { background: #ff8c42; }
+    body.vb-lightbox-open { overflow: hidden; }
+    
+    /* Responsive shell */
+    @media (max-width: 560px) {
+      .vb-h9k,
+      .vb-g7p,
+      .vb-m2r,
+      .vb-t5w { width: min(100% - 1.25rem, var(--max)); }
+    }
+    </style>
+    
+    <section class="vb-h9k" id="top" data-vibeblock-unique-section="yes" data-section-name="Герой" aria-labelledby="vb-h9k-title">
+      <div class="vb-h9k__hero" style="background-image: url(&quot;https://static.tildacdn.com/tild3466-3338-4633-b234-646665373337/hero-banner.jpg&quot;);">
+        <div class="vb-h9k__controls">
+          <button type="button" class="vb-h9k__theme-btn" id="theme-toggle" aria-label="Светлая тема" title="Светлая тема">
+            <span class="vb-h9k__icon-moon" aria-hidden="true">☾</span>
+            <span class="vb-h9k__icon-sun" aria-hidden="true">☀</span>
+          </button>
+        </div>
+        <div class="vb-h9k__content">
+          <h1 class="vb-h9k__title" id="vb-h9k-title">
+      <span class="vb-h9k__title-line">Лайфхаки</span>
+      <span class="vb-h9k__title-line vb-h9k__title-line--nowrap">для старта</span>
+    </h1>
+          <p class="vb-h9k__text">Короткие советы для старта и роста: куда качать базу, как не сливать ресурсы и где брать максимум выгоды.</p>
+        </div>
+      </div>
+    </section>
+    
+    <section class="vb-g7p" data-vibeblock-unique-section="yes" data-section-name="Вступление" aria-labelledby="vb-g7p-title" id="begin">
+      <div class="vb-g7p__panel">
+        <h2 class="vb-g7p__title" id="vb-g7p-title">Основные моменты</h2>
+        <p class="vb-g7p__text">Раздел помогает быстрее войти в игру и не тратить ресурсы впустую. Ниже — приоритеты по постройкам, исследованиям, героям, экипировке, грабежам, VIP и донату.</p>
+        <div class="vb-g7p__hint">💡 Многие советы работают лучше, если совмещать их с <a href="/vs">VS</a> и <a href="/mission-ready">Готовностью к миссии</a>.</div>
+      </div>
+    </section>
+    
+    <section class="vb-m2r" data-vibeblock-unique-section="yes" data-section-name="Разделы" aria-labelledby="vb-m2r-title">
+      <h2 class="vb-m2r__title" id="vb-m2r-title">Разделы</h2>
+    
+      <div class="vb-m2r__accordion">
+    
+        <details class="vb-m2r__item" id="start" open="">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">1</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Быстрый старт</strong>
+              <span>Качаем уровень базы, а не всё подряд</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <p>Ваша главная задача — улучшать постройки, которые повышают <strong>уровень базы</strong>. С каждым новым уровнем для улучшений нужно всё больше ресурсов, поэтому важно распоряжаться ими разумно и не тратить на второстепенные цели.</p>
+            <div class="vb-m2r__hint vb-m2r__hint--strong">🔥 При быстрой прокачке не нужно улучшать все здания и героев одновременно. Сначала — ключевые постройки.</div>
+          </div>
+        </details>
+    
+        <details class="vb-m2r__item" id="buildings">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">2</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Какие постройки качать первыми</strong>
+              <span>Приоритеты на старте и таблицы улучшений</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <p>В первую очередь:</p>
+            <ul>
+              <li>🔹 <strong>База</strong></li>
+              <li>🔹 <strong>Отдел альфа-исследований</strong></li>
+              <li>🔹 <strong>Центр специальной подготовки</strong> — поначалу фокус на танках, потом тактики и штурм</li>
+              <li>🔹 <strong>Полигоны</strong></li>
+              <li>🔹 <strong>Госпитали</strong> — сначала сосредоточьтесь на одном</li>
+              <li>🔹 <strong>Центр альянса</strong> — помощь на стройку и исследования</li>
+            </ul>
+            <div class="vb-m2r__shots vb-m2r__shots-grid vb-m2r__shots-grid--3">
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-base.webp?v=7">
+                <img src="https://static.tildacdn.com/tild3962-3431-4561-b263-656233356364/building-base.webp" alt="База" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">База (главная постройка)</figcaption>
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-hospital.webp?v=7">
+                <img src="https://static.tildacdn.com/tild3739-6234-4139-b831-383866623737/building-hospital.webp" alt="Госпиталь" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Госпиталь</figcaption>
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-training-center.webp?v=7">
+                <img src="https://static.tildacdn.com/tild3562-3934-4639-b361-383531316239/building-training-ce.webp" alt="Центр специальной подготовки" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Центр специальной подготовки</figcaption>
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-alliance-center.webp?v=7">
+                <img src="https://static.tildacdn.com/tild6431-3766-4562-b730-663663336464/building-alliance-ce.webp" alt="Центр альянса" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Центр альянса</figcaption>
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-polygon.webp?v=7">
+                <img src="https://static.tildacdn.com/tild3165-3534-4335-b730-666362336534/building-polygon.webp" alt="Полигон" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Полигон</figcaption>
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-alpha-research.webp?v=7">
+                <img src="https://static.tildacdn.com/tild6337-3764-4635-b033-386661636530/building-alpha-resea.webp" alt="Отдел альфа-исследований" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Отдел альфа-исследований</figcaption>
+              </figure>
+            </div>
+            <ul>
+              <li>🔹 <strong>Тренировочные лагеря солдат</strong></li>
+              <li>🔹 <strong>Инженерный отдел</strong> — часто забывают, а на старте сильно режет время стройки</li>
+            </ul>
+            <div class="vb-m2r__shots vb-m2r__shots-grid vb-m2r__shots-grid--3 vb-m2r__shots-grid--2-center">
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-training-camp.webp?v=1">
+                <img src="https://static.tildacdn.com/tild6561-6132-4766-b135-316335313966/building-training-ca.webp" alt="Тренировочные лагеря солдат" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Тренировочные лагеря солдат</figcaption>
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-engineering.webp?v=1">
+                <img src="https://static.tildacdn.com/tild3832-3031-4333-b132-336562393337/building-engineering.webp" alt="Инженерный отдел" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Инженерный отдел</figcaption>
+              </figure>
+            </div>
+            <p style="margin-top:1.35rem">Шахты, фермы, нефтяные качалки и прочие ресурсные здания — <strong>в последнюю очередь</strong>. Основной поток ресурсов идёт от активности: охота, события, грабежи.</p>
+            <div class="vb-m2r__shots vb-m2r__shots-grid vb-m2r__shots-grid--4">
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-resource-farm.webp?v=1">
+                <img src="https://static.tildacdn.com/tild6165-3166-4964-a535-383630373962/building-resource-fa.webp" alt="Ферма" loading="lazy">
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-resource-iron.webp?v=1">
+                <img src="https://static.tildacdn.com/tild3066-3436-4632-b263-366431306436/building-resource-ir.webp" alt="Железо" loading="lazy">
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-resource-exp.webp?v=1">
+                <img src="https://static.tildacdn.com/tild6665-3830-4162-a165-646639653630/building-resource-ex.webp" alt="Опыт" loading="lazy">
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-resource-oil.webp?v=1">
+                <img src="https://static.tildacdn.com/tild3235-3433-4462-a563-316162646138/building-resource-oi.webp" alt="Нефтяная качалка" loading="lazy">
+              </figure>
+            </div>
+            <p style="margin-top:1.35rem">Из ресурсных зданий можно выделить:</p>
+            <ul>
+              <li>🔹 <strong>Фабрика по обработке сплавов</strong></li>
+              <li>🔹 <strong>Фабрика материалов снаряжения</strong></li>
+            </ul>
+            <div class="vb-m2r__shots vb-m2r__shots-grid vb-m2r__shots-grid--3 vb-m2r__shots-grid--2-center">
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-resource-alloy.webp?v=2">
+                <img src="https://static.tildacdn.com/tild3164-3033-4732-b063-623764383664/building-resource-al.webp" alt="Фабрика по обработке сплавов" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Фабрика по обработке сплавов</figcaption>
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-resource-ore.webp?v=2">
+                <img src="https://static.tildacdn.com/tild3734-3738-4461-a164-363237663631/building-resource-or.webp" alt="Фабрика материалов снаряжения" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Фабрика материалов снаряжения</figcaption>
+              </figure>
+            </div>
+            <p style="margin-top:1.35rem">Также не забывайте качать:</p>
+            <ul>
+              <li>🔹 <strong>Сторожевую башню</strong></li>
+              <li>🔹 <strong>Дрон разведки</strong></li>
+            </ul>
+            <div class="vb-m2r__shots vb-m2r__shots-grid vb-m2r__shots-grid--3 vb-m2r__shots-grid--2-center">
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-watchtower.webp?v=1">
+                <img src="https://static.tildacdn.com/tild3235-3433-4432-b634-306636633334/building-watchtower.webp" alt="Сторожевая башня" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Сторожевая башня</figcaption>
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-recon-drone.webp?v=1">
+                <img src="https://static.tildacdn.com/tild3338-3865-4631-a136-383434353565/building-recon-drone.webp" alt="Дрон разведки" loading="lazy">
+                <figcaption class="vb-m2r__shot-subtitle">Дрон разведки</figcaption>
+              </figure>
+            </div>
+            <h3 class="vb-m2r__acc-title">Таблицы улучшений базы</h3>
+            <div class="vb-m2r__shots vb-m2r__shots-featured">
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/base-table-1.webp?v=1">
+                <img src="https://static.tildacdn.com/tild3938-6332-4836-b566-653638613439/base-table-1.webp" alt="Таблицы улучшений базы: требования по уровням" loading="lazy">
+              </figure>
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/base-table-3.webp">
+                <img src="https://static.tildacdn.com/tild6665-6438-4561-a130-393962343166/eaa823fc-5f82-43d1-b.png" alt="Таблица улучшений базы" loading="lazy">
+              </figure>
+            </div>
+          </div>
+        </details>
+    
+        <details class="vb-m2r__item" id="research">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">3</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Прокачка исследований</strong>
+              <span>Приоритетные ветки, научные данные и PvP</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <p>Приоритет в исследованиях:</p>
+            <ul>
+              <li>🔹 <strong>Разработать</strong></li>
+              <li>🔹 <strong>Отряд 1</strong></li>
+              <li>🔹 <strong>VS</strong></li>
+              <li>🔹 <strong>Герой</strong> — для начала стоит прокачать ветку героев</li>
+              <li>🔹 <strong>Полное развитие</strong></li>
+              <li>🔹 <strong>Супер солдаты</strong></li>
+            </ul>
+    
+            <div class="vb-m2r__research-notes">
+              <section class="vb-m2r__research-note">
+                <div class="vb-m2r__research-head">
+                  <img class="vb-m2r__research-card" src="https://static.tildacdn.com/tild3362-6664-4130-b663-373038616665/research-card-develo.webp" alt="Разработать" loading="lazy">
+                  <div class="vb-m2r__research-head-text">
+                    <h4 class="vb-m2r__research-note__title-lg">Разработать</h4>
+                    <p>Это критически важный раздел, влияющий на скорость вашего развития.</p>
+                  </div>
+                </div>
+                <ul class="vb-m2r__research-skills">
+                  <li>
+                    <img src="https://static.tildacdn.com/tild3630-6130-4366-b035-326262336233/icon-hammer.png" alt="" loading="lazy">
+                    <span>Скорость строительства</span>
+                  </li>
+                  <li>
+                    <img src="https://static.tildacdn.com/tild3566-3865-4736-a434-653331633965/icon-flask.png" alt="" loading="lazy">
+                    <span>Скорость исследований</span>
+                  </li>
+                  <li>
+                    <img src="https://static.tildacdn.com/tild6636-6365-4662-a663-326331346334/icon-training-camp.png" alt="" loading="lazy">
+                    <span>Лимит тренировки солдат</span>
+                  </li>
+                  <li>
+                    <img src="https://static.tildacdn.com/tild3664-6232-4264-a266-643631653538/icon-survivor.png" alt="" loading="lazy">
+                    <span>Скорость обучения солдат</span>
+                  </li>
+                  <li>
+                    <img src="https://static.tildacdn.com/tild3864-3539-4533-b136-343039306633/icon-hospital.png" alt="" loading="lazy">
+                    <span>Вместимость госпиталя</span>
+                  </li>
+                  <li>
+                    <img src="https://static.tildacdn.com/tild3630-6130-4366-b035-326262336233/icon-hammer.png" alt="" loading="lazy">
+                    <span>Уменьшение стоимости ресурсов на строительство и исследования</span>
+                  </li>
+                </ul>
+              </section>
+    
+              <section class="vb-m2r__research-note">
+                <div class="vb-m2r__research-head">
+                  <img class="vb-m2r__research-card" src="https://static.tildacdn.com/tild6632-3135-4837-b966-386266376262/research-card-vs.webp" alt="Союзный состав" loading="lazy">
+                  <div class="vb-m2r__research-head-text">
+                    <h4 class="vb-m2r__research-note__title-lg">Союзный состав (VS)</h4>
+                    <p>Особый приоритет. Первые 3 улучшения в ветке необходимо прокачать до 6 уровня — это нужно для открытия сундуков 4–7 уровня в событии «Состязание альянсов», которое приносит огромную прибыль.</p>
+                  </div>
+                </div>
+                <div class="vb-m2r__research-inline">
+                  <ul class="vb-m2r__research-skills">
+                    <li>
+                      <img src="https://static.tildacdn.com/tild6665-6431-4339-a364-386466633836/icon-coin-drone.png" alt="" loading="lazy">
+                    </li>
+                    <li>
+                      <img src="https://static.tildacdn.com/tild3835-3837-4631-b035-383937303537/icon-coin.png" alt="" loading="lazy">
+                    </li>
+                    <li>
+                      <img src="https://static.tildacdn.com/tild3337-3063-4535-b938-343230653137/icon-coin-soldier.png" alt="" loading="lazy">
+                    </li>
+                  </ul>
+                </div>
+              </section>
+    
+              <section class="vb-m2r__research-note">
+                <div class="vb-m2r__research-head">
+                  <img class="vb-m2r__research-card" src="https://static.tildacdn.com/tild3365-6265-4866-a361-623465653937/research-card-super.webp" alt="Супер солдаты" loading="lazy">
+                  <div class="vb-m2r__research-head-text">
+                    <h4 class="vb-m2r__research-note__title-lg">Супер солдаты</h4>
+                    <p>Прокачка данного раздела играет важную роль в развитии вашего аккаунта, а также прокачивает ваших героев и солдат.</p>
+                  </div>
+                </div>
+              </section>
+    
+              <section class="vb-m2r__research-note">
+                <div class="vb-m2r__research-head">
+                  <img class="vb-m2r__research-card" src="https://static.tildacdn.com/tild3738-6430-4130-b432-393730656634/research-card-scienc.webp" alt="Научные данные" loading="lazy">
+                  <div class="vb-m2r__research-head-text">
+                    <h4 class="vb-m2r__research-note__title-lg">Научные данные для прокачки веток Союзный состав и Супер солдаты</h4>
+                    <p>Больше всего <strong>научных данных</strong> можно заработать в <strong>VS</strong> (строго по расписанию) и в ивенте <strong>День до</strong>. На монеты в магазине в первую очередь берите эти книги и шестерни для прокачки самолёта.</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="vb-m2r__hint vb-m2r__hint--strong">🔥 Всегда старайтесь придержать ускорители исследований и постройки до VS или «Готовности к миссии».</div>
+    
+            <div class="vb-m2r__research-notes" style="margin-top:1rem">
+              <section class="vb-m2r__research-note">
+                <h4 class="vb-m2r__research-note__title-lg">Прокачка исследований для PvP</h4>
+                <p>В сражениях против других игроков между серверами, стоит обязательно прокачать:</p>
+                <ul>
+                  <li>🔹 <strong>Отряд 1</strong> — нижний навык <strong>Инстинкт убийцы</strong></li>
+                  <li>🔹 <strong>Полное развитие</strong> — нижний навык <strong>Боевой медик</strong></li>
+                </ul>
+                <div class="vb-m2r__research-inline" style="margin-top:0.85rem">
+                  <ul class="vb-m2r__research-skills">
+                    <li>
+                      <img src="https://static.tildacdn.com/tild6135-3962-4437-b763-393863363530/icon-ammo-grenade.png" alt="Инстинкт убийцы" loading="lazy">
+                    </li>
+                    <li>
+                      <img src="https://static.tildacdn.com/tild3934-3137-4330-a261-363065356466/icon-medkit.png" alt="Боевой медик" loading="lazy">
+                    </li>
+                  </ul>
+                </div>
+              </section>
+            </div>
+          </div>
+        </details>
+    
+        <details class="vb-m2r__item" id="heroes">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">4</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Герои</strong>
+              <span>Опыт, осколки и сундуки под VS</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <p>Не тратьте опыт героев впустую. До <strong>100 уровня</strong> героев отлично прокачает <strong>Испытание Славы</strong> в <strong>Сторожевой башне</strong>.</p>
+            <ul>
+              <li>🔹 Копите предметы опыта для прокачки с 100 до 150 уровня.</li>
+              <li>🔹 Копите универсальные осколки для звёзд героям, которых обычно берут за донат — это большая экономия.</li>
+              <li>🔹 Копите сундуки с героями — они пригодятся для <strong>VS</strong>.</li>
+            </ul>
+            <div class="vb-m2r__hint vb-m2r__hint--strong">🔥 В начале игры универсальные осколки тратьте исключительно на <strong>Монро</strong>.</div>
+            <div class="vb-m2r__research-notes" style="margin-top:0.85rem">
+              <section class="vb-m2r__research-note">
+                <div class="vb-m2r__research-head">
+                  <img class="vb-m2r__research-card" src="https://static.tildacdn.com/tild6439-3462-4463-a637-323264396362/icon-universal-shard.webp" alt="Универсальные осколки UR" loading="lazy">
+                  <div class="vb-m2r__research-head-text">
+                    <h4 class="vb-m2r__research-note__title-lg">Универсальные осколки UR</h4>
+                    <p>Не тратьте их на Арнольда. Его осколки и так будут падать в изобилии (в заданиях радара и в найме героев).</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </details>
+    
+        <details class="vb-m2r__item" id="gear">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">5</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Экипировка</strong>
+              <span>Только UR и правильный порядок кратности</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <p>Не тратьте ресурсы на прокачку оружия и брони ниже <strong>UR (золотого)</strong> качества. В будущем у вас будет только UR, а всё остальное станет мусором.</p>
+            <div class="vb-m2r__gear-quality-row" aria-label="Качество экипировки">
+              <div class="vb-m2r__gear-quality vb-m2r__gear-quality--ok">
+                <img src="https://static.tildacdn.com/tild6532-3637-4532-a566-626134623163/gear-ur-gold.webp" alt="UR — золотое качество" loading="lazy">
+                <span class="vb-m2r__gear-quality__mark" aria-hidden="true">✓</span>
+              </div>
+              <div class="vb-m2r__gear-quality vb-m2r__gear-quality--no">
+                <img src="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/icons/gear-sr-purple.webp?v=1" alt="Ниже UR — не качаем" loading="lazy">
+                <span class="vb-m2r__gear-quality__mark" aria-hidden="true">✕</span>
+              </div>
+              <div class="vb-m2r__gear-quality vb-m2r__gear-quality--no">
+                <img src="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/icons/gear-r-blue.webp?v=1" alt="Ниже UR — не качаем" loading="lazy">
+                <span class="vb-m2r__gear-quality__mark" aria-hidden="true">✕</span>
+              </div>
+            </div>
+            <div class="vb-m2r__gear-workshop">
+              <div class="vb-m2r__gear-workshop-photos">
+                <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/building-gear-workshop.webp?v=2" tabindex="0" role="button" aria-label="Увеличить: Мастерская снаряжения">
+                  <img src="https://static.tildacdn.com/tild6331-6266-4364-b236-373566303961/building-gear-worksh.webp" alt="Мастерская снаряжения" loading="lazy">
+                </figure>
+                <img class="vb-m2r__gear-workshop-icon" src="https://static.tildacdn.com/tild6630-6334-4331-a263-333433656436/icon-gear-workshop.webp" alt="Иконка мастерской снаряжения" loading="lazy">
+              </div>
+              <p class="vb-m2r__gear-workshop-text">Вся экипировка создается в здании <strong>Мастерская снаряжения</strong>.</p>
+            </div>
+            <div class="vb-m2r__gear-dismantle">
+              <figure class="vb-m2r__shot" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/icons/gear-merge-materials.webp?v=1" tabindex="0" role="button" aria-label="Увеличить: слияние материалов">
+                <img src="https://static.tildacdn.com/tild6236-6363-4230-b363-323237393933/gear-merge-materials.webp" alt="Слияние материалов снаряжения" loading="lazy">
+              </figure>
+              <div class="vb-m2r__gear-dismantle-side">
+                <p>Разбирайте ненужное снаряжение на компоненты и сливайте их до золотого элемента.</p>
+                <div class="vb-m2r__gear-dismantle-actions">
+                  <img src="https://static.tildacdn.com/tild3232-3539-4761-a237-656430346134/gear-action-dismantl.webp" alt="Разобрать" loading="lazy">
+                  <img src="https://static.tildacdn.com/tild3066-3065-4436-a363-623932386537/gear-action-merge.webp" alt="Слияние" loading="lazy">
+                </div>
+              </div>
+            </div>
+            <p>Принцип на старте простой — качаем что-то одно, доводя кратность до 10:</p>
+            <ol style="margin:0.55rem 0 0.2rem 1.1rem;color:var(--text-soft)">
+              <li>Монро пушка 40, остальное по 20</li>
+              <li>Шлем Арнольду до 40, остальное по 20</li>
+              <li>Монро прицел 40</li>
+              <li>Арнольду броник 40</li>
+            </ol>
+            <p>У остальных — по ситуации. На старте важно поскорее прокачать пушку Монро до 40, даже если придётся пожертвовать другим снаряжением.</p>
+            <div class="vb-m2r__gear-flow" aria-label="Порядок прокачки экипировки">
+              <div class="vb-m2r__gear-flow-step">
+                <img src="https://static.tildacdn.com/tild3166-3437-4432-b632-343638623031/gear-item-scopes.webp" alt="Бинокль" loading="lazy">
+                <span>Сначала <strong>Бинокль</strong> (дает скорость)</span>
+              </div>
+              <div class="vb-m2r__gear-flow-arrow" aria-hidden="true">→</div>
+              <div class="vb-m2r__gear-flow-step">
+                <img src="https://static.tildacdn.com/tild3364-3466-4264-b532-643564383835/gear-item-rifle.webp" alt="Оружие" loading="lazy">
+                <span>Потом <strong>Оружие</strong> (дает силу)</span>
+              </div>
+              <div class="vb-m2r__gear-flow-arrow" aria-hidden="true">→</div>
+              <div class="vb-m2r__gear-flow-pair">
+                <div class="vb-m2r__gear-flow-pair-photos">
+                  <img src="https://static.tildacdn.com/tild3937-6137-4335-a630-346531666337/gear-item-helmet.webp" alt="Каска" loading="lazy">
+                  <img src="https://static.tildacdn.com/tild3563-6233-4336-b334-353764333330/gear-item-armor.webp" alt="Броня" loading="lazy">
+                </div>
+                <span>Затем <strong>Каска</strong> и <strong>Броня</strong></span>
+              </div>
+            </div>
+          </div>
+        </details>
+    
+        <details class="vb-m2r__item" id="raids">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">6</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Ресурсы и грабежи</strong>
+              <span>Дойные коровы, радар и наблюдатели</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <div class="vb-m2r__hint vb-m2r__hint--strong">🔥 Главное правило: <strong>не разрушайте базы до конца</strong> и грабьте только базы <strong>без альянса</strong>. Хорошим тоном будет написать тому, кого грабите — так вы бьёте брошенные аккаунты, а не живых игроков.</div>
+            <ul>
+              <li>🔹 Найдите 5–8 хороших баз с ресурсами от 50 млн+.</li>
+              <li>🔹 Отправьте разведку и добавьте в избранное.</li>
+              <li>🔹 Оставляйте базе около <strong>1000 ХП</strong>. Если снести до 0 — она телепортируется в случайное место, и вы потеряете «дойную корову». Если оставить базу в живых, она со временем восстановится и завтра вы сможете ограбить её снова.</li>
+              <li>🔹 <strong>Подстраивайте грабёж под ивент бойца в ГкМ</strong>, когда дают очки за трату энергии.</li>
+              <li>🔹 Прокачку самолёта оставляйте на понедельник. Не тратьте чипы и шестерни только ради ГкМ.</li>
+            </ul>
+            <div class="vb-m2r__research-notes" style="margin-top:0.85rem">
+              <section class="vb-m2r__research-note">
+                <div class="vb-m2r__research-head">
+                  <img class="vb-m2r__research-card vb-m2r__research-card--lg" src="https://static.tildacdn.com/tild3264-6435-4064-b033-613262626430/watcher.webp" alt="Наблюдатель" loading="lazy">
+                  <div class="vb-m2r__research-head-text">
+                    <h4 class="vb-m2r__research-note__title-lg">Наблюдатель и миссия в радаре с ним</h4>
+                    <p>Раз в день необходимо каждому игроку убить наблюдателя. Дают выжившего (либо монеты для улучшения выживших).</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <p>Наблюдатель может выпасть как миссия радара. Для выполнения можно убить любого наблюдателя — ищите именно <strong>100 лвл</strong>. Миссия также засчитывается при присоединении к сбору на электрика.</p>
+            <div class="vb-m2r__hint">💡 Миссия радара может переслать хоть к 150 наблюдателю, но там нет разницы какого убить. Пока что на наблюдателей выше уровнем не ходим, только солдат потеряете. Если случайно задели сильного, <strong>попросите другого игрока начать сбор атаки на него и сразу отменить</strong>: атака на вашу базу снимется.</div>
+          </div>
+        </details>
+    
+        <details class="vb-m2r__item" id="vip">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">7</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Для чего нужен VIP</strong>
+              <span>Как быстрее поднять VIP и ускорить стройку</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <p>Как быстрее поднять <strong>11 VIP</strong> и ускорить стройку на 50%:</p>
+            <ul>
+              <li>🔹 Обязательно покупайте VIP-пропуск — выгоднее всего на месяц за 10к алмазов.</li>
+              <li>🔹 Пропуск даёт бонусы к стройке, исследованиям, сбору и другим активностям.</li>
+              <li>🔹 Прокачка VIP зависит от ежедневного входа в игру и открытия подарков альянса — в том числе за убийство элитных клоунов. За них во вкладке <strong>Подарок альянса</strong> дают сундуки и с определённым шансом есть возможность получить кредиты для пропуска.</li>
+            </ul>
+            <div class="vb-m2r__hint vb-m2r__hint--strong">🔥 VIP-пропуск — одно из самых полезных вложений для ускорения аккаунта.</div>
+            <div class="vb-m2r__shots">
+              <figure class="vb-m2r__shot vb-m2r__shot--wide" data-full="https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/screenshots/lifehack/vip.webp">
+                <img src="https://static.tildacdn.com/tild3563-6666-4365-b037-636336616436/vip.webp" alt="VIP-пропуск" loading="lazy">
+              </figure>
+            </div>
+          </div>
+        </details>
+    
+        <details class="vb-m2r__item" id="donate">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">8</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Донат</strong>
+              <span>На что тратить на старте и как стыковать с ГкМ</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <p>На начальном этапе разумнее всего:</p>
+            <ul>
+              <li>🔹 Монро</li>
+              <li>🔹 2–3–4 очереди стройки (чем дальше, тем важнее — стройка становится очень долгой)</li>
+              <li>🔹 2-я очередь исследований</li>
+              <li>🔹 Месячный VIP-пропуск</li>
+              <li>🔹 Фонд роста (до 50 000 алмазов при повышении уровня базы)</li>
+              <li>🔹 Акционные наборы уровня базы и акционные наборы в VS</li>
+            </ul>
+            <p>Также выгодны акции внутри героев. Если донатите регулярно — подстраивайте траты под <strong>ГкМ</strong>: <strong>Строительство базы</strong> и <strong>Исследования</strong>. Эти фазы закрывать сложнее всего из‑за большого числа ускорений. Сами ускоры лучше оставлять на <strong>VS</strong>.</p>
+            <div class="vb-m2r__hint">💡 Например, донат на Монро можно делать в дни ГкМ по исследованиям или стройке. Если делаете 2 доната — распределяйте на 2 ивента.</div>
+          </div>
+        </details>
+    
+        <details class="vb-m2r__item" id="servers">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">9</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Переход на другие серверы</strong>
+              <span>Ссылка для разведки и грабежей</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <p>R5 или R4 могут разместить HTML-код со ссылкой на другой сервер в объявлениях альянса — так участникам проще грабить внешние серверы.</p>
+            <div class="vb-m2r__hint vb-m2r__hint--strong">🔥 Внутрисерверные грабежи контейнеров спецопераций и грузовиков запрещены.</div>
+            <p>Пример ссылки для 97-го сервера (ссылку обновляем каждую неделю):</p>
+            <div class="vb-m2r__code-block">
+              <div class="vb-m2r__code-head">
+                <span class="vb-m2r__code-label">Код</span>
+                <button type="button" class="vb-m2r__copy-btn" data-copy="&lt;color=#01AF0C&gt;&lt;u&gt;&lt;link=500&amp;500&amp;97&gt;ГРАБИМ ТОЛЬКО ЭТОТ СЕРВЕР&lt;/link&gt;&lt;/u&gt;">Копировать</button>
+              </div>
+              <pre><code>&lt;color=#01AF0C&gt;&lt;u&gt;&lt;link=500&amp;500&amp;97&gt;ГРАБИМ ТОЛЬКО ЭТОТ СЕРВЕР&lt;/link&gt;&lt;/u&gt;</code></pre>
+            </div>
+          </div>
+        </details>
+        
+        <details class="vb-m2r__item" id="march-speed">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">10</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Ускорение похода отряда</strong>
+              <span>Как быстрее дойти до цели и вернуться домой</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <p>Отряд, отправленный в атаку на зомби или вражескую базу, идёт с <strong>обычной скоростью похода</strong>. Но если отправить его на <strong>плитку с ресурсами</strong>, он двигается заметно <strong>быстрее</strong>. Этим можно пользоваться, чтобы сокращать время в пути.</p>
+            <h3 class="vb-m2r__acc-title">Как атаковать быстрее</h3>
+            <ol><li data-list="ordered">Найдите цель: зомби или вражескую базу.</li><li data-list="ordered">Выберите плитку с ресурсами <strong>рядом с целью</strong> или чуть дальше неё, <strong>на одной линии</strong> с целью.</li><li data-list="ordered">Отправьте отряд <strong>на плитку</strong>, а не на цель.</li><li data-list="ordered">Когда отряд <strong>поравняется с целью</strong>, перенаправьте его в атаку на врага.</li></ol>
+            <div class="vb-m2r__hint">💡 Плитка должна быть на одной линии с целью или максимально близко к ней. Если она в стороне, отряд сделает крюк, и выигрыш во времени пропадёт.</div>
+            <h3 class="vb-m2r__acc-title">Как быстрее вернуться домой</h3>
+            <p>Возвращение работает так же. После атаки отправьте отряд на <strong>плитку с ресурсами рядом со своей базой</strong>: он дойдёт до неё на повышенной скорости, а оттуда до дома останется совсем немного.</p>
+            <div class="vb-m2r__hint vb-m2r__hint--strong">🔥 Особенно полезно на дальних дистанциях: при охоте на зомби и нападении на базы без альянсов на окраинах карты.</div>
+          </div>
+        </details>
+
+        <details class="vb-m2r__item" id="shops-vs">
+          <summary class="vb-m2r__summary">
+            <span class="vb-m2r__num">11</span>
+            <span class="vb-m2r__summary-text">
+              <strong>Базовая памятка: магазины и VS</strong>
+              <span>Что покупать и где, чтобы закрывать VS и расти</span>
+            </span>
+            <span class="vb-m2r__chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="vb-m2r__body">
+            <p>Базовая памятка: что покупать и где, чтобы делать VS и расти в процессе. Приоритет в магазине альянса собран так, чтобы вы успевали докупать всё к нужным дням VS. Например, ускорения стройки ко вторнику.</p>
+
+            <h3 class="vb-m2r__acc-title">Магазины — что покупать</h3>
+            <div class="vb-m2r__memo-row">
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--trials">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">📋</span> Магазин испытаний</header>
+                <div class="vb-m2r__memo-body">
+                  <p>Если вы правильно распределяете нагрузку в башне, то в среднем проходите <strong>3 уровня</strong> (по 1 в каждой башне: воинов, тактиков и штурма). У вас много очков испытаний, поэтому идем сюда в первую очередь.</p>
+                  <p class="vb-m2r__memo-label">Мой приоритет:</p>
+                  <ol class="vb-m2r__memo-ol">
+                    <li>Шестерёнки</li>
+                    <li>Пазлы</li>
+                    <li>Карточки найма героев (всего 9 000 за все)</li>
+                    <li>Сундуки компонентов самолёта</li>
+                    <li>Опыт</li>
+                    <li>Ускорения</li>
+                    <li>Камни для оружия</li>
+                    <li>Ведомые</li>
+                    <li>Декор</li>
+                    <li>Сундуки испытаний</li>
+                  </ol>
+                  <ul class="vb-m2r__memo-note">
+                    <li>Я обычно покупаю почти всё и сразу, кроме ресурсов, брёвен и чипов, для самолёта (пока их хватает), вы смотрите по своим запасам.</li>
+                    <li>В крайнем случае можно купить сундуки с ресурсами, если не хватает той же нефти.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--ally">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">👥</span> Магазин альянса</header>
+                <div class="vb-m2r__memo-body">
+                  <p class="vb-m2r__memo-label">Приоритет закупки:</p>
+                  <ol class="vb-m2r__memo-ol">
+                    <li>Шестерёнки</li>
+                    <li>Ускорения стройки</li>
+                    <li>Ускорения исследований</li>
+                    <li>Универсальные ускорения по 5 минут</li>
+                    <li>Золотые пазлы</li>
+                    <li>Ускорения тренировок</li>
+                    <li>Щиты на субботу (берём с запасом)</li>
+                    <li>Телепорты</li>
+                    <li>Ускорения лечения</li>
+                    <li>Ведомые</li>
+                    <li>Жетон выжившего</li>
+                  </ol>
+                  <ul class="vb-m2r__memo-note">
+                    <li><strong>Понедельник:</strong> смотрите на шестерёнки. Если понимаете, что докупите их в альянсе и вам хватит на поднятие уровня — покупайте. Если всё равно не хватает, а часть тратить не хотите — оставляйте шестерёнок в магазине альянса на потом.</li>
+                    <li><strong>Сундуки компонентов</strong> 1 уровня я лично уже не покупаю (дорого, их и так нормально падает).</li>
+                    <li><strong>Ведомых</strong> я скупаю везде и сразу, в том числе в магазине альянса. Они не так много очков дают в понедельник, можно докупить позже на неделе.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--vip">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">👑</span> Магазин VIP</header>
+                <div class="vb-m2r__memo-body">
+                  <p>Зависит от вашего количества алмазов и уровня VIP.</p>
+                  <p class="vb-m2r__memo-label">Мой приоритет:</p>
+                  <ol class="vb-m2r__memo-ol">
+                    <li>Баночки энергии</li>
+                    <li>Золотые пазлы</li>
+                    <li>Ускорения 8 часов + 3 часа + 1 час + 5 минут</li>
+                    <li>Продвинутый телепорт</li>
+                    <li>Опыт (для VS, если нужно)</li>
+                    <li>Фиолетовые пазлы (для VS, если не хватает / нужны очки)</li>
+                    <li>Ведомые* (если не жалко алмазов)</li>
+                  </ol>
+                </div>
+              </article>
+
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--honor">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">🏅</span> Магазин чести</header>
+                <div class="vb-m2r__memo-body">
+                  <p class="vb-m2r__memo-label">Мой приоритет:</p>
+                  <ol class="vb-m2r__memo-ol">
+                    <li>Чертежи для снаряжения (их вечно не хватает)</li>
+                    <li>Шестерёнки (докупаем, если не хватает из других магазинов, для поднятия уровня или срочно нужны для очков VS)</li>
+                    <li>Сундук ведомого (самый выгодный из всех магазинов, так как из него гарантированно выпадает золотой ведомый, пусть и рандомный — я тоже беру его сразу)</li>
+                  </ol>
+                  <ul class="vb-m2r__memo-note">
+                    <li>Декор (я не рекомендую покупать — дорого)</li>
+                    <li>Золотые пазлы (тоже не рекомендую)</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--gems vb-m2r__memo-card--wide">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">💎</span> Куда тратить алмазы</header>
+                <div class="vb-m2r__memo-body">
+                  <ol class="vb-m2r__memo-ol">
+                    <li><strong>Докупать VIP</strong> (не забывайте смотреть, сколько дней осталось и не упустите продление)</li>
+                    <li><strong>Крутить спецоперации до UR</strong> (они того стоят) даже не для VS, но особенно в их дни<span class="vb-m2r__memo-sub">* пользоваться особым обновлением, если UR плохо выпадают, и в целом для 2-3 последних, там тяжело выкрутить UR самому</span></li>
+                    <li><strong>Крутить фургоны до золотых пазлов</strong> (они самые выгодные)</li>
+                    <li><strong>Энергию каждый день за 300 и 500 алмазов для ГкМ</strong><span class="vb-m2r__memo-sub">* баночки пусть копятся до событий <strong>Дней до</strong>, <strong>Испытание Норы</strong> или субботы</span></li>
+                    <li><strong>Магазин VIP</strong></li>
+                  </ol>
+                </div>
+              </article>
+            </div>
+
+            <h3 class="vb-m2r__acc-title">Подготовка к VS — главное</h3>
+            <div class="vb-m2r__memo-row">
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--cart">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">🛒</span> Магазин альянса</header>
+                <div class="vb-m2r__memo-body">
+                  <p>Покупаем только необходимое и стараемся <strong>оставить монеты альянса на новую неделю</strong>, чтобы сразу начать покупать нужное.</p>
+                </div>
+              </article>
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--radar">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">📡</span> Радар</header>
+                <div class="vb-m2r__memo-body">
+                  <p class="vb-m2r__memo-label">Копим радар:</p>
+                  <ul class="vb-m2r__memo-ul">
+                    <li>Воскресенье</li>
+                    <li>Вторник</li>
+                    <li>Четверг</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--army">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">🪖</span> Солдаты</header>
+                <div class="vb-m2r__memo-body">
+                  <p>Начиная с субботы тренируем солдат для лесенки.</p>
+                  <p>Если максимальные уровни в полигонах — <strong>8 и 9, всю неделю тренируем 7 уровень</strong>.</p>
+                  <p>Подробнее про лесенку — в Telegram (видео и текст).</p>
+                </div>
+              </article>
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--build">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">🏗</span> Стройка</header>
+                <div class="vb-m2r__memo-body">
+                  <p>До вторника копим галочки на стройках.</p>
+                  <p>Для ГкМ часть галочек можно снять, чтобы забрать сундуки.</p>
+                  <p>Если донатите — покупки лучше совершать во время <strong>ГкМ стройки</strong> и исследований, чтобы сохранить как можно больше построек/ускорений для VS.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="vb-m2r__memo-row">
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--ladder">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">🪖</span> Солдаты + ГкМ — подробно</header>
+                <div class="vb-m2r__memo-body">
+                  <ol class="vb-m2r__memo-ol">
+                    <li>Один раз заморочьтесь и посчитайте. И не забывайте про министра обороны.</li>
+                    <li>Сначала запускаем <strong>лагерь с нужным для лесенки уровнем солдат</strong>. В нашем примере — <strong>7 уровень</strong>.</li>
+                    <li>Запускаем тренировку до следующей ГкМ по тренировке солдат: если она через 20 часов — ставим тренировку примерно на 20 часов и т. д.</li>
+                    <li>Смотрим, сколько окон мне это даст. Прикидываем, получится ли закрыть ГкМ, если умножу на 4.</li>
+                    <li><strong>Если да,</strong> запускаем только 7 уровень солдат на всех четырёх полигонах.</li>
+                    <li><strong>Если нет,</strong> переобучаем часть солдат по лесенке. В нашем примере 7 → 8 в одном лагере, а затем 8 → 9 в другом лагере. После этого уже запускаем на всех четырёх лагерях 7 уровень солдат из примера.</li>
+                    <li>Посчитайте раз, сколько конкретно солдат вам нужно переобучить, чтобы выполнить ГкМ и не переборщить (чтоб потом больше очков за переобучение получить в пятницу). Чем меньше солдат вы потратите на переобучение в течение недели, тем больше останется на пятницу — и тем больше очков за лесенку вы сможете получить в VS.</li>
+                  </ol>
+                </div>
+              </article>
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--sci">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">🧪</span> Исследования</header>
+                <div class="vb-m2r__memo-body">
+                  <p>До среды заранее ставим длинные исследования.</p>
+                  <p>Если не донатите, ГкМ можно закрывать двумя способами:</p>
+                  <ol class="vb-m2r__memo-ol">
+                    <li><strong>Ускорениями.</strong> Рассчитывайте время длинных исследований заранее. Если из-за ускорений исследование закончится слишком рано, исследка будет простаивать до нужного времени.</li>
+                    <li><strong>Через вторую исследку</strong>, если она есть. В одной запускаем длинное исследование, во второй — короткие исследования, которыми набиваем очки ГкМ.</li>
+                  </ol>
+                </div>
+              </article>
+              <article class="vb-m2r__memo-card vb-m2r__memo-card--gift vb-m2r__memo-card--wide">
+                <header class="vb-m2r__memo-head"><span class="vb-m2r__memo-ico" aria-hidden="true">🎁</span> ГкМ забирать важно</header>
+                <div class="vb-m2r__memo-body">
+                  <p>ГкМ забирать важно — книжки навыков на вес золота.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+    
+      </div>
+    </section>
+    
+    <section class="vb-t5w" data-vibeblock-unique-section="yes" data-section-name="Главное" aria-labelledby="vb-t5w-title">
+      <div class="vb-t5w__panel">
+        <h2 class="vb-t5w__title" id="vb-t5w-title">🔥 Самое главное</h2>
+        <ul class="vb-t5w__list">
+          <li>🔹 <strong>Сначала уровень базы и ключевые постройки — не размазывайте ресурсы.</strong></li>
+          <li>🔬 Исследования и ускорения копим под VS / ГкМ</li>
+          <li>⭐ Герои: <strong>Испытание Славы</strong> до 100, универсальные осколки — на Монро</li>
+          <li>🛡 Экипировку ниже UR не качаем</li>
+          <li>💰 Грабим базы без альянса и не сносим их до 0</li>
+          <li>👉 VIP и точечный донат ускоряют рост сильнее хаотичных трат</li>
+          <li>🛒 Магазины: шестерёнки и ускорения под дни VS, монеты альянса оставляем на новую неделю</li>
+        </ul>
+      </div>
+    </section>
+    
+    <section class="vb-f1n" data-vibeblock-unique-section="yes" data-section-name="Подвал" aria-label="Подвал">
+      Неофициальный гайд сервера 98 · Z Route: Redemption
+    </section>
+    
+    <section class="vb-q3x" data-vibeblock-unique-section="yes" data-section-name="Наверх" aria-hidden="true">
+      <a class="vb-q3x__link" href="#" id="top-link" aria-label="Наверх">↑</a>
+    </section>
+    
+    <section class="vb-l8k" data-vibeblock-unique-section="yes" data-section-name="Лайтбокс" aria-hidden="true">
+      <div class="vb-l8k__overlay" id="lightbox" hidden="">
+        <button type="button" class="vb-l8k__close" id="lightbox-close" aria-label="Закрыть">×</button>
+        <img class="vb-l8k__img" id="lightbox-img" alt="">
+      </div>
+    </section>
+    
+    <script>
+    (function () {
+      // ===== Theme toggle =====
+      function applyTheme(theme) {
+        var next = theme === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("guide-theme", next); } catch (e) {}
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        var label = next === "light" ? "Тёмная тема" : "Светлая тема";
+        btn.setAttribute("aria-label", label);
+        btn.title = label;
+      }
+      var saved = null;
+      try { saved = localStorage.getItem("guide-theme"); } catch (e) {}
+      if (!saved && window.matchMedia) {
+        saved = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      applyTheme(saved || "dark");
+      var themeBtn = document.getElementById("theme-toggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+          applyTheme(cur === "light" ? "dark" : "light");
+        });
+      }
+    
+      // ===== Top link =====
+      var topBtn = document.getElementById("top-link");
+      if (topBtn) {
+        function scrollTopY() {
+          return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        }
+        function syncTopLink() {
+          var threshold = Math.max(window.innerHeight, 500);
+          topBtn.classList.toggle("vb-q3x__link--visible", scrollTopY() >= threshold);
+        }
+        function goTop(e) {
+          if (e) e.preventDefault();
+          if (window.location.hash) {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+          window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+          setTimeout(function () {
+            if (scrollTopY() > 0) window.scrollTo(0, 0);
+            syncTopLink();
+          }, 400);
+        }
+        topBtn.addEventListener("click", goTop);
+        window.addEventListener("scroll", syncTopLink, { passive: true });
+        window.addEventListener("resize", syncTopLink);
+        if (window.location.hash === "#top") {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+          window.scrollTo(0, 0);
+        }
+        syncTopLink();
+      }
+    
+      // ===== Lightbox (scoped to .vb-m2r shots) =====
+      var main = document.querySelector(".vb-m2r");
+      var overlay = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbClose = document.getElementById("lightbox-close");
+      if (main && overlay && lbImg && lbClose) {
+        function openLightbox(src, alt) {
+          lbImg.src = src;
+          lbImg.alt = alt || "";
+          overlay.hidden = false;
+          document.body.classList.add("vb-lightbox-open");
+        }
+        function closeLightbox() {
+          overlay.hidden = true;
+          lbImg.removeAttribute("src");
+          document.body.classList.remove("vb-lightbox-open");
+        }
+        lbClose.addEventListener("click", closeLightbox);
+        overlay.addEventListener("click", function (e) {
+          if (e.target === overlay) closeLightbox();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !overlay.hidden) closeLightbox();
+        });
+        var shots = main.querySelectorAll(".vb-m2r__shot");
+        shots.forEach(function (box) {
+          box.addEventListener("click", function () {
+            var img = box.querySelector("img");
+            var src = box.getAttribute("data-full") || (img && (img.currentSrc || img.src));
+            if (src) openLightbox(src, img ? img.alt : "");
+          });
+        });
+      }
+    
+      // ===== Accordion anchors (#start, #buildings, …) =====
+      var items = document.querySelectorAll(".vb-m2r__item[id]");
+      function openFromHash() {
+        var id = (window.location.hash || "").replace(/^#/, "");
+        if (!id || id === "top") return;
+        var el = document.getElementById(id);
+        if (!el || !el.classList.contains("vb-m2r__item")) return;
+        el.open = true;
+        window.setTimeout(function () {
+          el.scrollIntoView({ block: "start" });
+        }, 60);
+      }
+      items.forEach(function (item) {
+        var summary = item.querySelector(":scope > .vb-m2r__summary");
+        if (summary && !summary.querySelector(".vb-m2r__anchor")) {
+          var a = document.createElement("a");
+          a.className = "vb-m2r__anchor";
+          a.href = "#" + item.id;
+          a.title = "Ссылка на раздел";
+          a.setAttribute("aria-label", "Ссылка на раздел");
+          a.textContent = "#";
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            item.open = true;
+            try { history.replaceState(null, "", "#" + item.id); } catch (err) {}
+          });
+          var chevron = summary.querySelector(".vb-m2r__chevron");
+          if (chevron) summary.insertBefore(a, chevron);
+          else summary.appendChild(a);
+        }
+        item.addEventListener("toggle", function () {
+          if (!item.open || !item.id) return;
+          try { history.replaceState(null, "", "#" + item.id); } catch (err) {}
+        });
+      });
+      openFromHash();
+      window.addEventListener("hashchange", openFromHash);
+
+      // ===== Copy buttons (scoped to .vb-m2r) =====
+      if (main) {
+        var copyBtns = main.querySelectorAll(".vb-m2r__copy-btn");
+        copyBtns.forEach(function (btn) {
+          btn.addEventListener("click", async function () {
+            var text = btn.getAttribute("data-copy") || "";
+            try {
+              if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+              } else {
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+              }
+              var prev = btn.textContent;
+              btn.classList.add("vb-m2r__copy-btn--copied");
+              btn.textContent = "Скопировано";
+              clearTimeout(btn._t);
+              btn._t = setTimeout(function () {
+                btn.classList.remove("vb-m2r__copy-btn--copied");
+                btn.textContent = prev;
+              }, 1600);
+            } catch (e) {}
+          });
+        });
+      }
+    })();
+    </script>
