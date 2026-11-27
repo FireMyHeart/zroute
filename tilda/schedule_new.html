@@ -1131,7 +1131,7 @@ html[data-theme="light"] .vb-s8d__badge--driver {
 <section class="vb-s8d" data-vibeblock-unique-section="yes" data-section-name="Списки" aria-label="Списки игроков">
   <div class="vb-s8d__panel">
     <h2 class="vb-s8d__title">Состав на цикл</h2>
-    <p class="vb-s8d__lead">Машинисты — R4 для ротации на Чт–Вс (среда вручную). Группы фиксированы: 20 / 20 / 20 / 20 / 19. Всего <strong id="passengers-total">0</strong> / 99.</p>
+    <p class="vb-s8d__lead">Машинисты — R4 для ротации на Чт–Вс. Группы фиксированы: 20 / 20 / 20 / 20 / 19. Всего <strong id="passengers-total">0</strong> / 99.</p>
     <div class="vb-s8d__grid">
       <div>
         <div class="vb-s8d__col-title">Машинисты (R4) <span id="drivers-count">0</span></div>
@@ -2041,19 +2041,17 @@ html[data-theme="light"] .vb-s8d__badge--driver {
       return card;
     }
 
-    var driverRow = document.createElement("div");
-    driverRow.className = "vb-s8d__driver-row";
-    var wedDriverInp = null;
+    // Среда: тот же блок ввода машиниста, что Пн/Вт (без списка пассажиров — вагоны из расписания)
     if (day.manualSlot) {
-      driverRow.appendChild(document.createTextNode("Машинист: "));
-      if (readonly) {
-        var manStrong = document.createElement("strong");
-        manStrong.textContent = day.driver || "—";
-        driverRow.appendChild(manStrong);
-      } else {
-        wedDriverInp = document.createElement("input");
+      if (!readonly) {
+        var wedBox = document.createElement("div");
+        wedBox.className = "vb-s8d__sunday-box";
+        var wedHint = document.createElement("p");
+        wedHint.className = "vb-s8d__sunday-hint";
+        wedHint.textContent = "Машинист (свободный ввод)";
+        var wedDriverInp = document.createElement("input");
         wedDriverInp.className = "vb-s8d__driver-input";
-        wedDriverInp.placeholder = "ник машиниста (среда)";
+        wedDriverInp.placeholder = "ник машиниста";
         wedDriverInp.value = manualDrivers[day.iso] || "";
         wedDriverInp.setAttribute("aria-label", "Машинист среды");
         wedDriverInp.addEventListener("input", function () {
@@ -2061,11 +2059,56 @@ html[data-theme="light"] .vb-s8d__badge--driver {
         });
         wedDriverInp.addEventListener("change", function () {
           manualDrivers[day.iso] = wedDriverInp.value.trim();
-          rebuild(); // чтобы убрать машиниста из вагонов
+          rebuild();
         });
-        driverRow.appendChild(wedDriverInp);
+        wedBox.appendChild(wedHint);
+        wedBox.appendChild(wedDriverInp);
+
+        if (isToday) {
+          var wedActions = document.createElement("div");
+          wedActions.className = "vb-s8d__sunday-actions";
+          var wedCopy = document.createElement("button");
+          wedCopy.type = "button";
+          wedCopy.className = "vb-s8d__btn vb-s8d__btn--go";
+          wedCopy.textContent = "Скопировать объявление";
+          wedCopy.addEventListener("mousedown", function (e) { e.preventDefault(); });
+          wedCopy.addEventListener("click", function () {
+            var driver = wedDriverInp.value.trim();
+            manualDrivers[day.iso] = driver;
+            if (!driver) {
+              wedCopy.textContent = "Укажите машиниста";
+              setTimeout(function () { wedCopy.textContent = "Скопировать объявление"; }, 1600);
+              return;
+            }
+            var wagons = (day.wagons || []).map(function (w) { return w.slice(); });
+            removePassenger(wagons, driver);
+            copyTrainMessage({
+              label: day.label,
+              driver: driver,
+              special: false,
+              wagons: wagons
+            }, wedCopy);
+          });
+          wedActions.appendChild(wedCopy);
+          wedBox.appendChild(wedActions);
+        }
+        card.appendChild(wedBox);
+      } else {
+        var wedRow = document.createElement("div");
+        wedRow.className = "vb-s8d__driver-row";
+        var wedStrong = document.createElement("strong");
+        wedStrong.textContent = day.driver || "—";
+        wedRow.appendChild(document.createTextNode("Машинист: "));
+        wedRow.appendChild(wedStrong);
+        card.appendChild(wedRow);
       }
-    } else if (day.randomSlot) {
+      appendWagonGrid(card, day.wagons);
+      return card;
+    }
+
+    var driverRow = document.createElement("div");
+    driverRow.className = "vb-s8d__driver-row";
+    if (day.randomSlot) {
       driverRow.appendChild(document.createTextNode("Машинист: "));
       if (readonly) {
         var rndStrong = document.createElement("strong");
@@ -2102,37 +2145,15 @@ html[data-theme="light"] .vb-s8d__badge--driver {
     }
     card.appendChild(driverRow);
 
-    // Кнопка копирования — сегодня; для среды читаем ник из поля
-    if (isToday && (day.driver || day.manualSlot)) {
+    if (isToday && day.driver) {
       var actionsRow = document.createElement("div");
       actionsRow.className = "vb-s8d__copy-row";
       var copyBtn = document.createElement("button");
       copyBtn.type = "button";
       copyBtn.className = "vb-s8d__copy-btn";
       copyBtn.textContent = "Скопировать сообщение в чат";
-      // Не снимать фокус с поля машиниста — иначе change→rebuild убивает кнопку до копирования
-      copyBtn.addEventListener("mousedown", function (e) { e.preventDefault(); });
       copyBtn.addEventListener("click", function () {
-        var driver = day.driver;
-        var wagons = day.wagons;
-        if (day.manualSlot && wedDriverInp) {
-          driver = wedDriverInp.value.trim();
-          manualDrivers[day.iso] = driver;
-          if (!driver) {
-            copyBtn.textContent = "Укажите машиниста";
-            setTimeout(function () { copyBtn.textContent = "Скопировать сообщение в чат"; }, 1600);
-            return;
-          }
-          // На случай, если change→rebuild ещё не успел убрать машиниста из вагонов
-          wagons = (day.wagons || []).map(function (w) { return w.slice(); });
-          removePassenger(wagons, driver);
-        }
-        copyTrainMessage({
-          label: day.label,
-          driver: driver,
-          special: false,
-          wagons: wagons
-        }, copyBtn);
+        copyTrainMessage(day, copyBtn);
       });
       actionsRow.appendChild(copyBtn);
       card.appendChild(actionsRow);
