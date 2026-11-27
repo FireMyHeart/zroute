@@ -1,0 +1,1951 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+  
+  /* =============================================================
+     Document-level: theme + page background
+     ============================================================= */
+  :root {
+    --bg: #0b0d10;
+    --panel: rgba(22, 27, 34, 0.92);
+    --line: rgba(255, 140, 66, 0.22);
+    --text: #f3ebe3;
+    --muted: #a89a8d;
+    --text-soft: #d2c6ba;
+    --text-hint: #f0d8c2;
+    --page-bg:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 100, 40, 0.18), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 20%, rgba(80, 40, 20, 0.25), transparent 50%),
+      linear-gradient(180deg, #0b0d10 0%, #10141a 40%, #0b0d10 100%);
+    --hint-bg: rgba(255, 140, 66, 0.08);
+    --chip-bg: rgba(0, 0, 0, 0.22);
+    --surface: rgba(0, 0, 0, 0.28);
+    --surface-2: rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+    --accent: #ff8c42;
+    --accent-2: #ffb347;
+    --danger: #ff5a45;
+    --ok: #3dd68c;
+    --glow: rgba(255, 140, 66, 0.35);
+    --radius: 18px;
+    --max: 920px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --t-headline-font: 'TildaSans', Arial, sans-serif;
+    --t-text-font: 'TildaSans', Arial, sans-serif;
+    --font-display: 'Oswald', system-ui, sans-serif;
+    --font-body: 'Manrope', system-ui, sans-serif;
+    --font-size-body: 19px;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-theme="light"] {
+    --bg: #f3eee7;
+    --bg-2: #e8e1d7;
+    --panel: rgba(255, 252, 248, 0.96);
+    --line: rgba(196, 95, 26, 0.28);
+    --text: #1a1410;
+    --muted: #6b5e52;
+    --text-soft: #4a4038;
+    --text-hint: #3d342c;
+    --accent: #e06a28;
+    --accent-2: #c45a1a;
+    --danger: #c73a2c;
+    --ok: #1f9a5b;
+    --glow: rgba(224, 106, 40, 0.28);
+    --shadow: 0 14px 36px rgba(60, 35, 15, 0.12);
+    --page-bg:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(224, 106, 40, 0.14), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 100% 15%, rgba(180, 120, 70, 0.12), transparent 50%),
+      linear-gradient(180deg, #f6f1ea 0%, #ebe4da 45%, #f6f1ea 100%);
+    --hint-bg: rgba(224, 106, 40, 0.1);
+    --chip-bg: rgba(255, 255, 255, 0.78);
+    --surface: rgba(28, 20, 14, 0.05);
+    --surface-2: rgba(28, 20, 14, 0.07);
+    color-scheme: light;
+  }
+  
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    color: var(--text);
+    background: var(--page-bg);
+    min-height: 100vh;
+    line-height: 1.55;
+    padding-top: 80px !important;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 70%);
+    z-index: 0;
+  }
+  
+  /* =============================================================
+     Section: Hero (vb-h9k)
+     ============================================================= */
+  .vb-h9k,
+  .vb-h9k * { box-sizing: border-box; }
+  
+  .vb-h9k {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, var(--max));
+    margin: 1.25rem auto 0;
+  }
+  .vb-h9k__hero {
+    border-radius: calc(var(--radius) + 6px);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    position: relative;
+    min-height: clamp(200px, 36vw, 360px);
+    background: #000 center / cover no-repeat;
+    background-position: center;
+    display: flex;
+    align-items: flex-start;
+  }
+  .vb-h9k__hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8,10,12,0.6) 0%, rgba(8,10,12,0.3) 60%, rgba(0,0,0,0.15) 100%),
+      linear-gradient(90deg, rgba(8,10,12,0.6), transparent 55%);
+  }
+  .vb-h9k__controls {
+    position: absolute;
+    z-index: 2;
+    top: clamp(1.25rem, 4vw, 2.25rem);
+    right: clamp(1.25rem, 4vw, 2.25rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    max-width: calc(100% - 2.5rem);
+  }
+  .vb-h9k__theme-btn {
+    appearance: none;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 140, 66, 0.35);
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffb347;
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: 0.2s ease;
+    flex-shrink: 0;
+    font-family: var(--t-text-font);
+  }
+  .vb-h9k__theme-btn:hover {
+    border-color: rgba(255, 140, 66, 0.7);
+    box-shadow: 0 0 16px var(--glow);
+  }
+  html[data-theme="light"] .vb-h9k__theme-btn {
+    background: rgba(255, 255, 255, 0.85);
+    color: #c45a1a;
+    border-color: rgba(196, 95, 26, 0.35);
+  }
+  .vb-h9k__icon-sun { display: none; }
+  .vb-h9k__icon-moon { display: inline; }
+  html[data-theme="light"] .vb-h9k__icon-sun { display: inline; }
+  html[data-theme="light"] .vb-h9k__icon-moon { display: none; }
+  .vb-h9k__content {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    max-width: 40rem;
+  }
+  .vb-h9k__title {
+    color: #f3ebe3;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    text-wrap: balance;
+    margin: calc(16px * 1.55 + 0.65rem) 0 0 0;
+    padding: 0;
+    border: 0;
+    display: block;
+  }
+  .vb-h9k__title-line { display: block; }
+  .vb-h9k__title-line + .vb-h9k__title-line { margin-top: 0.35em; }
+  .vb-h9k__title-line--nowrap { white-space: nowrap; }
+  .vb-h9k__text {
+    color: #d9cfc4;
+    font-size: 1em;
+    max-width: 44ch;
+    font-family: var(--t-text-font);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    margin: clamp(0.65rem, 1.6vw, 0.95rem) 0 0 0;
+    padding: 0;
+    border: 0;
+    display: block;
+  }
+  @media (max-width: 560px) {
+    .vb-h9k__controls { top: 0.85rem; right: 0.85rem; }
+    .vb-h9k__content { padding-top: 3.25rem; }
+    .vb-h9k__title { font-size: clamp(1.45rem, 7.2vw, 2rem); }
+  }
+  
+  /* =============================================================
+     Section: Intro panel (vb-g7p)
+     ============================================================= */
+  .vb-g7p,
+  .vb-g7p * { box-sizing: border-box; }
+  
+  .vb-g7p {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, var(--max));
+    margin: 0 auto;
+    padding-top: 1.35rem;
+  }
+  .vb-g7p__panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.1rem, 3vw, 1.6rem);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.1rem;
+  }
+  .vb-g7p__title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: var(--accent-2);
+    margin-bottom: 0.55rem;
+    text-wrap: balance;
+  }
+  .vb-g7p__text {
+    color: var(--text-soft);
+    font-size: 1em;
+    font-family: var(--font-body);
+  }
+  .vb-g7p__hint {
+    margin-top: 0.75rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid rgba(255, 140, 66, 0.4);
+    background: var(--hint-bg);
+    border-radius: 14px;
+    color: var(--text-hint);
+    font-size: 1em;
+    font-family: var(--font-body);
+  }
+  html[data-theme="light"] .vb-g7p__hint {
+    border-color: rgba(196, 95, 26, 0.35);
+  }
+  
+  /* =============================================================
+     Section: Train draw (vb-r4n)
+     ============================================================= */
+  .vb-r4n,
+  .vb-r4n * { box-sizing: border-box; }
+  .vb-r4n input,
+  .vb-r4n textarea,
+  .vb-r4n button { font: inherit; }
+  
+  .vb-r4n {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, var(--max));
+    margin: 0 auto;
+  }
+  .vb-r4n__panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.1rem, 3vw, 1.6rem);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.1rem;
+  }
+  .vb-r4n__step {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .vb-r4n__step + .vb-r4n__field,
+  .vb-r4n__field + .vb-r4n__step { margin-top: 1.5rem; }
+  .vb-r4n__num {
+    flex-shrink: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-family: var(--t-headline-font);
+    font-weight: 600;
+    font-size: 1rem;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #1a0f08;
+    box-shadow: 0 0 16px var(--glow);
+  }
+  .vb-r4n__step-text strong {
+    display: block;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    color: var(--accent-2);
+  }
+  .vb-r4n__step-text span {
+    display: block;
+    font-size: 0.85em;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+  
+  .vb-r4n__textarea,
+  .vb-r4n__input {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+    padding: 0.7rem 0.85rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .vb-r4n__textarea {
+    min-height: 11rem;
+    resize: vertical;
+    line-height: 1.45;
+  }
+  .vb-r4n__textarea::placeholder,
+  .vb-r4n__input::placeholder { color: var(--muted); opacity: 0.75; }
+  .vb-r4n__textarea:focus,
+  .vb-r4n__input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+  .vb-r4n__input--error { border-color: var(--danger); }
+  html[data-theme="light"] .vb-r4n__textarea,
+  html[data-theme="light"] .vb-r4n__input { background: rgba(255, 255, 255, 0.85); }
+  
+  .vb-r4n__counter {
+    margin-top: 0.4rem;
+    font-size: 0.85em;
+    color: var(--muted);
+  }
+  .vb-r4n__counter strong { color: var(--accent); font-weight: 800; }
+  
+  .vb-r4n__wagons {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .vb-r4n__wagon {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 0.65rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .vb-r4n__label {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .vb-r4n__remove {
+    appearance: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 140, 66, 0.35);
+    background: transparent;
+    color: var(--accent-2);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: 0.15s ease;
+  }
+  .vb-r4n__remove:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .vb-r4n__remove[hidden] { display: none; }
+  .vb-r4n__wagon--single { grid-template-columns: 1fr 1fr; }
+  
+  .vb-r4n__add {
+    appearance: none;
+    margin-top: 0.75rem;
+    border: 1px dashed rgba(255, 140, 66, 0.45);
+    background: transparent;
+    color: var(--accent-2);
+    font-weight: 700;
+    font-size: 0.9em;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .vb-r4n__add:hover:not(:disabled) {
+    border-style: solid;
+    box-shadow: 0 0 14px var(--glow);
+  }
+  .vb-r4n__add:disabled { opacity: 0.45; cursor: not-allowed; }
+  
+  .vb-r4n__actions {
+    margin-top: 1.6rem;
+    display: flex;
+    justify-content: center;
+  }
+  .vb-r4n__go {
+    appearance: none;
+    border: 0;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #1a0f08;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 2.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 0 22px var(--glow);
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .vb-r4n__go:hover { filter: brightness(1.06); }
+  .vb-r4n__go:active { transform: translateY(1px); }
+  .vb-r4n__go:disabled { opacity: 0.6; cursor: wait; }
+  .vb-r4n__clicks {
+    margin-top: 0.55rem;
+    text-align: center;
+    font-size: 0.75em;
+    color: var(--muted);
+  }
+  .vb-r4n__clicks strong { color: var(--accent); font-weight: 800; }
+  .vb-r4n__clicks[hidden] { display: none; }
+  
+  .vb-r4n__error {
+    margin-top: 1rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid rgba(255, 90, 69, 0.5);
+    background: rgba(255, 90, 69, 0.1);
+    border-radius: 14px;
+    color: var(--text-hint);
+  }
+  .vb-r4n__error[hidden] { display: none; }
+  
+  /* Results */
+  .vb-r4n__result { scroll-margin-top: 100px; }
+  .vb-r4n__result[hidden] { display: none; }
+  .vb-r4n__result-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+  .vb-r4n__result-title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: clamp(1.55rem, 3.5vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: var(--text);
+    margin: 0;
+  }
+  .vb-r4n__copy {
+    appearance: none;
+    border: 1px solid rgba(255, 140, 66, 0.35);
+    background: transparent;
+    color: var(--accent-2);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  .vb-r4n__copy:hover { filter: brightness(1.08); }
+  .vb-r4n__copy--copied {
+    color: #0d2818;
+    background: linear-gradient(135deg, var(--ok), #2bb673);
+    border-color: transparent;
+  }
+  .vb-r4n__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.75rem;
+  }
+  .vb-r4n__card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    padding: 0.85rem 1rem 1rem;
+    animation: vb-r4n-pop 0.35s ease both;
+  }
+  .vb-r4n__card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+  }
+  .vb-r4n__card-title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+    color: var(--accent-2);
+    line-height: 1.15;
+  }
+  .vb-r4n__card-sub {
+    display: block;
+    font-size: 0.78em;
+    color: var(--muted);
+  }
+  .vb-r4n__names {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vb-r4n__names li {
+    padding: 0.3rem 0;
+    border-top: 1px solid rgba(255, 140, 66, 0.12);
+    color: var(--text);
+    font-weight: 700;
+    word-break: break-word;
+  }
+  .vb-r4n__names li:first-child { border-top: 0; }
+  .vb-r4n__names li.vb-r4n__empty {
+    color: var(--muted);
+    font-weight: 400;
+    font-style: italic;
+  }
+  .vb-r4n__leftover {
+    margin-top: 0.9rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid rgba(255, 140, 66, 0.4);
+    background: var(--hint-bg);
+    border-radius: 14px;
+    color: var(--text-hint);
+  }
+  .vb-r4n__leftover strong { color: var(--accent); font-weight: 800; }
+  .vb-r4n__leftover[hidden] { display: none; }
+  .vb-r4n__stamp {
+    margin-top: 0.75rem;
+    font-size: 0.78em;
+    color: var(--muted);
+    text-align: right;
+  }
+  @keyframes vb-r4n-pop {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vb-r4n__card { animation: none; }
+  }
+  @media (max-width: 560px) {
+    .vb-r4n__wagon { grid-template-columns: 1fr 1fr; }
+    .vb-r4n__wagon .vb-r4n__remove { grid-column: 1 / -1; width: 100%; height: 2.4rem; font-size: 1rem; }
+    .vb-r4n__go { width: 100%; }
+  }
+  
+  /* =============================================================
+     Section: Footer (vb-f1n)
+     ============================================================= */
+  .vb-f1n,
+  .vb-f1n * { box-sizing: border-box; }
+  
+  .vb-f1n {
+    border-top: 1px solid rgba(255, 140, 66, 0.12);
+    padding: 1.4rem 0 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    font-family: var(--t-text-font);
+  }
+  
+  /* =============================================================
+     Section: Top link (vb-q3x)
+     ============================================================= */
+  .vb-q3x,
+  .vb-q3x * { box-sizing: border-box; }
+  
+  .vb-q3x__link {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 40;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #1a0f08 !important;
+    text-decoration: none;
+    border-radius: 999px;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    font-family: var(--t-headline-font);
+    font-weight: 600;
+    font-size: 1.65rem;
+    line-height: 1;
+    letter-spacing: 0;
+    text-shadow: none;
+    -webkit-font-smoothing: antialiased;
+    box-shadow: 0 0 18px var(--glow);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+  }
+  .vb-q3x__link--visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vb-q3x__link:hover { filter: brightness(1.05); }
+  
+  /* Responsive shell */
+  @media (max-width: 560px) {
+    .vb-h9k,
+    .vb-g7p,
+    .vb-r4n { width: min(100% - 1.25rem, var(--max)); }
+  }
+  
+  /* Schedule page extras */
+  .vb-s8d,
+  .vb-s8d * { box-sizing: border-box; }
+  .vb-s8d {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, var(--max));
+    margin: 1rem auto 0;
+  }
+  .vb-s8d__panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(1.1rem, 3vw, 1.6rem);
+    margin-bottom: 1rem;
+  }
+  .vb-s8d__title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    letter-spacing: 0.03em;
+    margin: 0 0 0.55rem;
+    color: var(--accent-2);
+    line-height: 1.2;
+  }
+  .vb-s8d__cycle-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.85rem;
+    margin: 0 0 0.75rem;
+    font-weight: 800;
+    color: var(--accent-2);
+    font-size: 0.95rem;
+  }
+  .vb-s8d__cycle-meta span {
+    color: inherit;
+    font-weight: inherit;
+  }
+  .vb-s8d__lead {
+    margin: 0 0 1rem;
+    color: var(--text-soft);
+    font-size: 1em;
+  }
+  .vb-s8d__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  .vb-s8d__grid--passengers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+    width: 100%;
+  }
+  .vb-s8d__group-fold {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .vb-s8d__group-sum {
+    cursor: pointer;
+    list-style: none;
+    padding: 0.55rem 0.7rem;
+    font-weight: 800;
+    color: var(--accent-2);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem;
+    user-select: none;
+  }
+  .vb-s8d__group-sum::-webkit-details-marker { display: none; }
+  .vb-s8d__group-sum::after {
+    content: "▸";
+    color: var(--muted);
+    font-size: 0.85em;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+  }
+  .vb-s8d__group-fold[open] .vb-s8d__group-sum::after { transform: rotate(90deg); }
+  .vb-s8d__group-sum span {
+    color: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+  }
+  .vb-s8d__group-fold .vb-s8d__textarea--sm {
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--line);
+  }
+  .vb-s8d__textarea--sm {
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+    resize: none;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    padding: 0.55rem 0.5rem;
+    box-sizing: border-box;
+  }
+  .vb-s8d__col-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    font-weight: 800;
+    color: var(--accent-2);
+    font-size: 0.95rem;
+  }
+  .vb-s8d__col-title span {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.85em;
+  }
+  .vb-s8d__textarea {
+    width: 100%;
+    min-height: 220px;
+    resize: vertical;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    padding: 0.75rem 0.85rem;
+  }
+  .vb-s8d__textarea:focus {
+    outline: none;
+    border-color: rgba(255, 140, 66, 0.65);
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+  .vb-s8d__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1rem;
+  }
+  .vb-s8d__btn {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1.25rem;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .vb-s8d__btn--go {
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #1a0f08;
+    box-shadow: 0 0 18px var(--glow);
+  }
+  .vb-s8d__btn--ghost {
+    background: transparent;
+    border: 1px solid rgba(255, 140, 66, 0.4);
+    color: var(--accent-2);
+  }
+  .vb-s8d__btn:hover { filter: brightness(1.06); }
+  .vb-s8d__note {
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 12px;
+    background: var(--hint-bg);
+    border: 1px solid rgba(255, 140, 66, 0.28);
+    color: var(--text-hint);
+    font-size: 0.88em;
+  }
+  .vb-s8d__fold {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .vb-s8d__fold-sum {
+    cursor: pointer;
+    list-style: none;
+    padding: 0.85rem 1rem;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    color: var(--accent-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    user-select: none;
+  }
+  .vb-s8d__fold-sum::-webkit-details-marker { display: none; }
+  .vb-s8d__fold-sum::after {
+    content: "▸";
+    color: var(--muted);
+    font-size: 0.9em;
+    transition: transform 0.15s ease;
+  }
+  .vb-s8d__fold[open] .vb-s8d__fold-sum::after { transform: rotate(90deg); }
+  .vb-s8d__fold-body {
+    padding: 0 1rem 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+  .vb-s8d__block {
+    margin-bottom: 1.25rem;
+  }
+  .vb-s8d__block-title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.25rem;
+    letter-spacing: 0.03em;
+    margin: 0 0 0.75rem;
+    color: var(--accent-2);
+  }
+  .vb-s8d__empty {
+    color: var(--muted);
+    font-size: 0.92rem;
+    padding: 0.35rem 0 0.5rem;
+  }
+  .vb-s8d__day {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 0.9rem 1rem 1rem;
+    margin-bottom: 0.75rem;
+    animation: vb-r4n-pop 0.35s ease both;
+  }
+  .vb-s8d__day--sunday {
+    background: rgba(120, 120, 120, 0.12);
+    border-color: rgba(160, 160, 160, 0.35);
+  }
+  .vb-s8d__day-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.7rem;
+  }
+  .vb-s8d__day-title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    margin: 0;
+    color: var(--text);
+  }
+  .vb-s8d__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .vb-s8d__badge {
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    border: 1px solid rgba(255, 140, 66, 0.3);
+    background: var(--chip-bg);
+    color: var(--accent-2);
+  }
+  .vb-s8d__badge--driver {
+    background: rgba(234, 209, 220, 0.18);
+    border-color: rgba(220, 140, 180, 0.45);
+    color: #f0c2d6;
+  }
+  html[data-theme="light"] .vb-s8d__badge--driver {
+    color: #8a3a5c;
+    background: rgba(234, 209, 220, 0.55);
+  }
+  .vb-s8d__driver-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.92em;
+    color: var(--muted);
+  }
+  .vb-s8d__driver-row strong { color: var(--text); font-weight: 800; }
+  .vb-s8d__driver-input {
+    min-width: 10rem;
+    flex: 1;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 0.35rem 0.55rem;
+    font: inherit;
+  }
+  .vb-s8d__rand-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 140, 66, 0.45);
+    background: var(--chip-bg);
+    color: var(--accent-2);
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: 0.15s ease;
+  }
+  .vb-s8d__rand-btn:hover {
+    border-color: rgba(255, 140, 66, 0.8);
+    box-shadow: 0 0 12px var(--glow);
+  }
+  .vb-s8d__rand-name {
+    color: var(--text);
+    font-weight: 800;
+    min-width: 6rem;
+  }
+  .vb-s8d__copy-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: -0.25rem 0 0.75rem;
+  }
+  .vb-s8d__copy-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 140, 66, 0.55);
+    background: linear-gradient(135deg, rgba(255,179,71,0.22), rgba(255,140,66,0.18));
+    color: var(--accent-2);
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: var(--font-body);
+    transition: 0.15s ease;
+  }
+  .vb-s8d__copy-btn:hover {
+    border-color: rgba(255, 140, 66, 0.9);
+    box-shadow: 0 0 12px var(--glow);
+  }
+  .vb-s8d__copy-btn.is-ok {
+    border-color: rgba(80, 180, 100, 0.7);
+    color: #8fdf9a;
+  }
+  .vb-s8d__wagons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.55rem;
+  }
+  @media (max-width: 900px) {
+    .vb-s8d__wagons { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .vb-s8d__wagons { grid-template-columns: 1fr; }
+  }
+  .vb-s8d__wagon {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    padding: 0.55rem 0.65rem 0.7rem;
+    min-height: 8rem;
+  }
+  .vb-s8d__wagon:nth-child(1) { box-shadow: inset 0 0 0 1px rgba(189, 215, 238, 0.25); }
+  .vb-s8d__wagon:nth-child(2) { box-shadow: inset 0 0 0 1px rgba(198, 239, 206, 0.25); }
+  .vb-s8d__wagon:nth-child(3) { box-shadow: inset 0 0 0 1px rgba(255, 235, 156, 0.25); }
+  .vb-s8d__wagon:nth-child(4) { box-shadow: inset 0 0 0 1px rgba(248, 203, 173, 0.25); }
+  .vb-s8d__wagon-title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    color: var(--accent-2);
+    margin: 0 0 0.35rem;
+  }
+  .vb-s8d__names {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .vb-s8d__names li {
+    padding: 0.22rem 0;
+    border-top: 1px solid rgba(255, 140, 66, 0.1);
+    font-weight: 700;
+    font-size: 0.88em;
+    word-break: break-word;
+  }
+  .vb-s8d__names li:first-child { border-top: 0; }
+  .vb-s8d__names li.is-free {
+    color: var(--muted);
+    font-weight: 500;
+    font-style: italic;
+  }
+  .vb-s8d__sunday-note {
+    color: var(--text-hint);
+    font-size: 0.92em;
+    margin: 0;
+  }
+  @media (max-width: 720px) {
+    .vb-s8d__grid--passengers {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .vb-s8d { width: min(100% - 1.25rem, var(--max)); }
+    .vb-s8d__textarea--sm { font-size: 0.7rem; padding: 0.4rem 0.35rem; }
+    .vb-s8d__group-sum { font-size: 0.95rem; padding: 0.7rem 0.85rem; }
+  }
+  
+  </style>
+  
+  <section class="vb-h9k" id="top" data-vibeblock-unique-section="yes" data-section-name="Герой" aria-labelledby="vb-h9k-title">
+    <div class="vb-h9k__hero" style="background-image: url(&quot;https://static.tildacdn.com/tild6166-3536-4363-a231-656161643564/train-hero.jpg&quot;);">
+      <div class="vb-h9k__controls">
+        <button type="button" class="vb-h9k__theme-btn" id="theme-toggle" aria-label="Светлая тема" title="Светлая тема">
+          <span class="vb-h9k__icon-moon" aria-hidden="true">☾</span>
+          <span class="vb-h9k__icon-sun" aria-hidden="true">☀</span>
+        </button>
+      </div>
+      <div class="vb-h9k__content">
+        <h1 class="vb-h9k__title" id="vb-h9k-title">
+          <span class="vb-h9k__title-line">Расписание</span>
+          <span class="vb-h9k__title-line vb-h9k__title-line--nowrap">поезда</span>
+        </h1>
+        <p class="vb-h9k__text">Цикл на 16 поездочных дней: пассажиры по группам, машинисты R4, воскресенье — поезд по очкам ВС.</p>
+      </div>
+    </div>
+  </section>
+  
+  <section class="vb-g7p" data-vibeblock-unique-section="yes" data-section-name="Вступление" aria-labelledby="vb-g7p-title">
+    <div class="vb-g7p__panel">
+      <h2 class="vb-g7p__title" id="vb-g7p-title">Как читать расписание</h2>
+      <p class="vb-g7p__text">Пассажиры: 4 группы, цикл 16 поездочных дней, каждый раз следующий вагон; цикл повторяется сам (4 декабря = новый виток, как 16 ноября по группам/вагонам). Машинисты R4 идут своим циклом: блоки по 10 смен (7 из списка + 3 рандома подряд) — без сброса на границе пассажирского цикла. Пн — топ донатор. Вс — состав по очкам ВС.</p>
+      <div class="vb-g7p__hint">💡 Списки ниже можно править до конца сессии; после обновления страницы снова подтянутся значения из кода. В группах держите 24 строки: ушёл игрок — оставьте пустую строку на его месте; пришёл — впишите имя в пустую. Счётчик группы считает только заполненные имена.</div>
+    </div>
+  </section>
+  
+  <section class="vb-s8d" data-vibeblock-unique-section="yes" data-section-name="Списки" aria-label="Списки игроков">
+    <div class="vb-s8d__panel">
+      <h2 class="vb-s8d__title">Состав на цикл</h2>
+      <p class="vb-s8d__lead">Машинисты — R4 для ротации на Вт–Сб. Четыре группы — по 24 слота (вагоны × места). Пустая строка = свободный слот: ушедшего замените на пустую строку, нового впишите в пустую — места в вагонах не съедут.</p>
+      <div class="vb-s8d__grid">
+        <div>
+          <div class="vb-s8d__col-title">Машинисты (R4) <span id="drivers-count">0</span></div>
+          <textarea class="vb-s8d__textarea" id="drivers-list" spellcheck="false" aria-label="Список машинистов"></textarea>
+        </div>
+      </div>
+      <div class="vb-s8d__grid vb-s8d__grid--passengers" style="margin-top:0.9rem">
+        <details class="vb-s8d__group-fold" open="">
+          <summary class="vb-s8d__group-sum">Группа 1 <span id="passengers-g1-count">0</span></summary>
+          <textarea class="vb-s8d__textarea vb-s8d__textarea--sm" id="passengers-g1" spellcheck="false" aria-label="Группа 1"></textarea>
+        </details>
+        <details class="vb-s8d__group-fold" open="">
+          <summary class="vb-s8d__group-sum">Группа 2 <span id="passengers-g2-count">0</span></summary>
+          <textarea class="vb-s8d__textarea vb-s8d__textarea--sm" id="passengers-g2" spellcheck="false" aria-label="Группа 2"></textarea>
+        </details>
+        <details class="vb-s8d__group-fold" open="">
+          <summary class="vb-s8d__group-sum">Группа 3 <span id="passengers-g3-count">0</span></summary>
+          <textarea class="vb-s8d__textarea vb-s8d__textarea--sm" id="passengers-g3" spellcheck="false" aria-label="Группа 3"></textarea>
+        </details>
+        <details class="vb-s8d__group-fold" open="">
+          <summary class="vb-s8d__group-sum">Группа 4 <span id="passengers-g4-count">0</span></summary>
+          <textarea class="vb-s8d__textarea vb-s8d__textarea--sm" id="passengers-g4" spellcheck="false" aria-label="Группа 4"></textarea>
+        </details>
+      </div>
+      <div class="vb-s8d__actions">
+        <button type="button" class="vb-s8d__btn vb-s8d__btn--go" id="schedule-apply">Пересчитать расписание</button>
+        <button type="button" class="vb-s8d__btn vb-s8d__btn--ghost" id="schedule-reset">Сбросить списки</button>
+      </div>
+    </div>
+  </section>
+  
+  <section class="vb-s8d" data-vibeblock-unique-section="yes" data-section-name="Расписание" aria-label="Расписание по дням">
+    <div class="vb-s8d__panel">
+      <h2 class="vb-s8d__title">Календарь поездок</h2>
+      <div class="vb-s8d__cycle-meta">
+        <span>Прошло (<span id="cycle-past-n">0</span>)</span>
+        <span>Осталось (<span id="cycle-future-n">0</span>)</span>
+      </div>
+      <p class="vb-s8d__lead">Пассажирский цикл: <strong>16</strong> поездочных дней с <strong id="schedule-start-label">16.11.2026</strong>. В «Дальше» — остаток текущего цикла. Машинисты R4 идут своим блоком 7+3 без сброса на границе цикла.</p>
+      <details class="vb-s8d__fold" id="schedule-past-fold">
+        <summary class="vb-s8d__fold-sum">Прошлые дни</summary>
+        <div class="vb-s8d__fold-body" id="schedule-past"></div>
+      </details>
+      <div class="vb-s8d__block">
+        <h3 class="vb-s8d__block-title">Сегодня</h3>
+        <div id="schedule-today"></div>
+      </div>
+      <details class="vb-s8d__fold" id="schedule-future-fold">
+        <summary class="vb-s8d__fold-sum">Дальше</summary>
+        <div class="vb-s8d__fold-body" id="schedule-future"></div>
+      </details>
+    </div>
+  </section>
+  
+  <section class="vb-f1n" data-vibeblock-unique-section="yes" data-section-name="Подвал" aria-label="Подвал">
+    Неофициальный гайд сервера 98 · Z Route: Redemption
+  </section>
+  
+  <section class="vb-q3x" data-vibeblock-unique-section="yes" data-section-name="Наверх" aria-hidden="true">
+    <a class="vb-q3x__link" href="#" id="top-link" aria-label="Наверх">↑</a>
+  </section>
+  
+  <script>
+  (function () {
+    /* ===== Тема и «наверх» — как на странице розыгрыша ===== */
+    function applyTheme(theme) {
+      var next = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("guide-theme", next); } catch (e) {}
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      var label = next === "light" ? "Тёмная тема" : "Светлая тема";
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+    }
+    var saved = null;
+    try { saved = localStorage.getItem("guide-theme"); } catch (e) {}
+    if (!saved && window.matchMedia) {
+      saved = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    applyTheme(saved || "dark");
+    var themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(cur === "light" ? "dark" : "light");
+      });
+    }
+    var topBtn = document.getElementById("top-link");
+    if (topBtn) {
+      function scrollTopY() {
+        return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      }
+      function syncTopLink() {
+        topBtn.classList.toggle("vb-q3x__link--visible", scrollTopY() >= Math.max(window.innerHeight, 500));
+      }
+      topBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      });
+      window.addEventListener("scroll", syncTopLink, { passive: true });
+      window.addEventListener("resize", syncTopLink);
+      syncTopLink();
+    }
+  
+    /* ============================================================
+       СПИСКИ ПО УМОЛЧАНИЮ — правьте здесь, как PROMO_CODES
+       Источник групп: Excel → лист «По игрокам» (колонка «Группа»)
+       TRAIN_DRIVERS     = R4 для ротации машинистов
+       TRAIN_GROUP_1..4  = 24 слота группы (имя или "" = пустое место)
+       ============================================================ */
+    var TRAIN_DRIVERS = [
+      "Rivirs", "XyLiGaNkA154", "Your🅚🅐🅡🅘🅝🅔🅛🅛🅐", "S4L", "Пушистик26", "Дракон", "Cheshirka"
+      ];
+  
+    var TRAIN_GROUP_1 = [
+      "Rivirs", "Пушистик26", "eXtRa", "Decease", "Пардус", "-K-V-A-", "Power", "Роти",
+      "Denis93970", "Treyn", "BarabashkaqeUFA", "Agilero", "WarloG", "•Heretic•", "Alex0708",
+      "сноут", "YourStalinIV", "YourKolyaSka", "шалала", "KIREEV", "Mirage2310", "сахон", "Andrey174", "Aridan"
+    ];
+    var TRAIN_GROUP_2 = [
+      "Gikin", "yourBunnyWrote", "YourHatake", "Helena6", "KARFAGEN", "KarinaLev", "Лиссица", "Кеофелис",
+      "STASI", "DeElan", "aaal", "CaptainBlack", "ArtArchi", "Markys", "emrahh",
+      "Ellddarr", "DeBaF", "LetsPlay", "МчсРоссии", "TaYpaN", "Стена", "Uzas", "1L7v0mS", "Алабыш"
+    ];
+    var TRAIN_GROUP_3 = [
+      "YourⓀⒶⓇⒾⓃⒺⓁⓁⒶ", "Cheshirka", "AMARA", "ParaBellum0107", "Чаровка", "Ваге-21", "FaustusVir", "Parliament",
+      "BoeHa4aJIbHuK", "XyLiGaNkA154", "paHDoM", "🦋Yanchik🦋", "ganster162", "Arbitra", "ßrutäL",
+      "Huiligan777", "Gromki", "GOshA", "Юлия67", "MONAX13", "4eX", "xBaTuTMaHu", "Чота", "Агент008"
+    ];
+    var TRAIN_GROUP_4 = [
+      "S4L", "YourMedvedevDA", "CapitanDoshirak", "Karpol", "Igristoe🥂", "Андрон31", "symrakflow", "nikewtf",
+      "YourGrannyVibes", "Kyka-pice", "Дракон", "NeyroAkademiya", "Саня142", "KÜRDİSTANN", "Logon",
+      "droni2008", "подароксудьбы", "Lombert", "KatenaWolf", "Скрытный-ТИП", "yourSANECHKA", "Саграмор", "Виласкес", "darvin1980"
+    ];
+  
+    var SCHEDULE_START = "2026-11-16"; // YYYY-MM-DD
+    var CYCLE_TRAIN_DAYS = 16;
+    var GROUPS = 4;
+    var WAGONS = 4;
+    var SEATS = 6;
+    var GROUP_SLOTS = 24; // WAGONS * SEATS
+    var DRIVER_BLOCK = 10;
+    var RNG_SEED = 42;
+    var WEEKDAYS = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]; // Date#getDay
+    var EMPTY = "— свободно —";
+    var DEFENDER = "YourPutinVV";
+    var ALLIANCE_NAME = "SYNDICATE";
+    var TRAIN_LAUNCH = "14:00 МСК";
+    var WAGON_COLORS = ["#7A9E5A", "#6AD2FC", "#C49BFF", "#E8A240"];
+  
+    var driversEl = document.getElementById("drivers-list");
+    var passengerEls = [
+      document.getElementById("passengers-g1"),
+      document.getElementById("passengers-g2"),
+      document.getElementById("passengers-g3"),
+      document.getElementById("passengers-g4")
+    ];
+    var passengerCountEls = [
+      document.getElementById("passengers-g1-count"),
+      document.getElementById("passengers-g2-count"),
+      document.getElementById("passengers-g3-count"),
+      document.getElementById("passengers-g4-count")
+    ];
+    var defaultPassengerGroups = [
+      TRAIN_GROUP_1, TRAIN_GROUP_2, TRAIN_GROUP_3, TRAIN_GROUP_4
+    ];
+  
+    var driversCountEl = document.getElementById("drivers-count");
+    var pastEl = document.getElementById("schedule-past");
+    var todayEl = document.getElementById("schedule-today");
+    var futureEl = document.getElementById("schedule-future");
+    var cyclePastNEl = document.getElementById("cycle-past-n");
+    var cycleFutureNEl = document.getElementById("cycle-future-n");
+    var mondayDonors = {}; // isoDate -> name, session only
+    var randomDrivers = {}; // isoDate -> name, session only (кнопка рандома)
+    var lastDriversList = [];
+  
+    function parseList(text) {
+      return String(text || "")
+        .split(/[\n,;]+/)
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+    }
+    /** 24 слота группы: пустые строки сохраняются как "" (не сдвигают вагоны). */
+    function parseGroupSlots(text) {
+      var lines = String(text || "").split("\n").map(function (s) { return s.trim(); });
+      while (lines.length < GROUP_SLOTS) lines.push("");
+      if (lines.length > GROUP_SLOTS) lines = lines.slice(0, GROUP_SLOTS);
+      return lines;
+    }
+    function padGroupSlots(arr) {
+      var out = (arr || []).map(function (s) { return String(s == null ? "" : s).trim(); });
+      while (out.length < GROUP_SLOTS) out.push("");
+      if (out.length > GROUP_SLOTS) out = out.slice(0, GROUP_SLOTS);
+      return out;
+    }
+    function countFilledSlots(slots) {
+      var n = 0;
+      slots.forEach(function (s) { if (s) n++; });
+      return n;
+    }
+    function unique(arr) {
+      var seen = {}, out = [];
+      arr.forEach(function (x) {
+        if (!x) return;
+        if (!seen[x]) { seen[x] = true; out.push(x); }
+      });
+      return out;
+    }
+    function fitTextareaHeight(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    }
+    function fitPassengerHeights() {
+      passengerEls.forEach(fitTextareaHeight);
+    }
+    function fillDefaults() {
+      driversEl.value = TRAIN_DRIVERS.join("\n");
+      passengerEls.forEach(function (el, i) {
+        el.value = padGroupSlots(defaultPassengerGroups[i]).join("\n");
+      });
+      updateCounts();
+      fitPassengerHeights();
+    }
+    function updateCounts() {
+      driversCountEl.textContent = "(" + parseList(driversEl.value).length + ")";
+      passengerEls.forEach(function (el, i) {
+        passengerCountEls[i].textContent = "(" + countFilledSlots(parseGroupSlots(el.value)) + ")";
+      });
+    }
+    driversEl.addEventListener("input", updateCounts);
+    passengerEls.forEach(function (el) {
+      el.addEventListener("input", function () {
+        updateCounts();
+        fitTextareaHeight(el);
+      });
+    });
+  
+    /* ----- seeded RNG (mulberry32) ----- */
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        var t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function shuffle(arr, rnd) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(rnd() * (i + 1));
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+    function parseISO(iso) {
+      var p = iso.split("-");
+      return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    }
+    function fmtDate(d) {
+      var dd = String(d.getDate()).padStart(2, "0");
+      var mm = String(d.getMonth() + 1).padStart(2, "0");
+      return dd + "." + mm + "." + d.getFullYear();
+    }
+    function isoDate(d) {
+      var dd = String(d.getDate()).padStart(2, "0");
+      var mm = String(d.getMonth() + 1).padStart(2, "0");
+      return d.getFullYear() + "-" + mm + "-" + dd;
+    }
+  
+    function todayDate() {
+      var n = new Date();
+      return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    }
+    function addDays(d, n) {
+      var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      x.setDate(x.getDate() + n);
+      return x;
+    }
+    /** Дата N-го поездочного дня с начала (0 = SCHEDULE_START). */
+    function dateOfTrainDay(targetTrainIdx) {
+      var d = parseISO(SCHEDULE_START);
+      var td = 0;
+      while (true) {
+        if (d.getDay() !== 0) {
+          if (td === targetTrainIdx) return new Date(d);
+          td += 1;
+        }
+        d = addDays(d, 1);
+      }
+    }
+    function trainDayAbsOn(date) {
+      var d = parseISO(SCHEDULE_START);
+      var target = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      if (target < d) return null;
+      var td = 0;
+      while (d < target) {
+        if (d.getDay() !== 0) td += 1;
+        d = addDays(d, 1);
+      }
+      if (target.getDay() === 0) return null;
+      return td;
+    }
+    function r4IndexOn(date) {
+      var d = parseISO(SCHEDULE_START);
+      var target = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      if (target < d) return null;
+      var idx = 0;
+      while (d < target) {
+        var wd = d.getDay();
+        if (wd !== 0 && wd !== 1) idx += 1;
+        d = addDays(d, 1);
+      }
+      var tw = target.getDay();
+      if (tw === 0 || tw === 1) return null;
+      return idx;
+    }
+    function dateOfR4Index(r4i) {
+      var d = parseISO(SCHEDULE_START);
+      var idx = 0;
+      while (true) {
+        var wd = d.getDay();
+        if (wd !== 0 && wd !== 1) {
+          if (idx === r4i) return new Date(d);
+          idx += 1;
+        }
+        d = addDays(d, 1);
+      }
+    }
+    function currentCycleIndex(today) {
+      var start = parseISO(SCHEDULE_START);
+      if (today < start) return 0;
+      var d = new Date(start);
+      var before = 0;
+      while (d < today) {
+        if (d.getDay() !== 0) before += 1;
+        d = addDays(d, 1);
+      }
+      if (today.getDay() === 0) {
+        return before === 0 ? 0 : Math.floor((before - 1) / CYCLE_TRAIN_DAYS);
+      }
+      return Math.floor(before / CYCLE_TRAIN_DAYS);
+    }
+    /** Календарь одного цикла: 16 поездочных дней + воскресенья между ними. */
+    function buildCycleCalendar(cycleIndex) {
+      var startTrain = cycleIndex * CYCLE_TRAIN_DAYS;
+      var d = dateOfTrainDay(startTrain);
+      var days = [];
+      var tdLocal = 0;
+      var tdAbs = startTrain;
+      while (tdLocal < CYCLE_TRAIN_DAYS) {
+        if (d.getDay() === 0) {
+          days.push({ date: new Date(d), trainDay: null, trainDayAbs: null, sunday: true });
+        } else {
+          days.push({ date: new Date(d), trainDay: tdLocal, trainDayAbs: tdAbs, sunday: false });
+          tdLocal += 1;
+          tdAbs += 1;
+        }
+        d = addDays(d, 1);
+      }
+      return days;
+    }
+  
+    function buildGroups(groupLists) {
+      // Слоты 0..23: индекс фиксирует вагон (k % 4). "" = пустое место, без сдвига остальных.
+      var groups = [[], [], [], []];
+      var groupOf = {};
+      var baseWagon = {};
+      groupLists.forEach(function (list, g) {
+        padGroupSlots(list).forEach(function (p, k) {
+          if (!p) return;
+          if (groupOf[p] != null) return; // уже в другой группе — пропускаем дубль
+          groups[g].push(p);
+          groupOf[p] = g;
+          baseWagon[p] = k % WAGONS;
+        });
+      });
+      return { groups: groups, groupOf: groupOf, baseWagon: baseWagon };
+    }
+  
+    function wagonsFor(meta, trainDayIndex) {
+      var members = meta.groups[trainDayIndex % GROUPS];
+      var cycle = Math.floor(trainDayIndex / GROUPS);
+      var wagons = [[], [], [], []];
+      members.forEach(function (p) {
+        var w = (meta.baseWagon[p] + cycle) % WAGONS;
+        wagons[w].push(p);
+      });
+      return wagons;
+    }
+  
+    function removePassenger(wagons, name) {
+      for (var i = 0; i < wagons.length; i++) {
+        var idx = wagons[i].indexOf(name);
+        if (idx >= 0) { wagons[i].splice(idx, 1); return true; }
+      }
+      return false;
+    }
+  
+    /** 10 слотов ≈ 14 календарных дней: сначала 7 R4 по одному разу, в конце 3 рандома подряд. */
+    function assignR4Block(slots, drivers, groupOf, rnd) {
+      var n = slots.length;
+      var fairCount = Math.min(drivers.length, n);
+      var randomCount = Math.max(0, n - fairCount);
+  
+      // Рандом всегда хвостом блока (последние randomCount слотов подряд)
+      var randomSet = {};
+      for (var ri = n - randomCount; ri < n; ri++) randomSet[ri] = true;
+  
+      var fairIdx = [];
+      for (var fi = 0; fi < n; fi++) if (!randomSet[fi]) fairIdx.push(fi);
+  
+      function freeFor(i, pool) {
+        var riding = slots[i].td % GROUPS;
+        return pool.filter(function (p) { return groupOf[p] !== riding; });
+      }
+  
+      for (var attempt = 0; attempt < 80; attempt++) {
+        var names = new Array(n);
+        var roles = new Array(n);
+        var isRandom = new Array(n);
+  
+        Object.keys(randomSet).forEach(function (key) {
+          var i = Number(key);
+          names[i] = null;
+          roles[i] = "R4 (рандом)";
+          isRandom[i] = true;
+        });
+  
+        var fairPeople = shuffle(drivers.slice(), rnd).slice(0, fairCount);
+        var fairOrder = shuffle(fairIdx.slice(), rnd);
+  
+        function placeFair(pos, remaining) {
+          if (pos === fairOrder.length) return true;
+          var i = fairOrder[pos];
+          var cands = freeFor(i, remaining);
+          if (!cands.length) cands = remaining.slice();
+          cands = shuffle(cands, rnd);
+          for (var c = 0; c < cands.length; c++) {
+            var name = cands[c];
+            names[i] = name;
+            roles[i] = "R4";
+            isRandom[i] = false;
+            if (placeFair(pos + 1, remaining.filter(function (p) { return p !== name; }))) return true;
+            names[i] = null;
+            roles[i] = null;
+          }
+          return false;
+        }
+        if (!placeFair(0, fairPeople)) continue;
+        return { names: names, roles: roles, isRandom: isRandom };
+      }
+  
+      // fallback: те же 7 fair + 3 рандома в хвосте
+      var names = new Array(n);
+      var roles = new Array(n);
+      var isRandom = new Array(n);
+      var di = 0;
+      for (var i = 0; i < n; i++) {
+        if (randomSet[i]) {
+          names[i] = null;
+          roles[i] = "R4 (рандом)";
+          isRandom[i] = true;
+        } else {
+          names[i] = drivers[di % drivers.length];
+          roles[i] = "R4";
+          isRandom[i] = false;
+          di += 1;
+        }
+      }
+      return { names: names, roles: roles, isRandom: isRandom };
+    }
+  
+    function cryptoPick(arr) {
+      if (!arr.length) return "";
+      var cryptoObj = window.crypto || window.msCrypto;
+      if (cryptoObj && cryptoObj.getRandomValues) {
+        var buf = new Uint32Array(1);
+        cryptoObj.getRandomValues(buf);
+        return arr[buf[0] % arr.length];
+      }
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+  
+    function buildSchedule(drivers, groupLists, cycleIndex, useManual) {
+      drivers = unique(drivers);
+      lastDriversList = drivers.slice();
+      var meta = buildGroups(groupLists);
+      var calendar = buildCycleCalendar(cycleIndex);
+      var schedule = {};
+      calendar.forEach(function (day) {
+        if (day.trainDayAbs != null) schedule[day.trainDayAbs] = wagonsFor(meta, day.trainDayAbs);
+      });
+  
+      var driverByIso = {};
+      var roleByIso = {};
+      var randomSlotByIso = {};
+  
+      var r4InCycle = [];
+      calendar.forEach(function (day) {
+        if (day.sunday || day.date.getDay() === 1) return;
+        r4InCycle.push(r4IndexOn(day.date));
+      });
+      // Цикл машинистов отдельный: глобальные блоки по 10 R4-смен (7 fair + 3 рандома).
+      // Граница пассажирского цикла (16 дней) блок не обрывает и не перезапускает —
+      // хвост одного пассажирского цикла = начало следующего блока машинистов.
+      if (r4InCycle.length) {
+        var minBlock = Math.floor(Math.min.apply(null, r4InCycle) / DRIVER_BLOCK);
+        var maxBlock = Math.floor(Math.max.apply(null, r4InCycle) / DRIVER_BLOCK);
+        for (var b = minBlock; b <= maxBlock; b++) {
+          var chunk = [];
+          for (var i = 0; i < DRIVER_BLOCK; i++) {
+            var r4i = b * DRIVER_BLOCK + i;
+            var dt = dateOfR4Index(r4i);
+            chunk.push({ date: dt, td: trainDayAbsOn(dt), iso: isoDate(dt), r4i: r4i });
+          }
+          var assigned = assignR4Block(chunk, drivers, meta.groupOf, mulberry32(RNG_SEED + b * 9973));
+          chunk.forEach(function (slot, si) {
+            roleByIso[slot.iso] = assigned.roles[si];
+            randomSlotByIso[slot.iso] = !!assigned.isRandom[si];
+            if (assigned.isRandom[si]) {
+              driverByIso[slot.iso] = useManual && randomDrivers[slot.iso] ? randomDrivers[slot.iso] : "";
+            } else {
+              driverByIso[slot.iso] = assigned.names[si] || "";
+            }
+          });
+        }
+      }
+  
+      calendar.forEach(function (day) {
+        if (day.trainDayAbs == null) return;
+        var iso = isoDate(day.date);
+        var driver = "";
+        if (day.date.getDay() === 1) {
+          driver = useManual && mondayDonors[iso] ? mondayDonors[iso] : "";
+        } else {
+          driver = driverByIso[iso] || "";
+        }
+        if (driver) removePassenger(schedule[day.trainDayAbs], driver);
+      });
+  
+      var out = [];
+      calendar.forEach(function (day) {
+        var iso = isoDate(day.date);
+        var wd = day.date.getDay();
+        if (day.sunday) {
+          out.push({
+            iso: iso,
+            label: fmtDate(day.date),
+            weekday: WEEKDAYS[wd],
+            sunday: true,
+            group: null,
+            driver: null,
+            role: "ВС (очки ВС)",
+            randomSlot: false,
+            wagons: null
+          });
+          return;
+        }
+        var wagons = schedule[day.trainDayAbs].map(function (w) { return w.slice(); });
+        var driver = null;
+        var role = null;
+        var randomSlot = false;
+        if (wd === 1) {
+          role = "Топ донатор";
+          driver = useManual && mondayDonors[iso] ? mondayDonors[iso] : "";
+        } else {
+          randomSlot = !!randomSlotByIso[iso];
+          role = roleByIso[iso] || "R4";
+          driver = driverByIso[iso] || "";
+        }
+        out.push({
+          iso: iso,
+          label: fmtDate(day.date),
+          weekday: WEEKDAYS[wd],
+          sunday: false,
+          group: (day.trainDayAbs % GROUPS) + 1,
+          driver: driver,
+          role: role,
+          randomSlot: randomSlot,
+          wagons: wagons,
+          free: WAGONS * SEATS - wagons.reduce(function (s, w) { return s + w.length; }, 0)
+        });
+      });
+      return out;
+    }
+  
+    function buildTrainMessage(day) {
+      // В буфер — одна строка с литералами \n (как ждёт игровой чат), без реальных переносов
+      var NL = "\\n";
+      var lines = [];
+      lines.push("<color=#FFD166>🚂 ПОЕЗД " + ALLIANCE_NAME + " | " + day.label + "</color>");
+      lines.push("");
+      lines.push("<color=#E04444>ЗАПУСК ПОЕЗДА В " + TRAIN_LAUNCH + "!</color>");
+      lines.push("Заранее ознакомьтесь со списком пассажиров. Сдаём по 3 билета, садимся строго по списку! За 30 минут до окончания посадка запрещена.");
+      lines.push("");
+      lines.push("<color=#FFD166>🚂 Машинист:</color> " + (day.driver || "—"));
+      lines.push("<color=#FFD166>🛡 Защитник:</color> " + DEFENDER);
+      lines.push("");
+      (day.wagons || []).forEach(function (wagon, wi) {
+        var color = WAGON_COLORS[wi] || "#FFD166";
+        lines.push("<color=" + color + ">◆ ВАГОН №" + (wi + 1) + "</color>");
+        var names = (wagon || []).filter(function (nm) {
+          return nm && nm !== EMPTY && nm !== "—";
+        });
+        lines.push((names.length ? names.join(", ") : "—") + ".");
+        lines.push("");
+      });
+      lines.push("<color=#FFD166>Не опаздываем, не оставляем вагоны пустыми! Всем удачной поездки и жирных наград!</color>");
+      return lines.join(NL);
+    }
+  
+    function copyTrainMessage(day, btn) {
+      var text = buildTrainMessage(day);
+      var prev = btn.textContent;
+      function ok() {
+        btn.textContent = "Скопировано!";
+        btn.classList.add("is-ok");
+        setTimeout(function () {
+          btn.textContent = prev;
+          btn.classList.remove("is-ok");
+        }, 1600);
+      }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); ok(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+  
+    function renderDayCard(day, idx, readonly, isToday) {
+      var card = document.createElement("article");
+      card.className = "vb-s8d__day" + (day.sunday ? " vb-s8d__day--sunday" : "");
+      card.style.animationDelay = Math.min(idx, 12) * 0.03 + "s";
+  
+      var head = document.createElement("div");
+      head.className = "vb-s8d__day-head";
+      var title = document.createElement("h3");
+      title.className = "vb-s8d__day-title";
+      title.textContent = day.weekday + " · " + day.label;
+      var badges = document.createElement("div");
+      badges.className = "vb-s8d__badges";
+      if (day.group) {
+        var g = document.createElement("span");
+        g.className = "vb-s8d__badge";
+        g.textContent = "Группа " + day.group;
+        badges.appendChild(g);
+      }
+      if (day.role) {
+        var r = document.createElement("span");
+        r.className = "vb-s8d__badge vb-s8d__badge--driver";
+        r.textContent = day.role;
+        badges.appendChild(r);
+      }
+      if (!day.sunday && day.free != null) {
+        var f = document.createElement("span");
+        f.className = "vb-s8d__badge";
+        f.textContent = "Свободно: " + day.free;
+        badges.appendChild(f);
+      }
+      head.appendChild(title);
+      head.appendChild(badges);
+      card.appendChild(head);
+  
+      if (day.sunday) {
+        var note = document.createElement("p");
+        note.className = "vb-s8d__sunday-note";
+        note.textContent = "Особый поезд: только игроки с очками ВС. Состав заполняется вручную.";
+        card.appendChild(note);
+        return card;
+      }
+  
+      var driverRow = document.createElement("div");
+      driverRow.className = "vb-s8d__driver-row";
+      if (day.role === "Топ донатор") {
+        driverRow.appendChild(document.createTextNode("Машинист (топ донатор): "));
+        if (readonly) {
+          var mon = document.createElement("strong");
+          mon.textContent = day.driver || "—";
+          driverRow.appendChild(mon);
+        } else {
+          var inp = document.createElement("input");
+          inp.className = "vb-s8d__driver-input";
+          inp.placeholder = "вписать ник";
+          inp.value = day.driver || "";
+          inp.addEventListener("change", function () {
+            mondayDonors[day.iso] = inp.value.trim();
+            rebuild();
+          });
+          driverRow.appendChild(inp);
+        }
+      } else if (day.randomSlot) {
+        driverRow.appendChild(document.createTextNode("Машинист: "));
+        if (readonly) {
+          var rndStrong = document.createElement("strong");
+          rndStrong.textContent = day.driver || "—";
+          driverRow.appendChild(rndStrong);
+        } else {
+          var randBtn = document.createElement("button");
+          randBtn.type = "button";
+          randBtn.className = "vb-s8d__rand-btn";
+          randBtn.textContent = "Выбрать случайного из R4";
+          var randName = document.createElement("strong");
+          randName.className = "vb-s8d__rand-name";
+          randName.textContent = day.driver || "";
+          randBtn.addEventListener("click", function () {
+            var pool = lastDriversList.length ? lastDriversList : parseList(driversEl.value);
+            if (!pool.length) return;
+            var riding = {};
+            (day.wagons || []).forEach(function (wagon) {
+              wagon.forEach(function (nm) { if (nm) riding[nm] = true; });
+            });
+            var free = pool.filter(function (p) { return !riding[p]; });
+            if (!free.length) free = pool;
+            randomDrivers[day.iso] = cryptoPick(free);
+            rebuild();
+          });
+          driverRow.appendChild(randBtn);
+          driverRow.appendChild(randName);
+        }
+      } else {
+        var strong = document.createElement("strong");
+        strong.textContent = day.driver || "—";
+        driverRow.appendChild(document.createTextNode("Машинист: "));
+        driverRow.appendChild(strong);
+      }
+      card.appendChild(driverRow);
+  
+      // Кнопка копирования — только для сегодня и только когда машинист уже известен
+      if (isToday && day.driver) {
+        var copyRow = document.createElement("div");
+        copyRow.className = "vb-s8d__copy-row";
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "vb-s8d__copy-btn";
+        copyBtn.textContent = "Скопировать сообщение в чат";
+        copyBtn.addEventListener("click", function () {
+          copyTrainMessage(day, copyBtn);
+        });
+        copyRow.appendChild(copyBtn);
+        card.appendChild(copyRow);
+      }
+  
+      var grid = document.createElement("div");
+      grid.className = "vb-s8d__wagons";
+      day.wagons.forEach(function (wagon, wi) {
+        var box = document.createElement("div");
+        box.className = "vb-s8d__wagon";
+        var wt = document.createElement("div");
+        wt.className = "vb-s8d__wagon-title";
+        wt.textContent = "Вагон " + (wi + 1);
+        var ul = document.createElement("ul");
+        ul.className = "vb-s8d__names";
+        var names = wagon.slice();
+        while (names.length < SEATS) names.push(EMPTY);
+        names.forEach(function (nm) {
+          var li = document.createElement("li");
+          if (nm === EMPTY) li.className = "is-free";
+          li.textContent = nm;
+          ul.appendChild(li);
+        });
+        box.appendChild(wt);
+        box.appendChild(ul);
+        grid.appendChild(box);
+      });
+      card.appendChild(grid);
+      return card;
+    }
+  
+    function fillSection(el, days, readonly, emptyText, isToday) {
+      el.innerHTML = "";
+      if (!days.length) {
+        var empty = document.createElement("p");
+        empty.className = "vb-s8d__empty";
+        empty.textContent = emptyText;
+        el.appendChild(empty);
+        return;
+      }
+      days.forEach(function (day, idx) {
+        el.appendChild(renderDayCard(day, idx, readonly, !!isToday));
+      });
+    }
+  
+    function rebuild() {
+      var drivers = parseList(driversEl.value);
+      var groupLists = passengerEls.map(function (el) { return parseGroupSlots(el.value); });
+      if (drivers.length < 1) return;
+  
+      var today = todayDate();
+      var cycle = currentCycleIndex(today);
+      var live = buildSchedule(drivers, groupLists, cycle, true);
+      var base = buildSchedule(drivers, groupLists, cycle, false);
+      var tIso = isoDate(today);
+  
+      var past = base.filter(function (d) { return d.iso < tIso; });
+      var todayDays = live.filter(function (d) { return d.iso === tIso; });
+      var future = live.filter(function (d) { return d.iso > tIso; });
+  
+      cyclePastNEl.textContent = String(past.length);
+      cycleFutureNEl.textContent = String(future.length);
+      fillSection(pastEl, past, true, "Пока нет — цикл только начинается.");
+      fillSection(
+        todayEl,
+        todayDays,
+        false,
+        today < parseISO(SCHEDULE_START)
+          ? "Цикл ещё не начался (старт " + fmtDate(parseISO(SCHEDULE_START)) + ")."
+          : "На сегодня в этом цикле нет карточки.",
+        true
+      );
+      fillSection(futureEl, future, false, "До конца цикла дней не осталось.");
+    }
+  
+    document.getElementById("schedule-apply").addEventListener("click", function () {
+      rebuild();
+    });
+    document.getElementById("schedule-reset").addEventListener("click", function () {
+      mondayDonors = {};
+      randomDrivers = {};
+      fillDefaults();
+      rebuild();
+    });
+  
+    function syncPassengerGroupFolds() {
+      var mobile = window.matchMedia("(max-width: 720px)").matches;
+      document.querySelectorAll(".vb-s8d__group-fold").forEach(function (el) {
+        el.open = !mobile;
+      });
+      if (!mobile) requestAnimationFrame(fitPassengerHeights);
+    }
+  
+    fillDefaults();
+    rebuild();
+    document.getElementById("schedule-start-label").textContent = fmtDate(parseISO(SCHEDULE_START));
+    syncPassengerGroupFolds();
+    var passengerFoldMq = window.matchMedia("(max-width: 720px)");
+    if (passengerFoldMq.addEventListener) {
+      passengerFoldMq.addEventListener("change", syncPassengerGroupFolds);
+    } else if (passengerFoldMq.addListener) {
+      passengerFoldMq.addListener(syncPassengerGroupFolds);
+    }
+    document.querySelectorAll(".vb-s8d__group-fold").forEach(function (el) {
+      el.addEventListener("toggle", function () {
+        if (el.open) requestAnimationFrame(fitPassengerHeights);
+      });
+    });
+    requestAnimationFrame(fitPassengerHeights);
+    window.addEventListener("load", fitPassengerHeights);
+  })();
+  </script>

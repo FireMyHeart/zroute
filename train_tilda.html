@@ -532,12 +532,10 @@ html[data-theme="light"] .vb-r4n__input { background: rgba(255, 255, 255, 0.85);
 }
 .vb-r4n__names li {
   padding: 0.3rem 0;
-  border-top: 1px solid rgba(255, 140, 66, 0.12);
   color: var(--text);
   font-weight: 700;
   word-break: break-word;
 }
-.vb-r4n__names li:first-child { border-top: 0; }
 .vb-r4n__names li.vb-r4n__empty {
   color: var(--muted);
   font-weight: 400;
@@ -570,6 +568,47 @@ html[data-theme="light"] .vb-r4n__input { background: rgba(255, 255, 255, 0.85);
   .vb-r4n__wagon { grid-template-columns: 1fr 1fr; }
   .vb-r4n__wagon .vb-r4n__remove { grid-column: 1 / -1; width: 100%; height: 2.4rem; font-size: 1rem; }
   .vb-r4n__go { width: 100%; }
+
+  /* Compact draw results: 4 wagons × ~3 seats fit one phone screen */
+  .vb-r4n__result-head { margin-bottom: 0.55rem; gap: 0.4rem; }
+  .vb-r4n__result-title { font-size: 1.25rem; }
+  .vb-r4n__copy { padding: 0.3rem 0.7rem; font-size: 0.75rem; }
+  .vb-r4n__cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+  }
+  .vb-r4n__card {
+    padding: 0.5rem 0.55rem 0.55rem;
+    border-radius: 12px;
+  }
+  .vb-r4n__card-head {
+    gap: 0.4rem;
+    margin-bottom: 0.3rem;
+  }
+  .vb-r4n__card .vb-r4n__num {
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    box-shadow: 0 0 8px var(--glow);
+  }
+  .vb-r4n__card-title { font-size: 0.92rem; }
+  .vb-r4n__card-sub { font-size: 0.68em; }
+  .vb-r4n__names li {
+    padding: 0.12rem 0;
+    font-size: 0.88em;
+    line-height: 1.25;
+  }
+  .vb-r4n__leftover {
+    margin-top: 0.55rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 12px;
+    font-size: 0.88em;
+  }
+  .vb-r4n__stamp {
+    margin-top: 0.45rem;
+    font-size: 0.7em;
+  }
 }
 
 /* =============================================================
