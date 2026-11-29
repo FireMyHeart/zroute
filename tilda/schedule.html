@@ -1040,8 +1040,51 @@
   .vb-s8d__sunday-note {
     color: var(--text-hint);
     font-size: 0.92em;
-    margin: 0;
+    margin: 0 0 0.7rem;
   }
+  .vb-s8d__sunday-box {
+    margin-top: 0.35rem;
+  }
+  .vb-s8d__sunday-ta {
+    width: 100%;
+    min-height: 14rem;
+    resize: vertical;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    padding: 0.65rem 0.75rem;
+    box-sizing: border-box;
+    margin-bottom: 0.55rem;
+  }
+  .vb-s8d__sunday-ta:focus {
+    outline: none;
+    border-color: rgba(255, 140, 66, 0.65);
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+  html[data-theme="light"] .vb-s8d__sunday-ta {
+    background: rgba(255, 255, 255, 0.85);
+  }
+  .vb-s8d__sunday-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .vb-s8d__sunday-hint {
+    color: var(--muted);
+    font-size: 0.85em;
+    margin: 0 0 0.45rem;
+  }
+  .vb-s8d__sunday-count {
+    color: var(--muted);
+    font-size: 0.85em;
+    margin: -0.25rem 0 0.55rem;
+  }
+  .vb-s8d__sunday-count strong { color: var(--accent); font-weight: 800; }
   @media (max-width: 720px) {
     .vb-s8d__grid--passengers {
       grid-template-columns: 1fr;
@@ -1069,7 +1112,7 @@
           <span class="vb-h9k__title-line">Расписание</span>
           <span class="vb-h9k__title-line vb-h9k__title-line--nowrap">поезда</span>
         </h1>
-        <p class="vb-h9k__text">Цикл на 16 поездочных дней: пассажиры по группам, машинисты R4, воскресенье — поезд по очкам ВС.</p>
+        <p class="vb-h9k__text">Цикл на 16 поездочных дней: пассажиры по группам, машинисты R4, воскресенье — 25 ников вручную (машинист + рандом по вагонам).</p>
       </div>
     </div>
   </section>
@@ -1262,7 +1305,10 @@
     var cycleFutureNEl = document.getElementById("cycle-future-n");
     var mondayDonors = {}; // isoDate -> name, session only
     var randomDrivers = {}; // isoDate -> name, session only (кнопка рандома)
+    var sundayLists = {}; // isoDate -> текст 25 ников (1-й машинист + 24 пассажира)
+    var sundayTrains = {}; // isoDate -> { driver, wagons } после «Собрать поезд»
     var lastDriversList = [];
+    var SUNDAY_NAMES = 25; // 1 машинист + 24 пассажира
   
     function parseList(text) {
       return String(text || "")
@@ -1571,6 +1617,36 @@
       }
       return arr[Math.floor(Math.random() * arr.length)];
     }
+    function shuffleCrypto(arr) {
+      var a = arr.slice();
+      var cryptoObj = window.crypto || window.msCrypto;
+      for (var i = a.length - 1; i > 0; i--) {
+        var j;
+        if (cryptoObj && cryptoObj.getRandomValues) {
+          var buf = new Uint32Array(1);
+          cryptoObj.getRandomValues(buf);
+          j = buf[0] % (i + 1);
+        } else {
+          j = Math.floor(Math.random() * (i + 1));
+        }
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+    /** 25 ников: первый — машинист, остальные 24 — рандом по 4 вагонам × 6. */
+    function assembleSundayTrain(names) {
+      var list = (names || []).filter(Boolean);
+      if (list.length !== SUNDAY_NAMES) {
+        return { ok: false, error: "Нужно ровно " + SUNDAY_NAMES + " ников (сейчас " + list.length + ")" };
+      }
+      var driver = list[0];
+      var pax = shuffleCrypto(list.slice(1));
+      var wagons = [];
+      for (var wi = 0; wi < WAGONS; wi++) {
+        wagons.push(pax.slice(wi * SEATS, (wi + 1) * SEATS));
+      }
+      return { ok: true, driver: driver, wagons: wagons };
+    }
   
     function buildSchedule(drivers, groupLists, cycleIndex, useManual) {
       drivers = unique(drivers);
@@ -1634,16 +1710,17 @@
         var iso = isoDate(day.date);
         var wd = day.date.getDay();
         if (day.sunday) {
+          var built = useManual && sundayTrains[iso] ? sundayTrains[iso] : null;
           out.push({
             iso: iso,
             label: fmtDate(day.date),
             weekday: WEEKDAYS[wd],
             sunday: true,
             group: null,
-            driver: null,
+            driver: built ? built.driver : "",
             role: "ВС (очки ВС)",
             randomSlot: false,
-            wagons: null
+            wagons: built ? built.wagons.map(function (w) { return w.slice(); }) : null
           });
           return;
         }
@@ -1764,10 +1841,135 @@
       card.appendChild(head);
   
       if (day.sunday) {
-        var note = document.createElement("p");
-        note.className = "vb-s8d__sunday-note";
-        note.textContent = "Особый поезд: только игроки с очками ВС. Состав заполняется вручную.";
-        card.appendChild(note);
+        if (!readonly) {
+          var sunBox = document.createElement("div");
+          sunBox.className = "vb-s8d__sunday-box";
+          var sunHint = document.createElement("p");
+          sunHint.className = "vb-s8d__sunday-hint";
+          sunHint.textContent = "25 ников столбиком: 1-й — машинист, остальные 24 — пассажиры (рандом по вагонам)";
+          var sunTa = document.createElement("textarea");
+          sunTa.className = "vb-s8d__sunday-ta";
+          sunTa.spellcheck = false;
+          sunTa.placeholder = "Машинист\nПассажир1\nПассажир2\n...\nПассажир24";
+          sunTa.value = sundayLists[day.iso] || "";
+          sunTa.setAttribute("aria-label", "Список воскресного поезда");
+          var sunCount = document.createElement("div");
+          sunCount.className = "vb-s8d__sunday-count";
+          function syncSunCount() {
+            var n = parseList(sunTa.value).length;
+            sunCount.innerHTML = "Ников: <strong>" + n + "</strong> / " + SUNDAY_NAMES;
+          }
+          syncSunCount();
+          sunTa.addEventListener("input", function () {
+            sundayLists[day.iso] = sunTa.value;
+            syncSunCount();
+          });
+          var sunActions = document.createElement("div");
+          sunActions.className = "vb-s8d__sunday-actions";
+          var assembleBtn = document.createElement("button");
+          assembleBtn.type = "button";
+          assembleBtn.className = "vb-s8d__btn vb-s8d__btn--go";
+          assembleBtn.textContent = day.wagons ? "Пересобрать поезд" : "Собрать поезд";
+          assembleBtn.addEventListener("mousedown", function (e) { e.preventDefault(); });
+          assembleBtn.addEventListener("click", function () {
+            sundayLists[day.iso] = sunTa.value;
+            var names = parseList(sunTa.value);
+            var result = assembleSundayTrain(names);
+            if (!result.ok) {
+              assembleBtn.textContent = result.error;
+              setTimeout(function () {
+                assembleBtn.textContent = day.wagons ? "Пересобрать поезд" : "Собрать поезд";
+              }, 2000);
+              return;
+            }
+            sundayTrains[day.iso] = { driver: result.driver, wagons: result.wagons };
+            rebuild();
+          });
+          sunActions.appendChild(assembleBtn);
+          if (day.driver && day.wagons) {
+            var sunCopy = document.createElement("button");
+            sunCopy.type = "button";
+            sunCopy.className = "vb-s8d__copy-btn";
+            sunCopy.textContent = "Скопировать сообщение в чат";
+            sunCopy.addEventListener("click", function () {
+              copyTrainMessage(day, sunCopy);
+            });
+            sunActions.appendChild(sunCopy);
+          }
+          sunBox.appendChild(sunHint);
+          sunBox.appendChild(sunTa);
+          sunBox.appendChild(sunCount);
+          sunBox.appendChild(sunActions);
+          card.appendChild(sunBox);
+          if (day.driver && day.wagons) {
+            var sunDriver = document.createElement("div");
+            sunDriver.className = "vb-s8d__driver-row";
+            var sunStrong = document.createElement("strong");
+            sunStrong.textContent = day.driver;
+            sunDriver.appendChild(document.createTextNode("Машинист: "));
+            sunDriver.appendChild(sunStrong);
+            card.appendChild(sunDriver);
+            var sunGrid = document.createElement("div");
+            sunGrid.className = "vb-s8d__wagons";
+            day.wagons.forEach(function (wagon, wi) {
+              var box = document.createElement("div");
+              box.className = "vb-s8d__wagon";
+              var wt = document.createElement("div");
+              wt.className = "vb-s8d__wagon-title";
+              wt.textContent = "Вагон " + (wi + 1);
+              var ul = document.createElement("ul");
+              ul.className = "vb-s8d__names";
+              var names = wagon.slice();
+              while (names.length < SEATS) names.push(EMPTY);
+              names.forEach(function (nm) {
+                var li = document.createElement("li");
+                if (nm === EMPTY) li.className = "is-free";
+                li.textContent = nm;
+                ul.appendChild(li);
+              });
+              box.appendChild(wt);
+              box.appendChild(ul);
+              sunGrid.appendChild(box);
+            });
+            card.appendChild(sunGrid);
+          }
+        } else if (day.driver && day.wagons) {
+          var pastDriver = document.createElement("div");
+          pastDriver.className = "vb-s8d__driver-row";
+          var pastStrong = document.createElement("strong");
+          pastStrong.textContent = day.driver;
+          pastDriver.appendChild(document.createTextNode("Машинист: "));
+          pastDriver.appendChild(pastStrong);
+          card.appendChild(pastDriver);
+          var pastGrid = document.createElement("div");
+          pastGrid.className = "vb-s8d__wagons";
+          day.wagons.forEach(function (wagon, wi) {
+            var box = document.createElement("div");
+            box.className = "vb-s8d__wagon";
+            var wt = document.createElement("div");
+            wt.className = "vb-s8d__wagon-title";
+            wt.textContent = "Вагон " + (wi + 1);
+            var ul = document.createElement("ul");
+            ul.className = "vb-s8d__names";
+            var names = wagon.slice();
+            while (names.length < SEATS) names.push(EMPTY);
+            names.forEach(function (nm) {
+              var li = document.createElement("li");
+              if (nm === EMPTY) li.className = "is-free";
+              li.textContent = nm;
+              ul.appendChild(li);
+            });
+            box.appendChild(wt);
+            box.appendChild(ul);
+            pastGrid.appendChild(box);
+          });
+          card.appendChild(pastGrid);
+        } else {
+          var note = document.createElement("p");
+          note.className = "vb-s8d__sunday-note";
+          note.textContent = "Особый поезд: только игроки с очками ВС. Состав в тот день не сохранялся в этой сессии.";
+          card.appendChild(note);
+        }
         return card;
       }
   
@@ -1918,6 +2120,8 @@
     document.getElementById("schedule-reset").addEventListener("click", function () {
       mondayDonors = {};
       randomDrivers = {};
+      sundayLists = {};
+      sundayTrains = {};
       fillDefaults();
       rebuild();
     });

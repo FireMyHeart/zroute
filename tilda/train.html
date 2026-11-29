@@ -1,0 +1,1265 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+  
+  /* =============================================================
+     Document-level: theme + page background
+     ============================================================= */
+  :root {
+    --bg: #0b0d10;
+    --panel: rgba(22, 27, 34, 0.92);
+    --line: rgba(255, 140, 66, 0.22);
+    --text: #f3ebe3;
+    --muted: #a89a8d;
+    --text-soft: #d2c6ba;
+    --text-hint: #f0d8c2;
+    --page-bg:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 100, 40, 0.18), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 20%, rgba(80, 40, 20, 0.25), transparent 50%),
+      linear-gradient(180deg, #0b0d10 0%, #10141a 40%, #0b0d10 100%);
+    --hint-bg: rgba(255, 140, 66, 0.08);
+    --chip-bg: rgba(0, 0, 0, 0.22);
+    --surface: rgba(0, 0, 0, 0.28);
+    --surface-2: rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+    --accent: #ff8c42;
+    --accent-2: #ffb347;
+    --danger: #ff5a45;
+    --ok: #3dd68c;
+    --glow: rgba(255, 140, 66, 0.35);
+    --radius: 18px;
+    --max: 920px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --t-headline-font: 'TildaSans', Arial, sans-serif;
+    --t-text-font: 'TildaSans', Arial, sans-serif;
+    --font-display: 'Oswald', system-ui, sans-serif;
+    --font-body: 'Manrope', system-ui, sans-serif;
+    --font-size-body: 19px;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[data-theme="light"] {
+    --bg: #f3eee7;
+    --bg-2: #e8e1d7;
+    --panel: rgba(255, 252, 248, 0.96);
+    --line: rgba(196, 95, 26, 0.28);
+    --text: #1a1410;
+    --muted: #6b5e52;
+    --text-soft: #4a4038;
+    --text-hint: #3d342c;
+    --accent: #e06a28;
+    --accent-2: #c45a1a;
+    --danger: #c73a2c;
+    --ok: #1f9a5b;
+    --glow: rgba(224, 106, 40, 0.28);
+    --shadow: 0 14px 36px rgba(60, 35, 15, 0.12);
+    --page-bg:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(224, 106, 40, 0.14), transparent 55%),
+      radial-gradient(ellipse 55% 40% at 100% 15%, rgba(180, 120, 70, 0.12), transparent 50%),
+      linear-gradient(180deg, #f6f1ea 0%, #ebe4da 45%, #f6f1ea 100%);
+    --hint-bg: rgba(224, 106, 40, 0.1);
+    --chip-bg: rgba(255, 255, 255, 0.78);
+    --surface: rgba(28, 20, 14, 0.05);
+    --surface-2: rgba(28, 20, 14, 0.07);
+    color-scheme: light;
+  }
+  
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--t-text-font);
+    font-size: 19px;
+    color: var(--text);
+    background: var(--page-bg);
+    min-height: 100vh;
+    line-height: 1.55;
+    padding-top: 80px !important;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), transparent 70%);
+    z-index: 0;
+  }
+  
+  /* =============================================================
+     Section: Hero (vb-h9k)
+     ============================================================= */
+  .vb-h9k,
+  .vb-h9k * { box-sizing: border-box; }
+  
+  .vb-h9k {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, var(--max));
+    margin: 1.25rem auto 0;
+  }
+  .vb-h9k__hero {
+    border-radius: calc(var(--radius) + 6px);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    position: relative;
+    min-height: clamp(200px, 36vw, 360px);
+    background: #000 center / cover no-repeat;
+    background-position: center;
+    display: flex;
+    align-items: flex-start;
+  }
+  .vb-h9k__hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(8,10,12,0.6) 0%, rgba(8,10,12,0.3) 60%, rgba(0,0,0,0.15) 100%),
+      linear-gradient(90deg, rgba(8,10,12,0.6), transparent 55%);
+  }
+  .vb-h9k__controls {
+    position: absolute;
+    z-index: 2;
+    top: clamp(1.25rem, 4vw, 2.25rem);
+    right: clamp(1.25rem, 4vw, 2.25rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    max-width: calc(100% - 2.5rem);
+  }
+  .vb-h9k__theme-btn {
+    appearance: none;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 140, 66, 0.35);
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffb347;
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: 0.2s ease;
+    flex-shrink: 0;
+    font-family: var(--t-text-font);
+  }
+  .vb-h9k__theme-btn:hover {
+    border-color: rgba(255, 140, 66, 0.7);
+    box-shadow: 0 0 16px var(--glow);
+  }
+  html[data-theme="light"] .vb-h9k__theme-btn {
+    background: rgba(255, 255, 255, 0.85);
+    color: #c45a1a;
+    border-color: rgba(196, 95, 26, 0.35);
+  }
+  .vb-h9k__icon-sun { display: none; }
+  .vb-h9k__icon-moon { display: inline; }
+  html[data-theme="light"] .vb-h9k__icon-sun { display: inline; }
+  html[data-theme="light"] .vb-h9k__icon-moon { display: none; }
+  .vb-h9k__content {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    max-width: 40rem;
+  }
+  .vb-h9k__title {
+    color: #f3ebe3;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    text-wrap: balance;
+    margin: calc(16px * 1.55 + 0.65rem) 0 0 0;
+    padding: 0;
+    border: 0;
+    display: block;
+  }
+  .vb-h9k__title-line { display: block; }
+  .vb-h9k__title-line + .vb-h9k__title-line { margin-top: 0.35em; }
+  .vb-h9k__title-line--nowrap { white-space: nowrap; }
+  .vb-h9k__text {
+    color: #d9cfc4;
+    font-size: 1em;
+    max-width: 44ch;
+    font-family: var(--t-text-font);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    margin: clamp(0.65rem, 1.6vw, 0.95rem) 0 0 0;
+    padding: 0;
+    border: 0;
+    display: block;
+  }
+  @media (max-width: 560px) {
+    .vb-h9k__controls { top: 0.85rem; right: 0.85rem; }
+    .vb-h9k__content { padding-top: 3.25rem; }
+    .vb-h9k__title { font-size: clamp(1.45rem, 7.2vw, 2rem); }
+  }
+  
+  /* =============================================================
+     Section: Intro panel (vb-g7p)
+     ============================================================= */
+  .vb-g7p,
+  .vb-g7p * { box-sizing: border-box; }
+  
+  .vb-g7p {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, var(--max));
+    margin: 0 auto;
+    padding-top: 1.35rem;
+  }
+  .vb-g7p__panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.1rem, 3vw, 1.6rem);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.1rem;
+  }
+  .vb-g7p__title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: var(--accent-2);
+    margin-bottom: 0.55rem;
+    text-wrap: balance;
+  }
+  .vb-g7p__text {
+    color: var(--text-soft);
+    font-size: 1em;
+    font-family: var(--t-text-font);
+  }
+  .vb-g7p__hint {
+    margin-top: 0.75rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid rgba(255, 140, 66, 0.4);
+    background: var(--hint-bg);
+    border-radius: 14px;
+    color: var(--text-hint);
+    font-size: 1em;
+    font-family: var(--t-text-font);
+  }
+  html[data-theme="light"] .vb-g7p__hint {
+    border-color: rgba(196, 95, 26, 0.35);
+  }
+  
+  /* =============================================================
+     Section: Train draw (vb-r4n)
+     ============================================================= */
+  .vb-r4n,
+  .vb-r4n * { box-sizing: border-box; }
+  .vb-r4n input,
+  .vb-r4n textarea,
+  .vb-r4n button { font: inherit; }
+  
+  .vb-r4n {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, var(--max));
+    margin: 0 auto;
+  }
+  .vb-r4n__panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.1rem, 3vw, 1.6rem);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.1rem;
+  }
+  .vb-r4n__step {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .vb-r4n__step + .vb-r4n__field,
+  .vb-r4n__field + .vb-r4n__step { margin-top: 1.5rem; }
+  .vb-r4n__num {
+    flex-shrink: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-family: var(--t-headline-font);
+    font-weight: 600;
+    font-size: 1rem;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #1a0f08;
+    box-shadow: 0 0 16px var(--glow);
+  }
+  .vb-r4n__step-text strong {
+    display: block;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    color: var(--accent-2);
+  }
+  .vb-r4n__step-text span {
+    display: block;
+    font-size: 0.85em;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+  
+  .vb-r4n__textarea,
+  .vb-r4n__input {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+    padding: 0.7rem 0.85rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .vb-r4n__textarea {
+    min-height: 11rem;
+    resize: vertical;
+    line-height: 1.45;
+  }
+  .vb-r4n__textarea::placeholder,
+  .vb-r4n__input::placeholder { color: var(--muted); opacity: 0.75; }
+  .vb-r4n__textarea:focus,
+  .vb-r4n__input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+  .vb-r4n__input--error { border-color: var(--danger); }
+  html[data-theme="light"] .vb-r4n__textarea,
+  html[data-theme="light"] .vb-r4n__input { background: rgba(255, 255, 255, 0.85); }
+  
+  .vb-r4n__counter {
+    margin-top: 0.4rem;
+    font-size: 0.85em;
+    color: var(--muted);
+  }
+  .vb-r4n__counter strong { color: var(--accent); font-weight: 800; }
+  
+  .vb-r4n__wagons {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .vb-r4n__wagon {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 0.65rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .vb-r4n__label {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .vb-r4n__remove {
+    appearance: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 140, 66, 0.35);
+    background: transparent;
+    color: var(--accent-2);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: 0.15s ease;
+  }
+  .vb-r4n__remove:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .vb-r4n__remove[hidden] { display: none; }
+  .vb-r4n__wagon--single { grid-template-columns: 1fr 1fr; }
+  
+  .vb-r4n__add {
+    appearance: none;
+    margin-top: 0.75rem;
+    border: 1px dashed rgba(255, 140, 66, 0.45);
+    background: transparent;
+    color: var(--accent-2);
+    font-weight: 700;
+    font-size: 0.9em;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  .vb-r4n__add:hover:not(:disabled) {
+    border-style: solid;
+    box-shadow: 0 0 14px var(--glow);
+  }
+  .vb-r4n__add:disabled { opacity: 0.45; cursor: not-allowed; }
+  
+  .vb-r4n__actions {
+    margin-top: 1.6rem;
+    display: flex;
+    justify-content: center;
+  }
+  .vb-r4n__go {
+    appearance: none;
+    border: 0;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #1a0f08;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 2.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 0 22px var(--glow);
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .vb-r4n__go:hover { filter: brightness(1.06); }
+  .vb-r4n__go:active { transform: translateY(1px); }
+  .vb-r4n__go:disabled { opacity: 0.6; cursor: wait; }
+  .vb-r4n__clicks {
+    margin-top: 0.55rem;
+    text-align: center;
+    font-size: 0.75em;
+    color: var(--muted);
+  }
+  .vb-r4n__clicks strong { color: var(--accent); font-weight: 800; }
+  .vb-r4n__clicks[hidden] { display: none; }
+  
+  .vb-r4n__error {
+    margin-top: 1rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid rgba(255, 90, 69, 0.5);
+    background: rgba(255, 90, 69, 0.1);
+    border-radius: 14px;
+    color: var(--text-hint);
+  }
+  .vb-r4n__error[hidden] { display: none; }
+  
+  /* Results */
+  .vb-r4n__result { scroll-margin-top: 100px; }
+  .vb-r4n__result[hidden] { display: none; }
+  .vb-r4n__result-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+  .vb-r4n__result-title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: clamp(1.55rem, 3.5vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: var(--text);
+    margin: 0;
+  }
+  .vb-r4n__copy {
+    appearance: none;
+    border: 1px solid rgba(255, 140, 66, 0.35);
+    background: transparent;
+    color: var(--accent-2);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  .vb-r4n__copy:hover { filter: brightness(1.08); }
+  .vb-r4n__copy--copied {
+    color: #0d2818;
+    background: linear-gradient(135deg, var(--ok), #2bb673);
+    border-color: transparent;
+  }
+  .vb-r4n__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.75rem;
+  }
+  .vb-r4n__card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    padding: 0.85rem 1rem 1rem;
+    animation: vb-r4n-pop 0.35s ease both;
+  }
+  .vb-r4n__card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+  }
+  .vb-r4n__card-title {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+    color: var(--accent-2);
+    line-height: 1.15;
+  }
+  .vb-r4n__card-sub {
+    display: block;
+    font-size: 0.78em;
+    color: var(--muted);
+  }
+  .vb-r4n__names {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vb-r4n__names li {
+    padding: 0.3rem 0;
+    color: var(--text);
+    font-weight: 700;
+    word-break: break-word;
+  }
+  .vb-r4n__names li.vb-r4n__empty {
+    color: var(--muted);
+    font-weight: 400;
+    font-style: italic;
+  }
+  .vb-r4n__leftover {
+    margin-top: 0.9rem;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid rgba(255, 140, 66, 0.4);
+    background: var(--hint-bg);
+    border-radius: 14px;
+    color: var(--text-hint);
+  }
+  .vb-r4n__leftover strong { color: var(--accent); font-weight: 800; }
+  .vb-r4n__leftover[hidden] { display: none; }
+  .vb-r4n__stamp {
+    margin-top: 0.75rem;
+    font-size: 0.78em;
+    color: var(--muted);
+    text-align: right;
+  }
+  @keyframes vb-r4n-pop {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vb-r4n__card { animation: none; }
+  }
+  @media (max-width: 560px) {
+    .vb-r4n__wagon { grid-template-columns: 1fr 1fr; }
+    .vb-r4n__wagon .vb-r4n__remove { grid-column: 1 / -1; width: 100%; height: 2.4rem; font-size: 1rem; }
+    .vb-r4n__go { width: 100%; }
+  
+    /* Compact draw results: 4 wagons × ~3 seats fit one phone screen */
+    .vb-r4n__result-head { margin-bottom: 0.55rem; gap: 0.4rem; }
+    .vb-r4n__result-title { font-size: 1.25rem; }
+    .vb-r4n__copy { padding: 0.3rem 0.7rem; font-size: 0.75rem; }
+    .vb-r4n__cards {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+    .vb-r4n__card {
+      padding: 0.5rem 0.55rem 0.55rem;
+      border-radius: 12px;
+    }
+    .vb-r4n__card-head {
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+    }
+    .vb-r4n__card .vb-r4n__num {
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      box-shadow: 0 0 8px var(--glow);
+    }
+    .vb-r4n__card-title { font-size: 0.92rem; }
+    .vb-r4n__card-sub { font-size: 0.68em; }
+    .vb-r4n__names li {
+      padding: 0.12rem 0;
+      font-size: 0.88em;
+      line-height: 1.25;
+    }
+    .vb-r4n__leftover {
+      margin-top: 0.55rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 12px;
+      font-size: 0.88em;
+    }
+    .vb-r4n__stamp {
+      margin-top: 0.45rem;
+      font-size: 0.7em;
+    }
+  }
+  
+  /* =============================================================
+     Section: Footer (vb-f1n)
+     ============================================================= */
+  .vb-f1n,
+  .vb-f1n * { box-sizing: border-box; }
+  
+  .vb-f1n {
+    border-top: 1px solid rgba(255, 140, 66, 0.12);
+    padding: 1.4rem 0 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    font-family: var(--t-text-font);
+  }
+  
+  /* =============================================================
+     Section: Top link (vb-q3x)
+     ============================================================= */
+  .vb-q3x,
+  .vb-q3x * { box-sizing: border-box; }
+  
+  .vb-q3x__link {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 40;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #1a0f08 !important;
+    text-decoration: none;
+    border-radius: 999px;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    font-family: var(--t-headline-font);
+    font-weight: 600;
+    font-size: 1.65rem;
+    line-height: 1;
+    letter-spacing: 0;
+    text-shadow: none;
+    -webkit-font-smoothing: antialiased;
+    box-shadow: 0 0 18px var(--glow);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+  }
+  .vb-q3x__link--visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .vb-q3x__link:hover { filter: brightness(1.05); }
+  
+  /* =============================================================
+     Section: Pre-draw announce (vb-a8c)
+     ============================================================= */
+  .vb-a8c,
+  .vb-a8c * { box-sizing: border-box; }
+  .vb-a8c {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 2rem, var(--max));
+    margin: 1.1rem auto 0;
+    font-family: var(--t-text-font);
+  }
+  .vb-a8c__panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(1.1rem, 2.5vw, 1.45rem) clamp(1.1rem, 3vw, 1.6rem);
+  }
+  .vb-a8c__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    margin-bottom: 0.85rem;
+  }
+  .vb-a8c__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.8vw, 1.45rem);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .vb-a8c__copy {
+    appearance: none;
+    border: 1px solid rgba(255, 140, 66, 0.35);
+    background: transparent;
+    color: var(--accent-2);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+    font-family: var(--font-body);
+  }
+  .vb-a8c__copy:hover { filter: brightness(1.08); }
+  .vb-a8c__copy.is-ok {
+    color: #0d2818;
+    background: linear-gradient(135deg, var(--ok), #2bb673);
+    border-color: transparent;
+  }
+  .vb-a8c__lead {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.92em;
+  }
+  .vb-a8c__preview {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.28);
+    color: var(--text-soft);
+    font-size: 0.95em;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  html[data-theme="light"] .vb-a8c__preview {
+    background: rgba(28, 20, 14, 0.05);
+    border-color: rgba(28, 20, 14, 0.1);
+  }
+  .vb-a8c__c-title { color: #FFD166; font-weight: 700; }
+  .vb-a8c__c-warn { color: #E04444; font-weight: 800; }
+  .vb-a8c__c-luck { color: #8FDF9A; font-weight: 700; }
+  html[data-theme="light"] .vb-a8c__c-title { color: #c45a1a; }
+  html[data-theme="light"] .vb-a8c__c-warn { color: #c73a2c; }
+  html[data-theme="light"] .vb-a8c__c-luck { color: #1f9a5b; }
+
+  /* Responsive shell */
+  @media (max-width: 560px) {
+    .vb-h9k,
+    .vb-g7p,
+    .vb-a8c,
+    .vb-r4n { width: min(100% - 1.25rem, var(--max)); }
+    .vb-a8c__copy { width: 100%; text-align: center; }
+  }
+  </style>
+  
+  <section class="vb-h9k" id="top" data-vibeblock-unique-section="yes" data-section-name="Герой" aria-labelledby="vb-h9k-title">
+    <div class="vb-h9k__hero" style="background-image: url(&quot;https://raw.githubusercontent.com/FireMyHeart/zroute/main/assets/train-hero.jpg&quot;);">
+      <div class="vb-h9k__controls">
+        <button type="button" class="vb-h9k__theme-btn" id="theme-toggle" aria-label="Светлая тема" title="Светлая тема">
+          <span class="vb-h9k__icon-moon" aria-hidden="true">☾</span>
+          <span class="vb-h9k__icon-sun" aria-hidden="true">☀</span>
+        </button>
+      </div>
+      <div class="vb-h9k__content">
+        <h1 class="vb-h9k__title" id="vb-h9k-title">
+          <span class="vb-h9k__title-line">Розыгрыш</span>
+          <span class="vb-h9k__title-line vb-h9k__title-line--nowrap">мест на поезд</span>
+        </h1>
+        <p class="vb-h9k__text">Честный рандом: впишите участников и свободные вагоны, нажмите кнопку — система сама распределит места.</p>
+      </div>
+    </div>
+  </section>
+  
+  <section class="vb-g7p" data-vibeblock-unique-section="yes" data-section-name="Вступление" aria-labelledby="vb-g7p-title">
+    <div class="vb-g7p__panel">
+      <h2 class="vb-g7p__title" id="vb-g7p-title">Как это работает</h2>
+      <p class="vb-g7p__text">Вагоны разыгрываются по очереди, в том порядке, в котором вы их добавили. Для первого вагона случайно выбирается нужное число людей из всех участников. Выбранные убираются из списка, и следующий вагон разыгрывается среди оставшихся.</p>
+      <div class="vb-g7p__hint">💡 Каждый участник попадает максимум в один вагон. Случайные числа берутся из криптографического генератора браузера, поэтому шансы у всех равные.</div>
+    </div>
+  </section>
+
+  <section class="vb-a8c" data-vibeblock-unique-section="yes" data-section-name="Объявление" aria-labelledby="vb-a8c-title">
+    <div class="vb-a8c__panel">
+      <div class="vb-a8c__head">
+        <h2 class="vb-a8c__title" id="vb-a8c-title">Объявление перед розыгрышем</h2>
+        <button type="button" class="vb-a8c__copy" id="announce-copy">Скопировать объявление</button>
+      </div>
+      <p class="vb-a8c__lead">Скопируйте и вставьте в игровой чат — цвета уже в тегах &lt;color&gt;.</p>
+      <pre class="vb-a8c__preview" id="announce-preview" aria-label="Превью объявления"><span class="vb-a8c__c-title">🚂 РОЗЫГРЫШ МЕСТ В ПОЕЗДЕ!</span>
+
+Все желающие принять участие в розыгрыше ставят «+» в комментариях к объявлению.
+
+⏳ На участие даётся 5 минут, после чего объявление удаляется и проводится розыгрыш с помощью рандомайзера.
+
+⚠ <span class="vb-a8c__c-warn">ВАЖНО</span>: если вы участвуете в розыгрыше, <u>не выходите</u> из игры до объявления результатов! Победители должны быть готовы сразу занять свои места, чтобы не оставлять вагоны пустыми.
+
+<span class="vb-a8c__c-luck">🍀 Всем удачи!</span></pre>
+    </div>
+  </section>
+  
+  <section class="vb-r4n" data-vibeblock-unique-section="yes" data-section-name="Розыгрыш" aria-label="Розыгрыш мест">
+    <div class="vb-r4n__panel">
+      <div class="vb-r4n__step">
+        <span class="vb-r4n__num">1</span>
+        <span class="vb-r4n__step-text">
+          <strong>Участники</strong>
+          <span>Каждое имя с новой строки или через запятую</span>
+        </span>
+      </div>
+      <div class="vb-r4n__field">
+        <textarea class="vb-r4n__textarea" id="train-names" placeholder="Впишите каждое имя на новой строке, например:&#10;Ваня&#10;Таня&#10;Федя" spellcheck="false"></textarea>
+        <div class="vb-r4n__counter">Участников: <strong id="train-count">0</strong></div>
+      </div>
+  
+      <div class="vb-r4n__step">
+        <span class="vb-r4n__num">2</span>
+        <span class="vb-r4n__step-text">
+          <strong>Свободные вагоны</strong>
+          <span>От 1 до 4 вагонов: номер и количество мест</span>
+        </span>
+      </div>
+      <div class="vb-r4n__field">
+        <div class="vb-r4n__wagons" id="train-wagons"></div>
+        <button type="button" class="vb-r4n__add" id="train-add">+ Добавить вагон</button>
+      </div>
+  
+      <div class="vb-r4n__actions">
+        <button type="button" class="vb-r4n__go" id="train-go">🎲 Разыграть места</button>
+      </div>
+      <div class="vb-r4n__clicks" id="train-clicks" hidden></div>
+      <div class="vb-r4n__error" id="train-error" role="alert" hidden></div>
+    </div>
+  
+    <div class="vb-r4n__panel vb-r4n__result" id="train-result" hidden>
+      <div class="vb-r4n__result-head">
+        <h2 class="vb-r4n__result-title">🚆 Результат</h2>
+        <button type="button" class="vb-r4n__copy" id="train-copy">Копировать</button>
+      </div>
+      <div class="vb-r4n__cards" id="train-cards"></div>
+      <div class="vb-r4n__leftover" id="train-leftover" hidden></div>
+      <div class="vb-r4n__stamp" id="train-stamp"></div>
+    </div>
+  </section>
+  
+  <section class="vb-f1n" data-vibeblock-unique-section="yes" data-section-name="Подвал" aria-label="Подвал">
+    Неофициальный гайд сервера 98 · Z Route: Redemption
+  </section>
+  
+  <section class="vb-q3x" data-vibeblock-unique-section="yes" data-section-name="Наверх" aria-hidden="true">
+    <a class="vb-q3x__link" href="#" id="top-link" aria-label="Наверх">↑</a>
+  </section>
+  
+  <script>
+  (function () {
+    // ===== Theme toggle =====
+    function applyTheme(theme) {
+      var next = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("guide-theme", next); } catch (e) {}
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      var label = next === "light" ? "Тёмная тема" : "Светлая тема";
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+    }
+    var saved = null;
+    try { saved = localStorage.getItem("guide-theme"); } catch (e) {}
+    if (!saved && window.matchMedia) {
+      saved = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    applyTheme(saved || "dark");
+    var themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(cur === "light" ? "dark" : "light");
+      });
+    }
+  
+    // ===== Pre-draw announce copy (игровой чат: <color> + литералы \n) =====
+    (function () {
+      var btn = document.getElementById("announce-copy");
+      if (!btn) return;
+      function buildAnnounceText() {
+        var NL = "\\n";
+        return [
+          "<color=#FFD166>🚂 РОЗЫГРЫШ МЕСТ В ПОЕЗДЕ!</color>",
+          "",
+          "Все желающие принять участие в розыгрыше ставят «+» в комментариях к объявлению.",
+          "",
+          "⏳ На участие даётся 5 минут, после чего объявление удаляется и проводится розыгрыш с помощью рандомайзера.",
+          "",
+          "⚠ <color=#E04444>ВАЖНО</color>: если вы участвуете в розыгрыше, <u>не выходите</u> из игры до объявления результатов! Победители должны быть готовы сразу занять свои места, чтобы не оставлять вагоны пустыми.",
+          "",
+          "<color=#8FDF9A>🍀 Всем удачи!</color>"
+        ].join(NL);
+      }
+      function markOk() {
+        var prev = btn.textContent;
+        btn.textContent = "Скопировано!";
+        btn.classList.add("is-ok");
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.textContent = prev;
+          btn.classList.remove("is-ok");
+        }, 1600);
+      }
+      function fallback(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); markOk(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      btn.addEventListener("click", function () {
+        var text = buildAnnounceText();
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(markOk, function () { fallback(text); });
+        } else {
+          fallback(text);
+        }
+      });
+    })();
+
+    // ===== Top link =====
+    var topBtn = document.getElementById("top-link");
+    if (topBtn) {
+      function scrollTopY() {
+        return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      }
+      function syncTopLink() {
+        var threshold = Math.max(window.innerHeight, 500);
+        topBtn.classList.toggle("vb-q3x__link--visible", scrollTopY() >= threshold);
+      }
+      topBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      });
+      window.addEventListener("scroll", syncTopLink, { passive: true });
+      window.addEventListener("resize", syncTopLink);
+      syncTopLink();
+    }
+  
+    // ===== Train draw =====
+    var MAX_WAGONS = 4;
+    var namesEl = document.getElementById("train-names");
+    var countEl = document.getElementById("train-count");
+    var wagonsEl = document.getElementById("train-wagons");
+    var addBtn = document.getElementById("train-add");
+    var goBtn = document.getElementById("train-go");
+    var errorEl = document.getElementById("train-error");
+    var resultEl = document.getElementById("train-result");
+    var cardsEl = document.getElementById("train-cards");
+    var leftoverEl = document.getElementById("train-leftover");
+    var stampEl = document.getElementById("train-stamp");
+    var copyBtn = document.getElementById("train-copy");
+    var clicksEl = document.getElementById("train-clicks");
+    if (!namesEl || !wagonsEl || !goBtn) return;
+  
+    var lastResultText = "";
+  
+    // ===== Draw counter: stored in both localStorage and a cookie, the larger value wins =====
+    var COUNTER_KEY = "train-draw-count";
+  
+    function readCookieCount() {
+      var m = document.cookie.match(new RegExp("(?:^|; )" + COUNTER_KEY + "=(\\d+)"));
+      return m ? parseInt(m[1], 10) : 0;
+    }
+    function readStorageCount() {
+      try { return parseInt(localStorage.getItem(COUNTER_KEY), 10) || 0; } catch (e) { return 0; }
+    }
+    function getDrawCount() {
+      return Math.max(readCookieCount(), readStorageCount());
+    }
+    function saveDrawCount(n) {
+      try { localStorage.setItem(COUNTER_KEY, String(n)); } catch (e) {}
+      document.cookie = COUNTER_KEY + "=" + n + "; max-age=31536000; path=/; SameSite=Lax";
+    }
+    function timesWord(n) {
+      var m10 = n % 10, m100 = n % 100;
+      return (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? "раза" : "раз";
+    }
+    function renderDrawCount() {
+      var n = getDrawCount();
+      if (!clicksEl || n < 1) return;
+      clicksEl.innerHTML = "";
+      clicksEl.appendChild(document.createTextNode("Розыгрыш запускался "));
+      var strong = document.createElement("strong");
+      strong.textContent = n + " " + timesWord(n);
+      clicksEl.appendChild(strong);
+      clicksEl.appendChild(document.createTextNode(" с этого устройства"));
+      clicksEl.hidden = false;
+    }
+  
+    // Unbiased integer in [0, n): rejection sampling avoids modulo bias.
+    function randomIndex(n) {
+      var cryptoObj = window.crypto || window.msCrypto;
+      if (cryptoObj && cryptoObj.getRandomValues) {
+        var limit = Math.floor(0x100000000 / n) * n;
+        var buf = new Uint32Array(1);
+        do { cryptoObj.getRandomValues(buf); } while (buf[0] >= limit);
+        return buf[0] % n;
+      }
+      return Math.floor(Math.random() * n);
+    }
+  
+    function parseNames() {
+      return namesEl.value
+        .split(/[\n,;]+/)
+        .map(function (s) { return s.trim(); })
+        .filter(function (s) { return s.length > 0; });
+    }
+  
+    function updateCount() {
+      countEl.textContent = parseNames().length;
+    }
+  
+    function createWagonRow(num, seats) {
+      var row = document.createElement("div");
+      row.className = "vb-r4n__wagon";
+      row.innerHTML =
+        '<label><span class="vb-r4n__label">Номер вагона</span>' +
+        '<input class="vb-r4n__input" data-role="num" type="number" min="1" step="1" inputmode="numeric" placeholder="Например, 1"></label>' +
+        '<label><span class="vb-r4n__label">Мест</span>' +
+        '<input class="vb-r4n__input" data-role="seats" type="number" min="1" step="1" inputmode="numeric" placeholder="1"></label>' +
+        '<button type="button" class="vb-r4n__remove" aria-label="Убрать вагон" title="Убрать вагон">×</button>';
+      row.querySelector('[data-role="num"]').value = num;
+      row.querySelector('[data-role="seats"]').value = seats;
+      row.querySelector(".vb-r4n__remove").addEventListener("click", function () {
+        row.remove();
+        syncWagonControls();
+      });
+      row.addEventListener("input", function (e) {
+        e.target.classList.remove("vb-r4n__input--error");
+      });
+      return row;
+    }
+  
+    function syncWagonControls() {
+      var rows = wagonsEl.querySelectorAll(".vb-r4n__wagon");
+      var single = rows.length <= 1;
+      rows.forEach(function (row) {
+        row.classList.toggle("vb-r4n__wagon--single", single);
+        row.querySelector(".vb-r4n__remove").hidden = single;
+      });
+      addBtn.disabled = rows.length >= MAX_WAGONS;
+      addBtn.textContent = rows.length >= MAX_WAGONS ? "Максимум 4 вагона" : "+ Добавить вагон";
+    }
+  
+    function nextWagonNumber() {
+      var max = 0;
+      wagonsEl.querySelectorAll('[data-role="num"]').forEach(function (inp) {
+        var v = parseInt(inp.value, 10);
+        if (v > max) max = v;
+      });
+      return max + 1;
+    }
+  
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+    }
+  
+    function readWagons() {
+      var rows = wagonsEl.querySelectorAll(".vb-r4n__wagon");
+      var wagons = [];
+      var seen = {};
+      for (var i = 0; i < rows.length; i++) {
+        var numInp = rows[i].querySelector('[data-role="num"]');
+        var seatsInp = rows[i].querySelector('[data-role="seats"]');
+        var num = Number(numInp.value);
+        var seats = Number(seatsInp.value);
+        if (!numInp.value || !Number.isInteger(num) || num < 1) {
+          numInp.classList.add("vb-r4n__input--error");
+          numInp.focus();
+          throw new Error("Укажите номер вагона целым числом от 1.");
+        }
+        if (seen[num]) {
+          numInp.classList.add("vb-r4n__input--error");
+          numInp.focus();
+          throw new Error("Вагон №" + num + " указан дважды.");
+        }
+        if (!seatsInp.value || !Number.isInteger(seats) || seats < 1) {
+          seatsInp.classList.add("vb-r4n__input--error");
+          seatsInp.focus();
+          throw new Error("Укажите количество мест в вагоне №" + num + " (от 1).");
+        }
+        seen[num] = true;
+        wagons.push({ num: num, seats: seats });
+      }
+      return wagons;
+    }
+  
+    function seatWord(n) {
+      var m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return "место";
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "места";
+      return "мест";
+    }
+  
+    function draw() {
+      errorEl.hidden = true;
+      var names = parseNames();
+      if (names.length === 0) {
+        namesEl.focus();
+        showError("Впишите хотя бы одного участника.");
+        return;
+      }
+      var lower = {};
+      for (var i = 0; i < names.length; i++) {
+        var key = names[i].toLowerCase();
+        if (lower[key]) {
+          namesEl.focus();
+          showError("Имя «" + names[i] + "» встречается дважды. Уберите повтор, иначе у этого человека будет двойной шанс.");
+          return;
+        }
+        lower[key] = true;
+      }
+  
+      var wagons;
+      try {
+        wagons = readWagons();
+      } catch (err) {
+        showError(err.message);
+        return;
+      }
+  
+      var pool = names.slice();
+      var result = wagons.map(function (w) {
+        var picked = [];
+        for (var s = 0; s < w.seats && pool.length > 0; s++) {
+          picked.push(pool.splice(randomIndex(pool.length), 1)[0]);
+        }
+        return { num: w.num, seats: w.seats, people: picked };
+      });
+  
+      var drawNo = getDrawCount() + 1;
+      saveDrawCount(drawNo);
+      renderDrawCount();
+      renderResult(result, pool, drawNo);
+    }
+  
+    function renderResult(result, leftover, drawNo) {
+      cardsEl.innerHTML = "";
+      var lines = [];
+      result.forEach(function (w, idx) {
+        var card = document.createElement("div");
+        card.className = "vb-r4n__card";
+        card.style.animationDelay = (idx * 0.08) + "s";
+  
+        var head = document.createElement("div");
+        head.className = "vb-r4n__card-head";
+        var badge = document.createElement("span");
+        badge.className = "vb-r4n__num";
+        badge.textContent = w.num;
+        var titleWrap = document.createElement("span");
+        var title = document.createElement("span");
+        title.className = "vb-r4n__card-title";
+        title.textContent = "Вагон " + w.num;
+        var sub = document.createElement("span");
+        sub.className = "vb-r4n__card-sub";
+        sub.textContent = w.seats + " " + seatWord(w.seats);
+        titleWrap.appendChild(title);
+        titleWrap.appendChild(sub);
+        head.appendChild(badge);
+        head.appendChild(titleWrap);
+  
+        var list = document.createElement("ul");
+        list.className = "vb-r4n__names";
+        w.people.forEach(function (name) {
+          var li = document.createElement("li");
+          li.textContent = name;
+          list.appendChild(li);
+        });
+        for (var e = w.people.length; e < w.seats; e++) {
+          var empty = document.createElement("li");
+          empty.className = "vb-r4n__empty";
+          empty.textContent = "свободно";
+          list.appendChild(empty);
+        }
+  
+        card.appendChild(head);
+        card.appendChild(list);
+        cardsEl.appendChild(card);
+  
+        lines.push("Вагон " + w.num + ": " + (w.people.length ? w.people.join(", ") : "—"));
+      });
+  
+      if (leftover.length) {
+        leftoverEl.innerHTML = "";
+        var label = document.createElement("strong");
+        label.textContent = "Не попали в поезд: ";
+        leftoverEl.appendChild(label);
+        leftoverEl.appendChild(document.createTextNode(leftover.join(", ")));
+        leftoverEl.hidden = false;
+        lines.push("Не попали: " + leftover.join(", "));
+      } else {
+        leftoverEl.hidden = true;
+      }
+  
+      var now = new Date();
+      var stamp = "Розыгрыш №" + drawNo + " от " + now.toLocaleString("ru-RU");
+      stampEl.textContent = stamp;
+      lastResultText = stamp + "\n" + lines.join("\n");
+  
+      resultEl.hidden = false;
+      goBtn.textContent = "🎲 Разыграть заново";
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  
+    function copyResult() {
+      var text = lastResultText;
+      if (!text) return;
+      function done() {
+        copyBtn.classList.add("vb-r4n__copy--copied");
+        copyBtn.textContent = "Скопировано";
+        clearTimeout(copyBtn._t);
+        copyBtn._t = setTimeout(function () {
+          copyBtn.classList.remove("vb-r4n__copy--copied");
+          copyBtn.textContent = "Копировать";
+        }, 1600);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+        return;
+      }
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  
+    namesEl.addEventListener("input", updateCount);
+    addBtn.addEventListener("click", function () {
+      if (wagonsEl.children.length >= MAX_WAGONS) return;
+      wagonsEl.appendChild(createWagonRow(nextWagonNumber(), 1));
+      syncWagonControls();
+    });
+    goBtn.addEventListener("click", draw);
+    copyBtn.addEventListener("click", copyResult);
+  
+    wagonsEl.appendChild(createWagonRow(1, 1));
+    syncWagonControls();
+    updateCount();
+    renderDrawCount();
+  })();
+  </script>
