@@ -1116,7 +1116,7 @@
           <span class="vb-h9k__title-line">Расписание</span>
           <span class="vb-h9k__title-line vb-h9k__title-line--nowrap">поезда</span>
         </h1>
-        <p class="vb-h9k__text">Пн–Вт — особый поезд (свободный состав). Ср–Вс — расписание по 4 группам (по 24 = полный поезд). Полный пассажирский цикл — 16 поездочных дней.</p>
+        <p class="vb-h9k__text">Вс–Пн — особый поезд (свободный состав). Вт–Сб — расписание по 4 группам (по 24 = полный поезд). Полный пассажирский цикл — 16 поездочных дней.</p>
       </div>
     </div>
   </section>
@@ -1124,14 +1124,14 @@
   <section class="vb-g7p" data-vibeblock-unique-section="yes" data-section-name="Вступление" aria-labelledby="vb-g7p-title">
     <div class="vb-g7p__panel">
       <h2 class="vb-g7p__title" id="vb-g7p-title">Как читать расписание</h2>
-      <p class="vb-g7p__text">Пассажиры: 4 группы × 24 (95 + 1 свободный слот в группе 4, без защитника). Поездочные дни — Ср–Вс: группа выезжает раз в 4 таких дня, полный круг по вагонам — 16 поездочных дней. Среда — машинист вручную. Чт–Вс — ротация R4: всем по смене + 2 рандома в хвосте. Пн и Вт — особый поезд: впишите машиниста и 24 пассажира, объявление без вагонов.</p>
+      <p class="vb-g7p__text">Пассажиры: 4 группы × 24 (95 + 1 свободный слот в группе 4, без защитника). Поездочные дни — Вт–Сб: группа выезжает раз в 4 таких дня, полный круг по вагонам — 16 поездочных дней. Вторник — машинист вручную. Ср–Сб — ротация R4: всем по смене + 2 рандома в хвосте. Вс и Пн — особый поезд: впишите машиниста и 24 пассажира, объявление без вагонов.</p>
     </div>
   </section>
   
   <section class="vb-s8d" data-vibeblock-unique-section="yes" data-section-name="Списки" aria-label="Списки игроков">
     <div class="vb-s8d__panel">
       <h2 class="vb-s8d__title">Состав на цикл</h2>
-      <p class="vb-s8d__lead">Машинисты — R4 для ротации на Чт–Вс. Группы по 24 (4×6 мест). Всего <strong id="passengers-total">0</strong> / 96.</p>
+      <p class="vb-s8d__lead">Машинисты — R4 для ротации на Ср–Сб. Группы по 24 (4×6 мест). Всего <strong id="passengers-total">0</strong> / 96.</p>
       <div class="vb-s8d__grid">
         <div>
           <div class="vb-s8d__col-title">Машинисты (R4) <span id="drivers-count">0</span></div>
@@ -1170,7 +1170,7 @@
         <span>Прошло (<span id="cycle-past-n">0</span>)</span>
         <span>Осталось (<span id="cycle-future-n">0</span>)</span>
       </div>
-      <p class="vb-s8d__lead">Старт: <strong id="schedule-start-label">30.11.2026</strong>. Пассажирский цикл: <strong>16</strong> поездочных дней Ср–Вс (4 группы × 4 вагона). Пн–Вт — особый поезд. Среда — машинист вручную. Чт–Вс — блок R4 (всем по смене + 2 рандома в хвосте).</p>
+      <p class="vb-s8d__lead">Старт: <strong id="schedule-start-label">29.11.2026</strong>. Пассажирский цикл: <strong>16</strong> поездочных дней Вт–Сб (4 группы × 4 вагона). Вс–Пн — особый поезд. Вторник — машинист вручную. Ср–Сб — блок R4 (всем по смене + 2 рандома в хвосте).</p>
       <details class="vb-s8d__fold" id="schedule-past-fold">
         <summary class="vb-s8d__fold-sum">Прошлые дни</summary>
         <div class="vb-s8d__fold-body" id="schedule-past"></div>
@@ -1240,43 +1240,43 @@
     /* ============================================================
        СПИСКИ ПО УМОЛЧАНИЮ — правьте здесь, как PROMO_CODES
        Источник групп: Excel → лист «По игрокам» (колонка «Группа»)
-       TRAIN_DRIVERS     = R4 для ротации машинистов на Чт–Вс (7 R4; Ср — вручную)
+       TRAIN_DRIVERS     = R4 для ротации машинистов на Ср–Сб (7 R4; Вт — вручную)
        TRAIN_GROUP_1..4 = по 24 слота (4 вагона × 6); "" = свободное место
-       Пн–Вт = особый поезд (вручную); Ср–Вс = расписание групп
+       Вс–Пн = особый поезд (вручную); Вт–Сб = расписание групп
        ============================================================ */
     var TRAIN_DRIVERS = [
-      "Rivirs", "Дракон", "XyLiGaNkA154", "Пушистик26", "Cheshirka", "YourⓀⒶⓇⒾⓃⒺⓁⓁⒶ", "S4L"
+      "Rivirs", "Дракон", "XyLiGaNkA0502", "Пушистик26", "Cheshirka", "YourⓀⒶⓇⒾⓃⒺⓁⓁⒶ", "S4L"
     ];
   
     var TRAIN_GROUP_1 = [
-      "Rivirs", "Стена", "darvin1980", "Kyka-pice", "WarloG", "Андрон31", "Agilero", "Ellddarr",
-      "nikewtf", "YourKolyaSka", "Пардус", "CapitanDoshirak", "KARFAGEN", "xBaTuTMaHu", "Пушистик26", "Скрытный-ТИП",
-      "CaptainBlack", "KarinaLev", "STASI", "MyGunDone", "Роти", "Denis93970", "-K-V-A-", "YourGrannyVibes"
+      "Rivirs", "Стена", "darvin1980", "Kyka-pice", "WarloG", "Андрон31", "Agilero",
+      "nikewtf", "YourKolyaSka", "Artem9000", "CapitanDoshirak", "KARFAGEN", "xBaTuTMaHu", "Пушистик26", "Скрытный-ТИП",
+      "CaptainBlack", "KarinaLev", "STASI", "MyGunDone", "Роти", "Denis93970", "-K-V-A-", "YourGrannyVibes", ""
     ];
     var TRAIN_GROUP_2 = [
       "YourⓀⒶⓇⒾⓃⒺⓁⓁⒶ", "aaal", "droni2008", "Mirage2310", "YourHatake", "МчсРоссии", "Aridan", "Gikin",
-      "ßrutäL", "XyLiGaNkA154", "сахон", "Decease", "KIREEV", "Treyn", "4eX", "шалала",
+      "ßrutäL", "XyLiGaNkA0502", "сахон", "Decease", "KIREEV", "Treyn", "4eX", "шалала",
       "DeElan", "KÜRDİSTANN", "Uzas", "Cheshirka", "сноут", "FaustusVir", "Markys", "YourStalinIV"
     ];
     var TRAIN_GROUP_3 = [
-      "Лиссица", "Arbitra", "Huiligan777", "Power", "Дракон", "Саня142", "MONAX13", "Igristoe🥂",
+      "Лиссица", "Arbitra", "Huiligan777", "Power", "Дракон", "Саня142", "MONAX13", "ИгриStoe🥂",
       "TaYpaN", "1L7v0mS", "Чота", "emrahh", "Logon", "Yoka", "Виласкес", "AMARA",
       "eXtRa", "Lombert", "yourBunnyWrote", "Агент008", "Юлия67", "•Heretic•", "Parliament", "GOshA"
     ];
     var TRAIN_GROUP_4 = [
       "Саграмор", "BoeHa4aJIbHuK", "NeyroAkademiya", "Taras86", "S4L", "Чаровка", "DeBaF", "LetsPlay",
       "🦋Yanchik🦋", "Ваге-21", "Alex0708", "Gromki", "paHDoM", "YourMedvedevDA", "подароксудьбы", "BarabashkaqeUFA",
-      "Helena6", "ParaBellum0107", "Кеофелис", "Andrey174", "Karpol", "symrakflow", "", ""
+      "Helena6", "ParaBellum0107", "Кеофелис", "Andrey174", "Karpol", "symrakflow", "CnacauKuToB", ""
     ];
   
-    var SCHEDULE_START = "2026-11-30"; // YYYY-MM-DD — пн: особый поезд, ср — первый день расписания
-    var CYCLE_TRAIN_DAYS = 16; // 4 группы × 4 вагона (Ср–Вс)
+    var SCHEDULE_START = "2026-11-29"; // YYYY-MM-DD — вс: особый поезд, вт — первый день расписания
+    var CYCLE_TRAIN_DAYS = 16; // 4 группы × 4 вагона (Вт–Сб)
     var GROUPS = 4;
     var WAGONS = 4;
     var SEATS = 6;
     var GROUP_SLOTS = 24; // полный поезд: 4 вагона × 6
     var MAX_PLAYERS = 96; // пассажиры без защитника (YourPutinVV); 95 + 1 слот под нового
-    var DRIVER_BLOCK = 9; // 7 fair + 2 рандома в хвосте (Чт–Вс; Ср — вручную)
+    var DRIVER_BLOCK = 9; // 7 fair + 2 рандома в хвосте (Ср–Сб; Вт — вручную)
     var RNG_SEED = 42;
     var WEEKDAYS = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]; // Date#getDay
     var EMPTY = "— свободно —";
@@ -1284,7 +1284,7 @@
     var ALLIANCE_NAME = "SYNDICATE";
     var TRAIN_LAUNCH = "14:00 МСК";
     var WAGON_COLORS = ["#7A9E5A", "#6AD2FC", "#C49BFF", "#E8A240"];
-    var SPECIAL_PAX = 24; // пассажиров в особом поезде Пн/Вт
+    var SPECIAL_PAX = 24; // пассажиров в особом поезде Вс/Пн
   
     var driversEl = document.getElementById("drivers-list");
     var passengerEls = [
@@ -1310,25 +1310,25 @@
     var cyclePastNEl = document.getElementById("cycle-past-n");
     var cycleFutureNEl = document.getElementById("cycle-future-n");
     var randomDrivers = {}; // isoDate -> name, session only (кнопка рандома)
-    var manualDrivers = {}; // isoDate -> машинист среды (вручную)
-    var specialDrivers = {}; // isoDate -> машинист особого поезда (Пн/Вт)
-    var specialPassengers = {}; // isoDate -> текст 24 пассажиров (Пн/Вт)
+    var manualDrivers = {}; // isoDate -> машинист вторника (вручную)
+    var specialDrivers = {}; // isoDate -> машинист особого поезда (Вс/Пн)
+    var specialPassengers = {}; // isoDate -> текст 24 пассажиров (Вс/Пн)
     var lastDriversList = [];
     var passengersTotalEl = document.getElementById("passengers-total");
   
-    /** Пн и Вт — особый поезд (без расписания вагонов). */
+    /** Вс и Пн — особый поезд (без расписания вагонов). */
     function isSpecialWeekday(wd) {
-      return wd === 1 || wd === 2;
+      return wd === 0 || wd === 1;
     }
-    /** Ср–Вс — поездочные дни расписания (вагоны / группы). */
+    /** Вт–Сб — поездочные дни расписания (вагоны / группы). */
     function isScheduleWeekday(wd) {
       return !isSpecialWeekday(wd);
     }
-    /** Среда — машинист всегда вручную (не из ротации R4). */
+    /** Вторник — машинист всегда вручную (не из ротации R4). */
     function isManualDriverWeekday(wd) {
-      return wd === 3;
+      return wd === 2;
     }
-    /** Чт–Вс — слоты ротации R4. */
+    /** Ср–Сб — слоты ротации R4. */
     function isR4Weekday(wd) {
       return isScheduleWeekday(wd) && !isManualDriverWeekday(wd);
     }
@@ -1486,7 +1486,7 @@
       x.setDate(x.getDate() + n);
       return x;
     }
-    /** Дата N-го поездочного дня Ср–Вс с начала (0 = первый Ср после SCHEDULE_START). */
+    /** Дата N-го поездочного дня Вт–Сб с начала (0 = первый Вт после SCHEDULE_START). */
     function dateOfTrainDay(targetTrainIdx) {
       var d = parseISO(SCHEDULE_START);
       var td = 0;
@@ -1536,7 +1536,7 @@
     function currentCycleIndex(today) {
       var start = parseISO(SCHEDULE_START);
       if (today < start) return 0;
-      // Для Пн/Вт смотрим на ближайший поездочный день Ср–Вс — так особые дни
+      // Для Вс/Пн смотрим на ближайший поездочный день Вт–Сб — так особые дни
       // на стыке циклов попадают в календарь следующего круга.
       var probe = new Date(today.getFullYear(), today.getMonth(), today.getDate());
       if (isSpecialWeekday(probe.getDay())) {
@@ -1546,17 +1546,15 @@
       if (td == null || td < 0) return 0;
       return Math.floor(td / CYCLE_TRAIN_DAYS);
     }
-    /** Понедельник недели, в которой лежит дата. */
-    function mondayOfWeek(date) {
+    /** Воскресенье недели, в которой лежит дата. */
+    function sundayOfWeek(date) {
       var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-      var wd = d.getDay();
-      var back = wd === 0 ? 6 : wd - 1;
-      return addDays(d, -back);
+      return addDays(d, -d.getDay());
     }
-    /** Календарь одного цикла: Пн–Вт особые + CYCLE_TRAIN_DAYS поездочных Ср–Вс. */
+    /** Календарь одного цикла: Вс–Пн особые + CYCLE_TRAIN_DAYS поездочных Вт–Сб. */
     function buildCycleCalendar(cycleIndex) {
       var startTrain = cycleIndex * CYCLE_TRAIN_DAYS;
-      var d = mondayOfWeek(dateOfTrainDay(startTrain));
+      var d = sundayOfWeek(dateOfTrainDay(startTrain));
       if (d < parseISO(SCHEDULE_START)) d = parseISO(SCHEDULE_START);
       var days = [];
       var tdLocal = 0;
@@ -1618,7 +1616,7 @@
       return n;
     }
   
-    /** 9 слотов Чт–Вс: сначала 7 R4 по одному разу, в конце 2 рандома подряд. */
+    /** 9 слотов Ср–Сб: сначала 7 R4 по одному разу, в конце 2 рандома подряд. */
     function assignR4Block(slots, drivers, groupOf, rnd) {
       var n = slots.length;
       var fairCount = Math.min(drivers.length, n);
@@ -1749,8 +1747,8 @@
         var r4i = r4IndexOn(day.date);
         if (r4i != null) r4InCycle.push(r4i);
       });
-      // Цикл машинистов отдельный: глобальные блоки по DRIVER_BLOCK смен Чт–Вс
-      // (всем R4 по разу + 2 рандома в хвосте). Среда не входит. Граница пассажирского цикла не сбрасывает блок.
+      // Цикл машинистов отдельный: глобальные блоки по DRIVER_BLOCK смен Ср–Сб
+      // (всем R4 по разу + 2 рандома в хвосте). Вторник не входит. Граница пассажирского цикла не сбрасывает блок.
       if (r4InCycle.length) {
         var minBlock = Math.floor(Math.min.apply(null, r4InCycle) / DRIVER_BLOCK);
         var maxBlock = Math.floor(Math.max.apply(null, r4InCycle) / DRIVER_BLOCK);
@@ -2028,7 +2026,7 @@
         return card;
       }
   
-      // Среда: тот же блок ввода машиниста, что Пн/Вт (без списка пассажиров — вагоны из расписания)
+      // Вторник: тот же блок ввода машиниста, что Вс/Пн (без списка пассажиров — вагоны из расписания)
       if (day.manualSlot) {
         if (!readonly) {
           var wedBox = document.createElement("div");
@@ -2040,7 +2038,7 @@
           wedDriverInp.className = "vb-s8d__driver-input";
           wedDriverInp.placeholder = "ник машиниста";
           wedDriverInp.value = manualDrivers[day.iso] || "";
-          wedDriverInp.setAttribute("aria-label", "Машинист среды");
+          wedDriverInp.setAttribute("aria-label", "Машинист вторника");
           wedDriverInp.addEventListener("input", function () {
             manualDrivers[day.iso] = wedDriverInp.value.trim();
           });
