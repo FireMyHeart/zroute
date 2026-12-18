@@ -1089,6 +1089,25 @@
     font-size: 0.85em;
     margin: 0 0 0.45rem;
   }
+  .vb-s8d__pax-counter {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 0.45rem;
+    padding: 0.18rem 0.6rem;
+    border: 1px solid rgba(255, 140, 66, 0.3);
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--accent-2);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .vb-s8d__pax-counter.is-full {
+    color: #8fdf9a;
+    border-color: rgba(80, 180, 100, 0.55);
+    background: rgba(80, 180, 100, 0.12);
+  }
+  html[data-theme="light"] .vb-s8d__pax-counter.is-full { color: #1f7a4a; }
   @media (max-width: 720px) {
     .vb-s8d__grid--passengers {
       grid-template-columns: 1fr;
@@ -1245,28 +1264,28 @@
        Вс–Пн = особый поезд (вручную); Вт–Сб = расписание групп
        ============================================================ */
     var TRAIN_DRIVERS = [
-      "Rivirs", "Дракон", "XyLiGaNkA0502", "Пушистик26", "Cheshirka", "YourⓀⒶⓇⒾⓃⒺⓁⓁⒶ", "S4L"
+       "YourMedvedevDA", "Rivirs", "Пушистик26", "✰XyLiGaNkA✰", "Power", "Cheshirka", "Uzas"
     ];
   
     var TRAIN_GROUP_1 = [
-      "Rivirs", "Стена", "darvin1980", "Kyka-pice", "WarloG", "Андрон31", "Agilero",
-      "nikewtf", "YourKolyaSka", "Artem9000", "CapitanDoshirak", "KARFAGEN", "xBaTuTMaHu", "Пушистик26", "Скрытный-ТИП",
-      "CaptainBlack", "KarinaLev", "STASI", "MyGunDone", "Роти", "Denis93970", "-K-V-A-", "YourGrannyVibes", ""
+      "Rivirs", "Солька", "darvin1980", "Kyka-pice", "WarloG", "Андрон31", "Agilero",
+      "nikewtf", "YourKolyaSka", "Artem9000", "CapitanDoshirak", "KARFAGEN", "Kykyy", "Пушистик26", "Скрытный-ТИП",
+      "CaptainBlack", "KarinaLev", "STASI", "MyGunDone", "Роти", "Denis93970", "-K-V-A-", "YourGrannyVibes", "ganster162"
     ];
     var TRAIN_GROUP_2 = [
-      "YourⓀⒶⓇⒾⓃⒺⓁⓁⒶ", "aaal", "droni2008", "Mirage2310", "YourHatake", "МчсРоссии", "Aridan", "Gikin",
-      "ßrutäL", "XyLiGaNkA0502", "сахон", "Decease", "KIREEV", "Treyn", "4eX", "шалала",
-      "DeElan", "KÜRDİSTANN", "Uzas", "Cheshirka", "сноут", "FaustusVir", "Markys", "YourStalinIV"
+      "YourⓀⒶⓇⒾⓃⒺⓁⓁⒶ", "aaal", "Cheshirka", "Mirage2310", "YourHatake🥷", "МчсРоссии", "Aridan", "Gikin",
+      "ßrutäL", "✰XyLiGaNkA✰", "сахон", "Decease", "KIREEV", "Treyn", "4eX", "шалала",
+      "DeElan", "KÜRDİSTANN", "Uzas", "droni2008", "сноут", "FaustusVir", "Омара", "ElliEl"
     ];
     var TRAIN_GROUP_3 = [
-      "Лиссица", "Arbitra", "Huiligan777", "Power", "Дракон", "Саня142", "MONAX13", "ИгриStoe🥂",
-      "TaYpaN", "1L7v0mS", "Чота", "emrahh", "Logon", "Yoka", "Виласкес", "AMARA",
+      "Лиссица", "Arbitra", "Huiligan777", "Power", "ВОЛК", "Саня142", "Драkoн", "ИгриStoe🥂",
+      "TaYpaN", "1L7v0mS", "Чота", "emrahh", "Logon", "乃ARBAROSS", "Виласкес", "AMARA",
       "eXtRa", "Lombert", "yourBunnyWrote", "Агент008", "Юлия67", "•Heretic•", "Parliament", "GOshA"
     ];
     var TRAIN_GROUP_4 = [
       "Саграмор", "BoeHa4aJIbHuK", "NeyroAkademiya", "Taras86", "S4L", "Чаровка", "DeBaF", "LetsPlay",
-      "🦋Yanchik🦋", "Ваге-21", "Alex0708", "Gromki", "paHDoM", "YourMedvedevDA", "подароксудьбы", "BarabashkaqeUFA",
-      "Helena6", "ParaBellum0107", "Кеофелис", "Andrey174", "Karpol", "symrakflow", "CnacauKuToB", ""
+      "🦋Yanchik🦋", "Ваге-21", "Alex0708", "Gromki", "paHDoM", "YourMedvedevDA", "подароксудьбы", "САНЕК",
+      "Helena6", "ParaBellum0107", "Кеофелис", "Andrey174", "Karpol", "symrakflow", "CnacauKuToB", "Solia"
     ];
   
     var SCHEDULE_START = "2026-11-29"; // YYYY-MM-DD — вс: особый поезд, вт — первый день расписания
@@ -1282,7 +1301,7 @@
     var EMPTY = "— свободно —";
     var DEFENDER = "YourPutinVV";
     var ALLIANCE_NAME = "SYNDICATE";
-    var TRAIN_LAUNCH = "14:00 МСК";
+    var TRAIN_LAUNCH = "12:00 МСК";
     var WAGON_COLORS = ["#7A9E5A", "#6AD2FC", "#C49BFF", "#E8A240"];
     var SPECIAL_PAX = 24; // пассажиров в особом поезде Вс/Пн
   
@@ -1954,17 +1973,28 @@
           var paxHint = document.createElement("p");
           paxHint.className = "vb-s8d__sunday-hint";
           paxHint.textContent = "Пассажиры — ровно " + SPECIAL_PAX + " ника, без распределения по вагонам";
+          var paxCounter = document.createElement("div");
+          paxCounter.className = "vb-s8d__pax-counter";
+          paxCounter.setAttribute("aria-live", "polite");
           var ta = document.createElement("textarea");
           ta.className = "vb-s8d__sunday-ta";
           ta.spellcheck = false;
           ta.placeholder = "Ник1\nНик2\n...\nНик24";
           ta.value = specialPassengers[day.iso] || "";
           ta.setAttribute("aria-label", "Список пассажиров особого поезда");
+          function syncPaxCounter() {
+            var n = parseList(ta.value).length;
+            paxCounter.textContent = n + "/" + SPECIAL_PAX;
+            paxCounter.classList.toggle("is-full", n === SPECIAL_PAX);
+          }
+          syncPaxCounter();
           ta.addEventListener("input", function () {
             specialPassengers[day.iso] = ta.value;
+            syncPaxCounter();
           });
           ta.addEventListener("change", function () {
             specialPassengers[day.iso] = ta.value;
+            syncPaxCounter();
           });
   
           var actions = document.createElement("div");
@@ -2000,6 +2030,7 @@
           spBox.appendChild(driverHint);
           spBox.appendChild(driverInp);
           spBox.appendChild(paxHint);
+          spBox.appendChild(paxCounter);
           spBox.appendChild(ta);
           spBox.appendChild(actions);
           card.appendChild(spBox);
