@@ -1107,7 +1107,13 @@
     border-color: rgba(80, 180, 100, 0.55);
     background: rgba(80, 180, 100, 0.12);
   }
+  .vb-s8d__pax-counter.is-dup {
+    color: #ff8a7a;
+    border-color: rgba(224, 68, 68, 0.55);
+    background: rgba(224, 68, 68, 0.12);
+  }
   html[data-theme="light"] .vb-s8d__pax-counter.is-full { color: #1f7a4a; }
+  html[data-theme="light"] .vb-s8d__pax-counter.is-dup { color: #c73a2c; }
   @media (max-width: 720px) {
     .vb-s8d__grid--passengers {
       grid-template-columns: 1fr;
@@ -1264,18 +1270,18 @@
        Вс–Пн = особый поезд (вручную); Вт–Сб = расписание групп
        ============================================================ */
     var TRAIN_DRIVERS = [
-       "YourMedvedevDA", "Rivirs", "Пушистик26", "✰XyLiGaNkA✰", "Power", "Cheshirka", "Uzas"
+       "YourMedvedevDA", "Rivirs", "Power", "✰XyLiGaNkA✰", "Пушистик26", "Cheshirka", "Uzas"
     ];
   
     var TRAIN_GROUP_1 = [
-      "Rivirs", "Солька", "darvin1980", "Kyka-pice", "LMinelly", "llamativo", "Agilero",
+      "Rivirs", "Солька", "darvin1980", "Kyka-pice", "WarloG", "Андрон31", "Agilero",
       "nikewtf", "YourKolyaSka", "Artem9000", "CapitanDoshirak", "KARFAGEN", "Kykyy", "Пушистик26", "Скрытный-ТИП",
       "CaptainBlack", "KarinaLev", "STASI", "MyGunDone", "Роти", "Denis93970", "-K-V-A-", "YourGrannyVibes", "ganster162"
     ];
     var TRAIN_GROUP_2 = [
       "YourⓀⒶⓇⒾⓃⒺⓁⓁⒶ", "aaal", "Cheshirka", "Mirage2310", "YourHatake🥷", "МчсРоссии", "Aridan", "Gikin",
       "ßrutäL", "✰XyLiGaNkA✰", "сахон", "Decease", "KIREEV", "Treyn", "4eX", "шалала",
-      "DeElan", "KÜRDİSTANN", "Uzas", "droni2008", "сноут", "FaustusVir", "Омара", "ElliEl"
+      "DeElan", "KÜRDİSTANN", "Uzas", "droni2008", "сноут", "FaustusVir", "Markys", "ElliEl"
     ];
     var TRAIN_GROUP_3 = [
       "Лиссица", "Arbitra", "Huiligan777", "Power", "ВОЛК", "Саня142", "Драkoн", "ИгриStoe🥂",
@@ -1357,6 +1363,24 @@
         .split(/[\n,;]+/)
         .map(function (s) { return s.trim(); })
         .filter(Boolean);
+    }
+    /** Повторы в списке (без учёта регистра). Возвращает уникальные ники как в первом вхождении. */
+    function findNameDuplicates(names) {
+      var seen = {};
+      var dups = [];
+      var dupKeys = {};
+      (names || []).forEach(function (nm) {
+        var key = String(nm).toLocaleLowerCase("ru");
+        if (seen[key]) {
+          if (!dupKeys[key]) {
+            dupKeys[key] = true;
+            dups.push(seen[key]);
+          }
+        } else {
+          seen[key] = nm;
+        }
+      });
+      return dups;
     }
     function groupMaxSlots(groupIndex) {
       return GROUP_SLOTS;
@@ -1983,9 +2007,16 @@
           ta.value = specialPassengers[day.iso] || "";
           ta.setAttribute("aria-label", "Список пассажиров особого поезда");
           function syncPaxCounter() {
-            var n = parseList(ta.value).length;
-            paxCounter.textContent = n + "/" + SPECIAL_PAX;
-            paxCounter.classList.toggle("is-full", n === SPECIAL_PAX);
+            var pax = parseList(ta.value);
+            var dups = findNameDuplicates(pax);
+            paxCounter.classList.remove("is-full", "is-dup");
+            if (dups.length) {
+              paxCounter.classList.add("is-dup");
+              paxCounter.textContent = pax.length + "/" + SPECIAL_PAX + " · дубли: " + dups.join(", ");
+            } else {
+              paxCounter.textContent = pax.length + "/" + SPECIAL_PAX;
+              if (pax.length === SPECIAL_PAX) paxCounter.classList.add("is-full");
+            }
           }
           syncPaxCounter();
           ta.addEventListener("input", function () {
@@ -2015,6 +2046,19 @@
             }
             if (pax.length !== SPECIAL_PAX) {
               copyBtnSp.textContent = "Нужно " + SPECIAL_PAX + " пассажира (сейчас " + pax.length + ")";
+              setTimeout(function () { copyBtnSp.textContent = "Скопировать объявление"; }, 2000);
+              return;
+            }
+            var dups = findNameDuplicates(pax);
+            if (dups.length) {
+              copyBtnSp.textContent = "Дубли: " + dups.join(", ");
+              syncPaxCounter();
+              setTimeout(function () { copyBtnSp.textContent = "Скопировать объявление"; }, 2400);
+              return;
+            }
+            var driverKey = driver.toLocaleLowerCase("ru");
+            if (pax.some(function (nm) { return String(nm).toLocaleLowerCase("ru") === driverKey; })) {
+              copyBtnSp.textContent = "Машинист есть в пассажирах";
               setTimeout(function () { copyBtnSp.textContent = "Скопировать объявление"; }, 2000);
               return;
             }

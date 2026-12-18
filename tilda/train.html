@@ -1155,7 +1155,15 @@
   
     function renderResult(result, leftover, drawNo) {
       cardsEl.innerHTML = "";
+      var NL = "\\n";
       var lines = [];
+      var now = new Date();
+      var stamp = "Розыгрыш №" + drawNo + " от " + now.toLocaleString("ru-RU");
+
+      lines.push("<color=#FFD166>🚂 РЕЗУЛЬТАТ РОЗЫГРЫША</color>");
+      lines.push(stamp);
+      lines.push("");
+
       result.forEach(function (w, idx) {
         var card = document.createElement("div");
         card.className = "vb-r4n__card";
@@ -1195,8 +1203,14 @@
         card.appendChild(head);
         card.appendChild(list);
         cardsEl.appendChild(card);
-  
-        lines.push("Вагон " + w.num + ": " + (w.people.length ? w.people.join(", ") : "—"));
+
+        lines.push("◆ ВАГОН №" + w.num);
+        if (w.people.length) {
+          lines.push("<color=#8FDF9A>" + w.people.join(", ") + "</color>.");
+        } else {
+          lines.push("—.");
+        }
+        lines.push("");
       });
   
       if (leftover.length) {
@@ -1206,15 +1220,14 @@
         leftoverEl.appendChild(label);
         leftoverEl.appendChild(document.createTextNode(leftover.join(", ")));
         leftoverEl.hidden = false;
-        lines.push("Не попали: " + leftover.join(", "));
+        lines.push("Не попали в поезд:");
+        lines.push(leftover.join(", "));
       } else {
         leftoverEl.hidden = true;
       }
   
-      var now = new Date();
-      var stamp = "Розыгрыш №" + drawNo + " от " + now.toLocaleString("ru-RU");
       stampEl.textContent = stamp;
-      lastResultText = stamp + "\n" + lines.join("\n");
+      lastResultText = lines.join(NL);
   
       resultEl.hidden = false;
       goBtn.textContent = "🎲 Разыграть заново";
